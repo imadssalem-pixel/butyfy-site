@@ -1,0 +1,18 @@
+title: Privacy and cookies
+description: How Butyfy handles your data, cookies and advertising.
+---
+<p><strong>Last updated: 6 December 2026</strong></p>
+<h2>What we collect</h2>
+<p>Butyfy does not ask you to create an account. We do not sell personal data.</p>
+<ul>
+<li><strong>Region:</strong> your browser works out your region from your device's time zone so we can show local prices. This stays on your device; we do not look up your IP address.</li>
+<li><strong>Preferences:</strong> if you change the region, your choice is saved in your browser's local storage.</li>
+<li><strong>Email alerts:</strong> if you sign up for price-drop emails, we store your email address only to send those emails. You can unsubscribe at any time.</li>
+</ul>
+<h2>Advertising and cookies</h2>
+<p>We use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com">Google Ads Settings</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>
+<p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before any advertising cookies are used.</p>
+<h2>Affiliate links</h2>
+<p>When you click a link to a store, that store may set its own cookies to record that you came from Butyfy. Their privacy policies apply on their sites.</p>
+<h2>Your rights</h2>
+<p>You can ask us to see or delete any personal data we hold about you. Contact us by email (address coming soon).</p>

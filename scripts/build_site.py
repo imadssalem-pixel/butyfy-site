@@ -42,6 +42,7 @@ def main():
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
     shutil.copy("data/products.json", "dist/data/products.json")
+    extra_urls = []
 
     # Home page: real HTML links to every product so crawlers see them without JavaScript.
     links = "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["name"])} price comparison</a></li>' for p in prods)
@@ -104,8 +105,33 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         with open(f'dist/p/{p["id"]}.html', "w", encoding="utf-8") as f:
             f.write(page)
 
+
+    # Simple text pages (about, privacy, contact) from pages/*.md: "title:", "description:", "---", then HTML body.
+    for fn in sorted(os.listdir("pages")) if os.path.isdir("pages") else []:
+        if not fn.endswith(".md"):
+            continue
+        raw = open(os.path.join("pages", fn), encoding="utf-8").read()
+        meta, body_html = raw.split("\n---\n", 1)
+        kv = dict(line.split(":", 1) for line in meta.strip().splitlines())
+        title, desc = kv["title"].strip(), kv["description"].strip()
+        slug = fn[:-3]
+        with open(f"dist/{slug}.html", "w", encoding="utf-8") as f:
+            f.write(head(f"{title} | Butyfy", desc, f"/{slug}.html", fonts + "\n" + style + "\n")
+                    + f'''</head>
+<body>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a></div></header>
+<main class="wrap block" style="padding-top:28px;max-width:760px">
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(title)}</h1>
+{body_html}
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+</body>
+</html>
+''')
+        extra_urls.append(f"{SITE}/{slug}.html")
+
     today = data.get("updated") or date.today().isoformat()
-    urls = [SITE + "/"] + [f'{SITE}/p/{p["id"]}.html' for p in prods]
+    urls = [SITE + "/"] + extra_urls + [f'{SITE}/p/{p["id"]}.html' for p in prods]
     with open("dist/sitemap.xml", "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
