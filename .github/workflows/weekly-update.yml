@@ -21,6 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Refresh listings (data/listings.csv, plus the weekly price sheet if set)
         run: |
+          python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv
           if [ -n "$SHEET_CSV_URL" ]; then python scripts/update_listings.py data/listings.csv "$SHEET_CSV_URL"; else python scripts/update_listings.py data/listings.csv; fi
       - name: Add eBay prices and photos
         env:
