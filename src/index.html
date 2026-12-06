@@ -49,8 +49,12 @@ h1 em { font-style: normal; color: var(--accent); }
 .wm { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .wm button, .bstrip button { min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; padding: 0 10px; line-height: 1.1; }
 .wm button:hover, .bstrip button:hover, .bstrip button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.btile { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px !important; min-height: 96px !important; text-transform: none !important; font-family: var(--font-body) !important; font-weight: 600 !important; font-size: 12px !important; }
+.btile img, .btile i { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; box-sizing: border-box; }
+.btile i { display: grid; place-items: center; font-style: normal; font-family: var(--font-display); font-weight: 800; font-size: 18px; background: var(--tint); color: var(--accent); }
+.btile span { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-.bstrip button { flex: 0 0 auto; min-width: 120px; }
+.bstrip button { flex: 0 0 auto; min-width: 104px; max-width: 140px; }
 .subchips button { min-height: 38px; font-size: 14px; }
 .activef { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 .activef button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -86,8 +90,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .pic img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
 .pic span { font-size: 12px; color: var(--muted); }
 .spon { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--tint); color: var(--accent); }
-.morest { font-size: 12px; font-weight: 600; color: var(--accent); text-align: center; text-decoration: none; min-height: 24px; }
-.morest:hover { text-decoration: underline; }
 .stars { font-size: 12px; color: var(--accent); font-weight: 600; }
 .brand { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card h2 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
@@ -99,7 +101,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .save { font-size: 11px; font-weight: 700; color: var(--best); }
 .offers { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .offers li { min-width: 0; }
-.offers a { min-height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 4px 6px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.offers a { min-height: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 4px 6px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
 .offers a:hover { border-color: var(--accent); }
 .offers a small { font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .offers li.best a { border-color: var(--best); }
@@ -232,8 +234,7 @@ footer a { color: var(--muted); }
     });
     var bs = $('bstrip'); bs.innerHTML = '';
     if (data) topBrands(state.cat, 24).forEach(function (b) {
-      var x = el('button', null, b[0]); x.type = 'button'; x.setAttribute('aria-pressed', state.brand === b[0]); x.title = b[1] + ' products';
-      x.addEventListener('click', function () { state.brand = state.brand === b[0] ? '' : b[0]; chips(); grid(); }); bs.appendChild(x);
+      bs.appendChild(brandTile(b[0], function () { state.brand = state.brand === b[0] ? '' : b[0]; chips(); grid(); }, state.brand === b[0]));
     });
     var sel = $('brandsel'); if (data && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); });
     sel.value = state.brand;
@@ -244,6 +245,13 @@ footer a { color: var(--muted); }
     syncUrl();
   }
   var SUBS = {};
+  function brandTile(name, onclick, pressed) {
+    var x = el('button', 'btile'); x.type = 'button'; if (pressed != null) x.setAttribute('aria-pressed', pressed); x.title = name;
+    var L = (data && data.logos) || {};
+    if (L[name]) { var im = el('img'); im.src = L[name]; im.alt = ''; im.loading = 'lazy'; im.width = 40; im.height = 40; im.onerror = function () { this.replaceWith(el('i', null, name.charAt(0).toUpperCase())); }; x.appendChild(im); }
+    else x.appendChild(el('i', null, name.charAt(0).toUpperCase()));
+    x.appendChild(el('span', null, name)); x.addEventListener('click', onclick); return x;
+  }
   function allBrands() { var m = {}; data.products.forEach(function (p) { m[p.brand] = (m[p.brand] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return [k, m[k]]; }); }
   function topBrands(cat, n) { var m = {}; data.products.forEach(function (p) { if (cat === 'all' || p.cat === cat) m[p.brand] = (m[p.brand] || 0) + (1000 - Math.min(999, p.rank || 999)); }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, n).map(function (k) { return [k, m[k]]; }); }
   function closeMega() { $('mega').hidden = true; $('catbtn').setAttribute('aria-expanded', 'false'); }
@@ -265,7 +273,7 @@ footer a { color: var(--muted); }
     });
     ms.appendChild(ul);
     $('mbtitle').textContent = 'Top ' + CATS[cat] + ' brands';
-    var mb = $('mbrands'); mb.innerHTML = ''; topBrands(cat, 8).forEach(function (b) { var x = el('button', null, b[0]); x.type = 'button'; x.addEventListener('click', function () { go(cat, '', b[0]); }); mb.appendChild(x); });
+    var mb = $('mbrands'); mb.innerHTML = ''; topBrands(cat, 8).forEach(function (b) { mb.appendChild(brandTile(b[0], function () { go(cat, '', b[0]); })); });
   }
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
@@ -278,14 +286,13 @@ footer a { color: var(--muted); }
     if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source)); c.appendChild(from); }
     if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving)));
     var ul = el('ul', 'offers');
-    r.offers.slice(0, 4).forEach(function (o, i) {
+    r.offers.forEach(function (o, i) {
       var li = el('li'); if (i === 0 && r.priced && r.offers.length > 1 && o.price != null) li.className = 'best';
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? 'Buy ' : 'See price of ') + r.p.name + ' at ' + o.source);
       go.appendChild(el('span', null, o.source)); go.appendChild(el('small', null, o.price != null ? money(o.price) : 'See price'));
       li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul);
-    if (r.offers.length > 4) { var mo = el('a', 'morest', '+ ' + (r.offers.length - 4) + ' more ' + (r.offers.length - 4 === 1 ? 'store' : 'stores')); mo.href = 'p/' + r.p.id + '.html'; c.appendChild(mo); }
     return c;
   }
   function grid() {

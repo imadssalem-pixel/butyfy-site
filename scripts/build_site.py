@@ -99,6 +99,9 @@ def main():
     for p in prods:
         p["sub"] = sub_for(p)
     data["subs"] = sub_order()
+    # Brand logos: each brand's own site icon via Google's public favicon service (brand -> domain in data/brand_domains.json).
+    doms = json.load(open("data/brand_domains.json", encoding="utf-8")) if os.path.exists("data/brand_domains.json") else {}
+    data["logos"] = {b: f"https://www.google.com/s2/favicons?domain={d}&sz=128" for b, d in doms.items()}
     reviews = json.load(open("data/reviews.json", encoding="utf-8")) if os.path.exists("data/reviews.json") else {}
     for p in prods:
         rv = reviews.get(p["id"]) or []
@@ -222,7 +225,9 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         k = b[0].upper() if b[0].isalpha() else "#"
         letters.setdefault(k, []).append(b)
     blist = "".join(f'<h2 id="l-{k}">{k}</h2><div class="glist" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">'
-                    + "".join(f'<a class="guide" href="/?brand={urllib.parse.quote(b)}"><strong style="font-family:var(--font-display);text-transform:uppercase;font-size:16px">{e(b)}</strong><span>{bc[b]} products</span></a>' for b in bs)
+                    + "".join(f'<a class="guide" href="/?brand={urllib.parse.quote(b)}" style="justify-items:center;text-align:center">'
+                            + (f'<img src="{e(data["logos"][b])}" alt="" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)">' if b in data["logos"] else f'<span aria-hidden="true" style="width:56px;height:56px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:22px">{e(b[:1].upper())}</span>')
+                            + f'<strong style="font-size:15px">{e(b)}</strong><span>{bc[b]} products</span></a>' for b in bs)
                     + "</div>" for k, bs in letters.items())
     jump = " ".join(f'<a href="#l-{k}">{k}</a>' for k in letters)
     with open("dist/brands.html", "w", encoding="utf-8") as f:
