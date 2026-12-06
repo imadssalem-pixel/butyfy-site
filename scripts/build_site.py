@@ -13,7 +13,7 @@ SITE = "https://butyfy.com"
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
-REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
+REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€"), "CA": ("Canada", "CAD", "C$")}
 
 # Shop-by collections like Cult Beauty's menu (Korean Beauty, Men, Gifts & Sets, Trending). A product keeps its main category.
 KBEAUTY = set("COSRX|Beauty of Joseon|Anua|Round Lab|Skin1004|Torriden|Innisfree|Some By Mi|Medicube|Laneige|Dr. Jart+|Sulwhasoo|Biodance|Etude|Missha|Klairs|Banila Co|Purito|Mixsoon|Isntree|Neogen|Peripera|rom&nd|Holika Holika|TonyMoly|Mediheal|I'm From|Abib|Goodal|Aestura|Illiyoon|Hanyul|Pyunkang Yul|Benton|Heimish|Ma:nyo|Numbuzin|Axis-Y|Haruharu Wonder|Tirtir|Clio|Amuse|Hince|Krave Beauty|Then I Met You".split("|"))
@@ -195,7 +195,7 @@ def main():
 <footer><div class="wrap">{FOOTNAV}<span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
-var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
+var CA=/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
 var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
 </script>
 </body>

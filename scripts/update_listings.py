@@ -1,7 +1,7 @@
 """Weekly refresh: turn the Butyfy listings sheet (CSV) into data/products.json.
 
 The sheet has one row per product, country and store:
-id, cat, brand, name, country (US, UK or EU), source, price, url, image
+id, cat, brand, name, country (US, UK, EU or CA), source, price, url, image
 (image: a link to a photo you own or the brand approved; leave empty for a placeholder)
 
 Set SHEET_CSV_URL to the sheet's "Publish to web" CSV link, or pass a local CSV path.
@@ -43,7 +43,7 @@ def main():
     for row in merged_rows(sources):
         pid = (row.get("id") or "").strip()
         country = (row.get("country") or "").strip().upper()
-        if not pid or country not in ("US", "UK", "EU"):
+        if not pid or country not in ("US", "UK", "EU", "CA"):
             continue
         url = (row.get("url") or "").strip()
         try:
@@ -56,7 +56,7 @@ def main():
             "id": pid, "cat": row.get("cat", "").strip(), "brand": row.get("brand", "").strip(),
             "name": (row.get("name") or row.get("name_en") or "").strip(),
             "image": (row.get("image") or "").strip() or None,
-            "offers": {"US": [], "UK": [], "EU": []},
+            "offers": {"US": [], "UK": [], "EU": [], "CA": []},
         })
         if not p.get("rank") and (row.get("rank") or "").strip().isdigit():
             p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)
