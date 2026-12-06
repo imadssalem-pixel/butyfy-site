@@ -32,6 +32,8 @@ def head(title, desc, path, extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Butyfy">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#D6336C">
 <meta name="impact-site-verification" value="c83f2884-45de-430f-b487-4d1881c400c5">
 {ads}{extra}"""
 
@@ -54,6 +56,9 @@ def main():
     os.makedirs("dist/p"); os.makedirs("dist/data")
     json.dump(data, open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False)
     extra_urls = []
+    # Favicon and app icons (static/) go to the site root.
+    for f in os.listdir("static"):
+        shutil.copy(os.path.join("static", f), os.path.join("dist", f))
 
     # Home page: real HTML links to every product so crawlers see them without JavaScript.
     links = "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["name"])} price comparison</a></li>' for p in prods)
