@@ -40,6 +40,22 @@ def head(title, desc, path, extra=""):
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
 
+ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
+NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
+FOOTNAV = '<nav aria-label="Footer"><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
+
+def ad(name):
+    """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
+    slot = (ADS.get(name) or "").strip()
+    if not (ADSENSE_CLIENT and slot):
+        return ""
+    return (f'<div class="ad" style="margin-block:12px"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" '
+            f'data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
+
+def ads_in(html_text):
+    return re.sub(r"<!--AD:(\w+)-->", lambda m: ad(m.group(1)), html_text)
+
 def main():
     tpl = open("src/index.html", encoding="utf-8").read()
     style = re.search(r"<style>.*?</style>", tpl, re.S).group(0)
@@ -65,12 +81,10 @@ def main():
     # Home page: real HTML links to every product so crawlers see them without JavaScript.
     links = "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["name"])} price comparison</a></li>' for p in prods)
     static = f'<section class="wrap block"><h2 class="display">All products</h2><ul style="columns:2 260px;margin:0;padding-inline-start:20px">{links}</ul></section>'
-    body_out = body.replace('<section class="wrap block" id="faq">', static + '\n  <section class="wrap block" id="faq">')
+    body_out = ads_in(body.replace('  <footer>', static + '\n  <footer>', 1))
+    body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or "").strip()}) + ';</script>\n<script>', 1)
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Butyfy", "url": SITE + "/"}
-    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-        for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)]}
-    ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n<script type="application/ld+json">{json.dumps(faq)}</script>\n'
+    ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
     desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."
     with open("dist/index.html", "w", encoding="utf-8") as f:
         f.write(head("Butyfy: compare beauty prices across every store", desc, "/", fonts + "\n" + style + "\n" + ld)
@@ -109,17 +123,17 @@ def main():
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a></div></header>
+<header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
 {f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
-<!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
+{ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
-<!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
+
 </main>
-<footer><div class="wrap"><span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap">{FOOTNAV}<span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
 var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
@@ -141,16 +155,21 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         kv = dict(line.split(":", 1) for line in meta.strip().splitlines())
         title, desc = kv["title"].strip(), kv["description"].strip()
         slug = fn[:-3]
+        faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+               for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body_html)]
+        faq_ld = (f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})}</script>\n'
+                  if faq else "")
         with open(f"dist/{slug}.html", "w", encoding="utf-8") as f:
-            f.write(head(f"{title} | Butyfy", desc, f"/{slug}.html", fonts + "\n" + style + "\n")
+            f.write(head(f"{title} | Butyfy", desc, f"/{slug}.html", fonts + "\n" + style + "\n" + faq_ld)
                     + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a></div></header>
-<main class="wrap block" style="padding-top:28px;max-width:760px">
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<main class="wrap block" style="padding-top:28px;max-width:{1100 if slug == "guides" else 760}px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(title)}</h1>
-{body_html}
+{ads_in(body_html)}
+{ad("bottom")}
 </main>
-<footer><div class="wrap"><nav aria-label="Footer"><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
 </body>
 </html>
 ''')

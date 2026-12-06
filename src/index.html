@@ -3,7 +3,7 @@
 <meta name="description" content="Butyfy compares beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more, so you always buy at the lowest price.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: sticky header, compact hero with search, price grid with in-feed ads, ad rail on wide screens, billboard, guides, footer with region picker. */
+/* Layout: sticky header, compact hero with search, 6-column product grid with in-feed AdSense units, footer with region picker. Guides and How it works are separate pages. */
 :root {
   --bg: #F4F5F9; --surface: #FFFFFF; --ink: #17162B; --muted: #5C5B73; --line: #E3E4EE; --accent: #D6336C; --accent-ink: #FFFFFF; --tint: #FCE8EF; --best: #13795B; --ad: #EEF0F6; --ad-line: #C9CCDB;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --font-body: Inter, system-ui, sans-serif;
@@ -14,7 +14,7 @@
   --bg: #12111F; --surface: #1C1B2E; --ink: #F1F0FA; --muted: #B3B2CA; --line: #2E2D45; --accent: #FF6FA0; --accent-ink: #12111F; --tint: #2B1A2A; --best: #5FD4A8; --ad: #1F1E33; --ad-line: #3D3C58; color-scheme: dark }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
 .notice { background: var(--ink); color: var(--bg); font-size: 13px; text-align: center; padding-block: 7px; }
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -24,6 +24,7 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18
 header nav { display: flex; gap: 4px; flex-wrap: wrap; margin-inline-start: auto; }
 header nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 10px; }
 header nav a:hover { background: var(--bg); }
+@media (max-width: 480px) { header nav { gap: 0; } header nav a { padding: 0 7px; font-size: 14px; } .logo { font-size: 22px; } }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .hero .wrap { padding-block: 36px 20px; display: grid; gap: 14px; }
 h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; text-wrap: balance; max-width: 860px; }
@@ -36,42 +37,35 @@ h1 em { font-style: normal; color: var(--accent); }
 .chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
 .chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.ad { background: var(--ad); border: 1px dashed var(--ad-line); border-radius: 12px; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; max-width: 100%; margin-inline: auto; width: 100%; }
-.ad b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
-.ad-728 { max-width: 728px; min-height: 90px; }
-.ad-970 { max-width: 970px; min-height: 250px; }
-.ad-300x250 { max-width: 300px; min-height: 250px; }
-.ad-300x600 { max-width: 300px; min-height: 600px; }
-.ad-feed { grid-column: 1 / -1; min-height: 120px; }
-.ad-anchor { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; border-radius: 0; border-width: 1px 0 0; min-height: 50px; padding-bottom: env(safe-area-inset-bottom, 0px); flex-direction: row; gap: 8px; }
-.ad-anchor button { min-height: 44px; min-width: 44px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 18px; cursor: pointer; }
-@media (min-width: 761px) { .ad-anchor { display: none; } }
-@media (max-width: 760px) { body { padding-bottom: 60px; } }
-.layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding-block: 20px 32px; }
-.results { flex: 999 1 640px; min-width: 0; display: grid; gap: 14px; }
-.rail { flex: 1 1 300px; max-width: 320px; display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
-@media (max-width: 1000px) { .rail { display: none; } }
+.ad { display: block; max-width: 100%; margin-inline: auto; width: 100%; text-align: center; overflow: hidden; }
+.ad-feed { grid-column: 1 / -1; }
+.layout { padding-block: 20px 32px; }
+.results { min-width: 0; display: grid; gap: 14px; }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 14px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.pic { aspect-ratio: 4 / 3; max-width: 100%; border-radius: 10px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pic { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 10px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: var(--accent); }
 .pic.has-img { background: #FFFFFF; }
-.pic img { width: 100%; height: 100%; object-fit: contain; padding: 10px; box-sizing: border-box; }
+.pic img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
 .pic span { font-size: 12px; color: var(--muted); }
-.brand { color: var(--muted); font-size: 13px; }
-.card h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.brand { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card h2 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
 .card h2 a { color: var(--ink); text-decoration: none; }
 .card h2 a:hover { text-decoration: underline; }
 .from { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.from strong { font-size: 24px; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
-.from span { color: var(--muted); font-size: 13px; }
-.save { font-size: 12px; font-weight: 700; color: var(--best); }
-.offers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.offers li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 7px; border-bottom: 1px solid var(--line); font-size: 14px; }
-.offers .best { font-size: 10px; font-weight: 700; color: var(--best); letter-spacing: 0.08em; text-transform: uppercase; margin-inline-start: 6px; }
-.offers .price { font-variant-numeric: tabular-nums; font-weight: 600; }
-.offers a { min-height: 38px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 9px; background: var(--ink); color: var(--bg); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.offers li:first-child a { background: var(--accent); color: var(--accent-ink); }
+.from strong { font-size: 17px; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+.from span { color: var(--muted); font-size: 12px; }
+.save { font-size: 11px; font-weight: 700; color: var(--best); }
+.offers { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.offers li { min-width: 0; }
+.offers a { min-height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 4px 6px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.offers a:hover { border-color: var(--accent); }
+.offers a small { font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.offers li.best a { border-color: var(--best); }
+.offers li.best a small { color: var(--best); font-weight: 700; }
 .empty { padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 16px; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 8px; }
 .box h3 { margin: 0; font-size: 16px; }
@@ -102,7 +96,7 @@ footer a { color: var(--muted); }
   <header>
     <div class="wrap">
       <a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>
-      <nav aria-label="Main"><a href="#deals">Deals</a><a href="#guides">Guides</a><a href="#faq">How it works</a></nav>
+      <nav aria-label="Main"><a href="./">Deals</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a></nav>
     </div>
   </header>
 
@@ -117,8 +111,7 @@ footer a { color: var(--muted); }
         <select id="sort"><option value="low">Lowest price</option><option value="save">Biggest saving</option><option value="stores">Most stores</option></select>
       </form>
       <div class="chips" id="chips"></div>
-      <!-- AD SLOT 1: leaderboard 728x90 (responsive) -->
-      <div class="ad ad-728"><b>Advertisement</b><span>728 × 90 · responsive</span></div>
+      <!--AD:top-->
     </div>
   </section>
 
@@ -129,49 +122,10 @@ footer a { color: var(--muted); }
         <div class="grid" id="grid"></div>
         <p class="empty" id="empty" hidden>No products match. Try another search or category.</p>
       </main>
-      <aside class="rail" aria-label="Sidebar">
-        <!-- AD SLOT 2: medium rectangle 300x250 -->
-        <div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
-        <form class="box" id="alertBox">
-          <h3>Weekly price drops</h3>
-          <p>One email a week with the biggest beauty price drops near you.</p>
-          <label for="alertEmail" class="sr">Email address</label>
-          <input id="alertEmail" type="email" autocomplete="email" placeholder="you@example.com">
-          <button type="submit">Send me deals</button>
-          <p id="alertDone" hidden>Preview only: no email was saved.</p>
-        </form>
-        <!-- AD SLOT 3: half page 300x600 -->
-        <div class="ad ad-300x600"><b>Advertisement</b><span>300 × 600</span></div>
-      </aside>
     </div>
   </div>
 
-  <!-- AD SLOT 5: billboard 970x250 (responsive) -->
-  <div class="wrap"><div class="ad ad-970"><b>Advertisement</b><span>970 × 250 · responsive</span></div></div>
-
-  <section class="wrap block" id="guides">
-    <h2 class="display">Buying guides</h2>
-    <div class="glist">
-      <a class="guide" href="guide-face-sunscreens.html"><small>Guide</small><strong>How to choose a face sunscreen</strong><span>9 popular picks for every skin type</span></a>
-      <a class="guide" href="guide-serum-dupes.html"><small>Dupes</small><strong>Cheaper alternatives to cult serums</strong><span>Same key ingredients, lower price</span></a>
-      <a class="guide" href="guide-drugstore-moisturizers.html"><small>Guide</small><strong>Best moisturizers for every skin type</strong><span>Drugstore staples and premium favourites</span></a>
-      <a class="guide" href="guide-retinol-beginners.html"><small>Guide</small><strong>Retinol for beginners</strong><span>How to start and what to try first</span></a>
-      <a class="guide" href="guide-drugstore-mascaras.html"><small>Makeup</small><strong>Best mascaras for length and volume</strong><span>Drugstore and premium picks</span></a>
-      <a class="guide" href="guide-damaged-hair.html"><small>Hair</small><strong>How to repair damaged hair</strong><span>Bond builders, masks and heat protection</span></a>
-    </div>
-  </section>
-
-  <section class="wrap block" id="faq">
-    <h2 class="display">How Butyfy works</h2>
-    <div class="faq">
-      <details open><summary>Where do the prices come from?</summary><p>From the stores’ own affiliate programs, refreshed every week. Where a store doesn’t share a live price with us yet, the See price button takes you straight to that store so you see today’s price there.</p></details>
-      <details><summary>Is Butyfy free?</summary><p>Yes. Stores pay us a small commission when you buy through our links, at no extra cost to you. We also show ads.</p></details>
-      <details><summary>Why are prices different in my country?</summary><p>Butyfy shows stores that deliver where you are, in your currency. You can change the region at the bottom of any page.</p></details>
-    </div>
-  </section>
-
-  <!-- AD SLOT 6: footer leaderboard 728x90 -->
-  <div class="wrap" style="padding-block: 0 24px"><div class="ad ad-728"><b>Advertisement</b><span>728 × 90 · responsive</span></div></div>
+  <div class="wrap"><!--AD:bottom--></div>
 
   <footer>
     <div class="wrap">
@@ -180,13 +134,11 @@ footer a { color: var(--muted); }
         <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option></select>
       </div>
       <span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases. Prices are set by each store and can change.</span>
-      <nav aria-label="Footer"><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
+      <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
       <span>© 2026 Butyfy · butyfy.com</span>
     </div>
   </footer>
 
-  <!-- AD SLOT 7: mobile anchor 320x50 (phones only) -->
-  <div class="ad ad-anchor" id="anchor"><b>Advertisement</b><span>320 × 50</span><button type="button" id="anchorClose" aria-label="Close ad">×</button></div>
 </div>
 
 <script>
@@ -204,7 +156,7 @@ footer a { color: var(--muted); }
   var data = null, $ = function (id) { return document.getElementById(id); };
   function money(n) { var c = CUR[state.region]; try { return new Intl.NumberFormat(c[1], { style: 'currency', currency: c[0] }).format(n); } catch (e) { return c[0] + ' ' + n; } }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var BOTTLE = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="5" rx="1"></rect><path d="M7 7h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"></path></svg>';
+  var BOTTLE = '<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="5" rx="1"></rect><path d="M7 7h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"></path></svg>';
 
   function chips() {
     var box = $('chips'); box.innerHTML = '';
@@ -220,18 +172,14 @@ footer a { color: var(--muted); }
     c.appendChild(pic); c.appendChild(el('div', 'brand', r.p.brand));
     var h = el('h2'), a = el('a', null, r.p.name); a.href = 'p/' + r.p.id + '.html'; h.appendChild(a); c.appendChild(h);
     var from = el('div', 'from');
-    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source + ' · ' + r.offers.length + ' stores')); }
-    else { from.appendChild(el('span', null, 'Compare at ' + r.offers.length + (r.offers.length === 1 ? ' store' : ' stores'))); }
-    c.appendChild(from);
-    if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving) + ' vs. highest price'));
+    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source)); c.appendChild(from); }
+    if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving)));
     var ul = el('ul', 'offers');
-    r.offers.forEach(function (o, i) {
-      var li = el('li'), left = el('div'); left.appendChild(el('span', null, o.source));
-      if (i === 0 && r.offers.length > 1 && o.price != null) left.appendChild(el('span', 'best', 'Lowest'));
-      var right = el('div'); right.style.cssText = 'display:flex;align-items:center;gap:10px';
-      if (o.price != null) right.appendChild(el('span', 'price', money(o.price)));
-      var go = el('a', null, o.price != null ? 'Shop' : 'See price'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', 'Shop ' + r.p.name + ' at ' + o.source);
-      right.appendChild(go); li.appendChild(left); li.appendChild(right); ul.appendChild(li);
+    r.offers.slice(0, 4).forEach(function (o, i) {
+      var li = el('li'); if (i === 0 && r.priced && r.offers.length > 1 && o.price != null) li.className = 'best';
+      var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? 'Buy ' : 'See price of ') + r.p.name + ' at ' + o.source);
+      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', null, o.price != null ? money(o.price) : 'See price'));
+      li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul); return c;
   }
@@ -255,8 +203,11 @@ footer a { color: var(--muted); }
     });
     rows.forEach(function (r, i) {
       g.appendChild(card(r));
-      if ((i + 1) % 4 === 0 && i < rows.length - 1) { // AD SLOT 4: in-feed, after every 4 products
-        var ad = el('div', 'ad ad-feed'); ad.appendChild(el('b', null, 'Advertisement')); ad.appendChild(el('span', null, 'In-feed · responsive')); g.appendChild(ad);
+      var A = window.BUTYFY_ADS || {};
+      if (A.client && A.feed && (i + 1) % 12 === 0 && i < rows.length - 1) { // in-feed ad after every 2 rows
+        var ad = el('div', 'ad ad-feed'), ins = el('ins', 'adsbygoogle'); ins.style.display = 'block';
+        ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
+        ad.appendChild(ins); g.appendChild(ad); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {}
       }
     });
     $('count').textContent = rows.length + (rows.length === 1 ? ' product' : ' products');
@@ -268,8 +219,6 @@ footer a { color: var(--muted); }
   $('q').addEventListener('input', function (e) { state.q = e.target.value; grid(); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
-  $('alertBox').addEventListener('submit', function (e) { e.preventDefault(); $('alertDone').hidden = false; });
-  $('anchorClose').addEventListener('click', function () { $('anchor').hidden = true; document.body.style.paddingBottom = '0'; });
   chips();
   fetch('data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { data = d; $('notice').hidden = !d.sample; grid(); })

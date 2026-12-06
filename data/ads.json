@@ -1,0 +1,7 @@
+{
+ "_help": "AdSense ad unit slot IDs (the numbers in data-ad-slot). Leave empty to show no box there; Auto ads still work with all slots empty.",
+ "top": "",
+ "feed": "",
+ "bottom": "",
+ "product": ""
+}
