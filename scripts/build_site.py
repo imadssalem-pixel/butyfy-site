@@ -77,7 +77,8 @@ def main():
     data = json.load(open("data/products.json", encoding="utf-8"))
     prods = data["products"]
     # Openly licensed photos (Open Beauty Facts, CC BY-SA) found by scripts/find_photos.py
-    photos = json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") else {}
+    # Open Beauty Facts photos switched off 2026-12-06 (owner's choice). Set USE_OBF_PHOTOS=1 to bring them back.
+    photos = (json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") and os.environ.get("USE_OBF_PHOTOS") == "1" else {})
     for p in prods:
         if not p.get("image") and p["id"] in photos:
             p["image"] = photos[p["id"]]["image"]; p["image_credit"] = photos[p["id"]]["source"]

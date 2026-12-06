@@ -1,8 +1,6 @@
 name: Find product photos
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: "0 3 1 * *"   # 1st of every month, for new products
+  workflow_dispatch: {}   # monthly schedule removed: Open Beauty Facts photos are switched off
 permissions:
   contents: write
   actions: write
