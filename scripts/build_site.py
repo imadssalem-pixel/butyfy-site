@@ -42,7 +42,7 @@ def money(v, region):
 
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
-FOOTNAV = '<nav aria-label="Footer"><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
+FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
 
 def ad(name):
     """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
@@ -91,10 +91,8 @@ def main():
     for f in os.listdir("static"):
         shutil.copy(os.path.join("static", f), os.path.join("dist", f))
 
-    # Home page: real HTML links to every product so crawlers see them without JavaScript.
-    links = "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["name"])} price comparison</a></li>' for p in prods)
-    static = f'<section class="wrap block"><h2 class="display">All products</h2><ul style="columns:2 260px;margin:0;padding-inline-start:20px">{links}</ul></section>'
-    body_out = ads_in(body.replace('  <footer>', static + '\n  <footer>', 1))
+    # Home page (product links for crawlers live on all-products.html).
+    body_out = ads_in(body)
     body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or "").strip()}) + ';</script>\n<script>', 1)
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Butyfy", "url": SITE + "/"}
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
@@ -188,6 +186,27 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 </html>
 ''')
         extra_urls.append(f"{SITE}/{slug}.html")
+
+    # All products: plain list of every product page (good for search engines), linked from the footer.
+    by_cat = "".join(
+        f'<h2>{e(CATS.get(c, c))}</h2><ul style="columns:2 260px;margin:0 0 20px;padding-inline-start:20px">'
+        + "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["brand"])} {e(p["name"])}</a></li>' for p in prods if p["cat"] == c) + "</ul>"
+        for c in CATS if any(p["cat"] == c for p in prods))
+    with open("dist/all-products.html", "w", encoding="utf-8") as f:
+        f.write(head("All products | Butyfy", f"Every beauty product on Butyfy: {len(prods)} skincare, makeup, hair, fragrance and body products with prices compared across stores.",
+                     "/all-products.html", fonts + "\n" + style + "\n")
+                + f'''</head>
+<body>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<main class="wrap block" style="padding-top:28px;max-width:1100px">
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">All products</h1>
+{by_cat}
+</main>
+<footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
+</body>
+</html>
+''')
+    extra_urls.append(f"{SITE}/all-products.html")
 
     # Skimlinks: affiliate links for thousands of stores, loaded just before </body> on every page.
     if SKIMLINKS_JS:
