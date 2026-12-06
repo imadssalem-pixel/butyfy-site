@@ -8,7 +8,8 @@ import html, json, os, re, shutil
 from datetime import date
 
 SITE = "https://butyfy.com"
-ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"  # e.g. ca-pub-1234567890123456, set after approval
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
+GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
 CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body"}
 e = html.escape
@@ -16,6 +17,9 @@ e = html.escape
 def head(title, desc, path, extra=""):
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
            if ADSENSE_CLIENT else "")
+    if GA_ID:
+        ads = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") + ads
     return f"""<!doctype html>
 <html lang="en">
 <head>

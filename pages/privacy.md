@@ -9,6 +9,9 @@ description: How Butyfy handles your data, cookies and advertising.
 <li><strong>Preferences:</strong> if you change the region, your choice is saved in your browser's local storage.</li>
 <li><strong>Email alerts:</strong> if you sign up for price-drop emails, we store your email address only to send those emails. You can unsubscribe at any time.</li>
 </ul>
+<h2>Analytics</h2>
+<p>We use Google Analytics to count visits and see which pages are popular. It uses cookies and collects information such as the pages you view and your approximate location. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
+
 <h2>Advertising and cookies</h2>
 <p>We use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com">Google Ads Settings</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>
 <p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before any advertising cookies are used.</p>
