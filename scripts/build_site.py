@@ -14,7 +14,22 @@ ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
-CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body", "acc": "Accessories"}
+
+# Shop-by collections like Cult Beauty's menu (Korean Beauty, Men, Gifts & Sets, Trending). A product keeps its main category.
+KBEAUTY = set("COSRX|Beauty of Joseon|Anua|Round Lab|Skin1004|Torriden|Innisfree|Some By Mi|Medicube|Laneige|Dr. Jart+|Sulwhasoo|Biodance|Etude|Missha|Klairs|Banila Co|Purito|Mixsoon|Isntree|Neogen|Peripera|rom&nd|Holika Holika|TonyMoly|Mediheal|I'm From|Abib|Goodal|Aestura|Illiyoon|Hanyul|Pyunkang Yul|Benton|Heimish|Ma:nyo|Numbuzin|Axis-Y|Haruharu Wonder|Tirtir|Clio|Amuse|Hince|Krave Beauty|Then I Met You".split("|"))
+GIFT_RE = re.compile(r"\b(set|kit|gift|trio|advent|collection|discovery|coffret|bundle)\b", re.I)
+MEN_RE = re.compile(r"\b(men|men's|mens|for him|beard|homme|aftershave|after shave|cologne for men)\b", re.I)
+MEN_BRANDS = {"Old Spice", "Gillette", "Every Man Jack", "Harry's", "Bulldog", "Cremo", "Dr. Squatch", "Jack Black", "Baxter of California"}
+def collections_for(p):
+    c = []
+    if p["brand"] in KBEAUTY: c.append("kbeauty")
+    name = p["name"]
+    if (MEN_RE.search(name) or p["brand"] in MEN_BRANDS or (p["cat"] == "frag" and p.get("sub") == "Men")) and not re.search(r"women", name, re.I): c.append("men")
+    if GIFT_RE.search(name): c.append("gifts")
+    if (p.get("rank") or 999) <= 8: c.append("trending")
+    return c
+
+CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Haircare", "frag": "Fragrance", "body": "Bodycare", "acc": "Accessories"}
 e = html.escape
 
 def head(title, desc, path, extra=""):
@@ -99,6 +114,7 @@ def main():
                 break
     for p in prods:
         p["sub"] = sub_for(p)
+        p["cols"] = collections_for(p)
     data["subs"] = sub_order()
     # Brand logos: each brand's own site icon via Google's public favicon service (brand -> domain in data/brand_domains.json).
     doms = json.load(open("data/brand_domains.json", encoding="utf-8")) if os.path.exists("data/brand_domains.json") else {}
