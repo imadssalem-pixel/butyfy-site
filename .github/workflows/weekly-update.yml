@@ -1,0 +1,38 @@
+name: Build and publish
+on:
+  schedule:
+    - cron: "0 6 * * 5"   # every Friday 06:00 UTC
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh prices from the listings sheet
+        if: ${{ env.SHEET_CSV_URL != '' }}
+        run: python scripts/update_listings.py
+      - name: Build pages, sitemap and robots.txt
+        env:
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+        run: python scripts/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

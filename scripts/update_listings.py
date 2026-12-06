@@ -1,0 +1,53 @@
+"""Weekly refresh: turn the Butyfy listings sheet (CSV) into data/products.json.
+
+The sheet has one row per product, country and store:
+id, cat, brand, name, country (US, UK or EU), source, price, url, image
+(image: a link to a photo you own or the brand approved; leave empty for a placeholder)
+
+Set SHEET_CSV_URL to the sheet's "Publish to web" CSV link, or pass a local CSV path.
+Set SAMPLE=1 while the sheet still holds sample rows, so the site shows the sample banner.
+"""
+import csv, io, json, os, sys, urllib.request
+from datetime import date
+
+def load_rows(src):
+    if src.startswith("http"):
+        with urllib.request.urlopen(src, timeout=60) as r:
+            text = r.read().decode("utf-8-sig")
+    else:
+        with open(src, encoding="utf-8-sig") as f:
+            text = f.read()
+    return list(csv.DictReader(io.StringIO(text)))
+
+def main():
+    src = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SHEET_CSV_URL")
+    if not src:
+        sys.exit("Give a CSV path or set SHEET_CSV_URL")
+    products = {}
+    for row in load_rows(src):
+        pid = (row.get("id") or "").strip()
+        country = (row.get("country") or "").strip().upper()
+        if not pid or country not in ("US", "UK", "EU"):
+            continue
+        try:
+            price = float(row["price"])
+        except (KeyError, ValueError):
+            continue
+        p = products.setdefault(pid, {
+            "id": pid, "cat": row.get("cat", "").strip(), "brand": row.get("brand", "").strip(),
+            "name": (row.get("name") or row.get("name_en") or "").strip(),
+            "image": (row.get("image") or "").strip() or None,
+            "offers": {"US": [], "UK": [], "EU": []},
+        })
+        p["offers"][country].append({"source": row.get("source", "").strip(),
+                                     "price": int(price) if price.is_integer() else price,
+                                     "url": row.get("url", "").strip() or "#"})
+    out = {"sample": os.environ.get("SAMPLE") == "1", "updated": date.today().isoformat(),
+           "products": list(products.values())}
+    os.makedirs("data", exist_ok=True)
+    with open("data/products.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"Wrote {len(out['products'])} products")
+
+if __name__ == "__main__":
+    main()

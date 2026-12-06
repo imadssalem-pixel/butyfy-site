@@ -1,0 +1,747 @@
+{
+ "sample": true,
+ "updated": "2026-12-06",
+ "note": "SAMPLE DATA. Products, stores and prices are placeholders to show the layout.",
+ "products": [
+  {
+   "id": "vitamin-c-serum-30ml",
+   "cat": "skin",
+   "brand": "Sample Brand A",
+   "name": "Vitamin C serum 30ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 24.0,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 22.32,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 26.88,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 25.92,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 19.68,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 19.2,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 20.4,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 18.72,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 22.32,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 21.12,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 22.8,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 25.2,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "matte-lipstick",
+   "cat": "makeup",
+   "brand": "Sample Brand B",
+   "name": "Long-wear matte lipstick",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Walmart",
+      "price": 17.76,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 17.21,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 20.72,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 19.05,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Boots",
+      "price": 16.28,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 14.8,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 15.72,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Douglas",
+      "price": 18.87,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 16.28,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 17.57,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gel-moisturiser-50ml",
+   "cat": "skin",
+   "brand": "Sample Brand C",
+   "name": "Hydrating gel moisturiser 50ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 21.0,
+      "url": "#"
+     },
+     {
+      "source": "Walmart",
+      "price": 20.16,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 19.53,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 22.68,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 21.63,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 17.22,
+      "url": "#"
+     },
+     {
+      "source": "Boots",
+      "price": 18.48,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 16.8,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 16.38,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 19.53,
+      "url": "#"
+     },
+     {
+      "source": "Douglas",
+      "price": 21.42,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 18.48,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 22.05,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "argan-hair-oil-100ml",
+   "cat": "hair",
+   "brand": "Sample Brand D",
+   "name": "Argan repair hair oil 100ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 16.0,
+      "url": "#"
+     },
+     {
+      "source": "Walmart",
+      "price": 15.36,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 17.92,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 17.28,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 16.48,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 13.12,
+      "url": "#"
+     },
+     {
+      "source": "Boots",
+      "price": 14.08,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 13.6,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 12.48,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 14.88,
+      "url": "#"
+     },
+     {
+      "source": "Douglas",
+      "price": 16.32,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 15.2,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 16.8,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rose-eau-de-parfum-50ml",
+   "cat": "frag",
+   "brand": "Sample Brand E",
+   "name": "Rose eau de parfum 50ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 68.0,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 63.24,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 76.16,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 73.44,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 55.76,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 54.4,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 57.8,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 53.04,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 63.24,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 59.84,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 64.6,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 71.4,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "skin-tint-spf30",
+   "cat": "makeup",
+   "brand": "Sample Brand A",
+   "name": "Skin tint SPF 30",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Walmart",
+      "price": 30.72,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 29.76,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 35.84,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 32.96,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Boots",
+      "price": 28.16,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 25.6,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 27.2,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Douglas",
+      "price": 32.64,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 28.16,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 30.4,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shea-body-butter-200ml",
+   "cat": "body",
+   "brand": "Sample Brand C",
+   "name": "Shea body butter 200ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 12.5,
+      "url": "#"
+     },
+     {
+      "source": "Walmart",
+      "price": 12.0,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 11.62,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 13.5,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 12.88,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 10.25,
+      "url": "#"
+     },
+     {
+      "source": "Boots",
+      "price": 11.0,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 10.0,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 9.75,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 11.62,
+      "url": "#"
+     },
+     {
+      "source": "Douglas",
+      "price": 12.75,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 11.0,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 13.12,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mineral-sunscreen-spf50",
+   "cat": "skin",
+   "brand": "Sample Brand B",
+   "name": "Mineral sunscreen SPF 50",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 19.0,
+      "url": "#"
+     },
+     {
+      "source": "Walmart",
+      "price": 18.24,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 21.28,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 20.52,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 19.57,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 15.58,
+      "url": "#"
+     },
+     {
+      "source": "Boots",
+      "price": 16.72,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 16.15,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 14.82,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 17.67,
+      "url": "#"
+     },
+     {
+      "source": "Douglas",
+      "price": 19.38,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 18.05,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 19.95,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "retinol-night-cream",
+   "cat": "skin",
+   "brand": "Sample Brand F",
+   "name": "Retinol night cream 50ml",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": 29.0,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 26.97,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 32.48,
+      "url": "#"
+     },
+     {
+      "source": "Ulta Beauty",
+      "price": 31.32,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Amazon UK",
+      "price": 23.78,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 23.2,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 24.65,
+      "url": "#"
+     },
+     {
+      "source": "eBay UK",
+      "price": 22.62,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Amazon.de",
+      "price": 26.97,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 25.52,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 27.55,
+      "url": "#"
+     },
+     {
+      "source": "Sephora EU",
+      "price": 30.45,
+      "url": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "volumising-mascara",
+   "cat": "makeup",
+   "brand": "Sample Brand B",
+   "name": "Volumising mascara",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Walmart",
+      "price": 13.44,
+      "url": "#"
+     },
+     {
+      "source": "eBay",
+      "price": 13.02,
+      "url": "#"
+     },
+     {
+      "source": "Sephora",
+      "price": 15.68,
+      "url": "#"
+     },
+     {
+      "source": "Target",
+      "price": 14.42,
+      "url": "#"
+     }
+    ],
+    "UK": [
+     {
+      "source": "Boots",
+      "price": 12.32,
+      "url": "#"
+     },
+     {
+      "source": "Lookfantastic",
+      "price": 11.2,
+      "url": "#"
+     },
+     {
+      "source": "Superdrug",
+      "price": 11.9,
+      "url": "#"
+     }
+    ],
+    "EU": [
+     {
+      "source": "Douglas",
+      "price": 14.28,
+      "url": "#"
+     },
+     {
+      "source": "Notino",
+      "price": 12.32,
+      "url": "#"
+     },
+     {
+      "source": "Flaconi",
+      "price": 13.3,
+      "url": "#"
+     }
+    ]
+   }
+  }
+ ]
+}

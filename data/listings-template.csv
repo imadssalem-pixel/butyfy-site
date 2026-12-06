@@ -1,0 +1,4 @@
+id,cat,brand,name,country,source,price,url,image
+vitamin-c-serum-30ml,skin,Sample Brand A,Vitamin C serum 30ml,US,Amazon,24.00,https://www.amazon.com/,
+vitamin-c-serum-30ml,skin,Sample Brand A,Vitamin C serum 30ml,UK,Boots,21.10,https://www.boots.com/,
+vitamin-c-serum-30ml,skin,Sample Brand A,Vitamin C serum 30ml,EU,Douglas,24.50,https://www.douglas.de/,

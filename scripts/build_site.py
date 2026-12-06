@@ -1,0 +1,128 @@
+"""Build the Butyfy site into dist/ for GitHub Pages.
+
+Makes: index.html, one SEO page per product (p/<id>.html), sitemap.xml,
+robots.txt (open to Google and AI crawlers), llms.txt, CNAME, data/products.json.
+Run: python scripts/build_site.py   (reads src/index.html and data/products.json)
+"""
+import html, json, os, re, shutil
+from datetime import date
+
+SITE = "https://butyfy.com"
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456, set after approval
+REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
+CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body"}
+e = html.escape
+
+def head(title, desc, path, extra=""):
+    ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
+           if ADSENSE_CLIENT else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Butyfy">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
+<meta name="twitter:card" content="summary_large_image">
+{ads}{extra}"""
+
+def money(v, region):
+    return f"{REGIONS[region][2]}{v:,.2f}"
+
+def main():
+    tpl = open("src/index.html", encoding="utf-8").read()
+    style = re.search(r"<style>.*?</style>", tpl, re.S).group(0)
+    fonts = re.search(r'<link rel="stylesheet"[^>]+>', tpl).group(0)
+    body = tpl[tpl.index('<div id="app">'):]
+    data = json.load(open("data/products.json", encoding="utf-8"))
+    prods = data["products"]
+    shutil.rmtree("dist", ignore_errors=True)
+    os.makedirs("dist/p"); os.makedirs("dist/data")
+    shutil.copy("data/products.json", "dist/data/products.json")
+
+    # Home page: real HTML links to every product so crawlers see them without JavaScript.
+    links = "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["name"])} price comparison</a></li>' for p in prods)
+    static = f'<section class="wrap block"><h2 class="display">All products</h2><ul style="columns:2 260px;margin:0;padding-inline-start:20px">{links}</ul></section>'
+    body_out = body.replace('<section class="wrap block" id="faq">', static + '\n  <section class="wrap block" id="faq">')
+    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Butyfy", "url": SITE + "/"}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)]}
+    ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n<script type="application/ld+json">{json.dumps(faq)}</script>\n'
+    desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."
+    with open("dist/index.html", "w", encoding="utf-8") as f:
+        f.write(head("Butyfy: compare beauty prices across every store", desc, "/", fonts + "\n" + style + "\n" + ld)
+                + "</head>\n<body>\n" + body_out + "\n</body>\n</html>\n")
+
+    # One page per product, prices for every region as plain HTML tables plus Product schema.
+    for p in prods:
+        sections, offers_ld = [], []
+        for rg, (rname, cur, _) in REGIONS.items():
+            offs = sorted(p["offers"].get(rg, []), key=lambda o: o["price"])
+            if not offs:
+                continue
+            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(offs) > 1 else ""}</div>'
+                           f'<div style="display:flex;align-items:center;gap:10px"><span class="price">{money(o["price"], rg)}</span>'
+                           f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">Shop</a></div></li>' for i, o in enumerate(offs))
+            sections.append(f'<section class="card" data-region="{rg}"><h2>Prices in {rname}</h2>'
+                            f'<p class="from"><strong>{money(offs[0]["price"], rg)}</strong><span>lowest of {len(offs)} stores, at {e(offs[0]["source"])}</span></p>'
+                            f'<ul class="offers">{rows}</ul></section>')
+            offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": offs[0]["price"],
+                              "highPrice": offs[-1]["price"], "offerCount": len(offs), "areaServed": rname})
+        cat = CATS.get(p["cat"], "Beauty")
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["brand"]},
+              "category": cat, "url": f'{SITE}/p/{p["id"]}.html', "offers": offers_ld}
+        if p.get("image"):
+            ld["image"] = p["image"]
+        us = sorted(p["offers"].get("US", []), key=lambda o: o["price"])
+        d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(o["source"] for o in us[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
+        page = (head(f'{p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
+                     fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                + f'''</head>
+<body>
+<header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a></div></header>
+<main class="wrap block" style="padding-top:28px;max-width:860px">
+<p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["name"])}</h1>
+<p class="sub">{e(p["brand"])} · {e(cat)}. Prices checked {e(data["updated"])}. Stores set their own prices, which can change.</p>
+<!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
+<div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
+<!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
+</main>
+<footer><div class="wrap"><span>Butyfy earns a commission when you buy through some links, at no extra cost to you.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<script>
+(function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
+var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
+var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
+</script>
+</body>
+</html>
+''')
+        with open(f'dist/p/{p["id"]}.html', "w", encoding="utf-8") as f:
+            f.write(page)
+
+    today = data.get("updated") or date.today().isoformat()
+    urls = [SITE + "/"] + [f'{SITE}/p/{p["id"]}.html' for p in prods]
+    with open("dist/sitemap.xml", "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    with open("dist/robots.txt", "w") as f:
+        f.write("# Open to search engines and AI assistants\nUser-agent: *\nAllow: /\n\n"
+                "User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\n"
+                "User-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\n"
+                f"Sitemap: {SITE}/sitemap.xml\n")
+    with open("dist/llms.txt", "w", encoding="utf-8") as f:
+        f.write("# Butyfy\n\n> Butyfy compares beauty product prices across online stores in the United States, the United Kingdom and Europe, updated at least weekly.\n\n## Products\n\n"
+                + "".join(f'- [{p["name"]} price comparison]({SITE}/p/{p["id"]}.html): {p["brand"]}, {CATS.get(p["cat"], "Beauty")}\n' for p in prods))
+    with open("dist/CNAME", "w") as f:
+        f.write("butyfy.com\n")
+    if ADSENSE_CLIENT:
+        with open("dist/ads.txt", "w") as f:
+            f.write(f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+    print(f"Built {len(prods)} product pages into dist/")
+
+if __name__ == "__main__":
+    main()
