@@ -9,7 +9,8 @@ from datetime import date
 
 SITE = "https://butyfy.com"
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
-GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
+GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
+SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
 CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body"}
 e = html.escape
@@ -141,6 +142,15 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 </html>
 ''')
         extra_urls.append(f"{SITE}/{slug}.html")
+
+    # Skimlinks: affiliate links for thousands of stores, loaded just before </body> on every page.
+    if SKIMLINKS_JS:
+        tag = f'<script type="text/javascript" src="{SKIMLINKS_JS}"></script>\n</body>'
+        for root, _, files in os.walk("dist"):
+            for fn in files:
+                if fn.endswith(".html"):
+                    fp = os.path.join(root, fn); h = open(fp, encoding="utf-8").read()
+                    open(fp, "w", encoding="utf-8").write(h.replace("</body>", tag, 1))
 
     today = data.get("updated") or date.today().isoformat()
     urls = [SITE + "/"] + extra_urls + [f'{SITE}/p/{p["id"]}.html' for p in prods]

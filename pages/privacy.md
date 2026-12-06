@@ -16,6 +16,7 @@ description: How Butyfy handles your data, cookies and advertising.
 <p>We use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com">Google Ads Settings</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>
 <p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before any advertising cookies are used.</p>
 <h2>Affiliate links</h2>
+<p>We use Skimlinks to turn some links to stores into affiliate links. Skimlinks may set cookies to record that a purchase came from Butyfy. See the <a href="https://skimlinks.com/privacy-policy/">Skimlinks privacy policy</a>.</p>
 <p>When you click a link to a store, that store may set its own cookies to record that you came from Butyfy. Their privacy policies apply on their sites.</p>
 <h2>Your rights</h2>
 <p>You can ask us to see or delete any personal data we hold about you. Contact us by email (address coming soon).</p>
