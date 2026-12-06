@@ -66,38 +66,45 @@ def main():
     for p in prods:
         sections, offers_ld = [], []
         for rg, (rname, cur, _) in REGIONS.items():
-            offs = sorted(p["offers"].get(rg, []), key=lambda o: o["price"])
+            offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0))
             if not offs:
                 continue
-            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(offs) > 1 else ""}</div>'
-                           f'<div style="display:flex;align-items:center;gap:10px"><span class="price">{money(o["price"], rg)}</span>'
-                           f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">Shop</a></div></li>' for i, o in enumerate(offs))
-            sections.append(f'<section class="card" data-region="{rg}"><h2>Prices in {rname}</h2>'
-                            f'<p class="from"><strong>{money(offs[0]["price"], rg)}</strong><span>lowest of {len(offs)} stores, at {e(offs[0]["source"])}</span></p>'
+            priced = [o for o in offs if o.get("price") is not None]
+            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}</div>'
+                           f'<div style="display:flex;align-items:center;gap:10px">'
+                           + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
+                           + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a></div></li>' for i, o in enumerate(offs))
+            summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>lowest of {len(priced)} stores, at {e(priced[0]["source"])}</span></p>'
+                       if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
+            sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}'
                             f'<ul class="offers">{rows}</ul></section>')
-            offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": offs[0]["price"],
-                              "highPrice": offs[-1]["price"], "offerCount": len(offs), "areaServed": rname})
+            if priced:
+                offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
+                                  "highPrice": priced[-1]["price"], "offerCount": len(priced), "areaServed": rname})
         cat = CATS.get(p["cat"], "Beauty")
         ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["brand"]},
-              "category": cat, "url": f'{SITE}/p/{p["id"]}.html', "offers": offers_ld}
+              "category": cat, "url": f'{SITE}/p/{p["id"]}.html'}
+        if offers_ld:
+            ld["offers"] = offers_ld
         if p.get("image"):
             ld["image"] = p["image"]
-        us = sorted(p["offers"].get("US", []), key=lambda o: o["price"])
-        d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(o["source"] for o in us[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
-        page = (head(f'{p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
+        us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
+        stores = sorted({o["source"] for v in p["offers"].values() for o in v})
+        d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
+        page = (head(f'{p["brand"]} {p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
 <header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a></div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
-<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["name"])}</h1>
-<p class="sub">{e(p["brand"])} · {e(cat)}. Prices checked {e(data["updated"])}. Stores set their own prices, which can change.</p>
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
+<p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
 <!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 <!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
 </main>
-<footer><div class="wrap"><span>Butyfy earns a commission when you buy through some links, at no extra cost to you.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap"><span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
 var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}

@@ -29,10 +29,13 @@ def main():
         country = (row.get("country") or "").strip().upper()
         if not pid or country not in ("US", "UK", "EU"):
             continue
+        url = (row.get("url") or "").strip()
         try:
             price = float(row["price"])
-        except (KeyError, ValueError):
-            continue
+        except (KeyError, ValueError, TypeError):
+            if not url:
+                continue
+            price = None  # no price yet: the site shows a "See price" link
         p = products.setdefault(pid, {
             "id": pid, "cat": row.get("cat", "").strip(), "brand": row.get("brand", "").strip(),
             "name": (row.get("name") or row.get("name_en") or "").strip(),
@@ -40,8 +43,8 @@ def main():
             "offers": {"US": [], "UK": [], "EU": []},
         })
         p["offers"][country].append({"source": row.get("source", "").strip(),
-                                     "price": int(price) if price.is_integer() else price,
-                                     "url": row.get("url", "").strip() or "#"})
+                                     "price": price if price is None or not price.is_integer() else int(price),
+                                     "url": url or "#"})
     out = {"sample": os.environ.get("SAMPLE") == "1", "updated": date.today().isoformat(),
            "products": list(products.values())}
     os.makedirs("data", exist_ok=True)

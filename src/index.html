@@ -160,7 +160,7 @@ footer a { color: var(--muted); }
   <section class="wrap block" id="faq">
     <h2 class="display">How Butyfy works</h2>
     <div class="faq">
-      <details open><summary>Where do the prices come from?</summary><p>From the stores’ own product feeds, shared with us through their affiliate programs, and checked at least once a week.</p></details>
+      <details open><summary>Where do the prices come from?</summary><p>From the stores’ own affiliate programs, refreshed every week. Where a store doesn’t share a live price with us yet, the See price button takes you straight to that store so you see today’s price there.</p></details>
       <details><summary>Is Butyfy free?</summary><p>Yes. Stores pay us a small commission when you buy through our links, at no extra cost to you. We also show ads.</p></details>
       <details><summary>Why are prices different in my country?</summary><p>Butyfy shows stores that deliver where you are, in your currency. You can change the region at the bottom of any page.</p></details>
     </div>
@@ -175,7 +175,7 @@ footer a { color: var(--muted); }
         <label for="region">Prices shown for</label>
         <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option></select>
       </div>
-      <span>Butyfy earns a commission when you buy through some links, at no extra cost to you. Prices are set by each store and can change.</span>
+      <span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases. Prices are set by each store and can change.</span>
       <nav aria-label="Footer"><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
       <span>© 2026 Butyfy · butyfy.com</span>
     </div>
@@ -215,16 +215,18 @@ footer a { color: var(--muted); }
     else { pic.innerHTML = BOTTLE; pic.appendChild(el('span', null, 'Photo coming soon')); }
     c.appendChild(pic); c.appendChild(el('div', 'brand', r.p.brand));
     var h = el('h2'), a = el('a', null, r.p.name); a.href = 'p/' + r.p.id + '.html'; h.appendChild(a); c.appendChild(h);
-    var from = el('div', 'from'); from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source + ' · ' + r.offers.length + ' stores'));
+    var from = el('div', 'from');
+    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source + ' · ' + r.offers.length + ' stores')); }
+    else { from.appendChild(el('span', null, 'Compare at ' + r.offers.length + (r.offers.length === 1 ? ' store' : ' stores'))); }
     c.appendChild(from);
     if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving) + ' vs. highest price'));
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
       var li = el('li'), left = el('div'); left.appendChild(el('span', null, o.source));
-      if (i === 0 && r.offers.length > 1) left.appendChild(el('span', 'best', 'Lowest'));
+      if (i === 0 && r.offers.length > 1 && o.price != null) left.appendChild(el('span', 'best', 'Lowest'));
       var right = el('div'); right.style.cssText = 'display:flex;align-items:center;gap:10px';
-      right.appendChild(el('span', 'price', money(o.price)));
-      var go = el('a', null, 'Shop'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', 'Shop ' + r.p.name + ' at ' + o.source);
+      if (o.price != null) right.appendChild(el('span', 'price', money(o.price)));
+      var go = el('a', null, o.price != null ? 'Shop' : 'See price'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', 'Shop ' + r.p.name + ' at ' + o.source);
       right.appendChild(go); li.appendChild(left); li.appendChild(right); ul.appendChild(li);
     });
     c.appendChild(ul); return c;
@@ -233,15 +235,19 @@ footer a { color: var(--muted); }
     var g = $('grid'); g.innerHTML = ''; if (!data) return;
     var q = state.q.trim().toLowerCase();
     var rows = data.products.map(function (p) {
-      var offers = ((p.offers || {})[state.region] || []).slice().sort(function (a, b) { return a.price - b.price; });
-      return { p: p, offers: offers, low: offers.length ? offers[0].price : 0, saving: offers.length ? offers[offers.length - 1].price - offers[0].price : 0 };
+      var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
+      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
+      var priced = offers.filter(function (x) { return x.price != null; });
+      var low = priced.length ? priced[0].price : 0;
+      return { p: p, offers: offers, priced: priced.length > 0, low: low, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0 };
     }).filter(function (r) {
       return r.offers.length && (state.cat === 'all' || r.p.cat === state.cat) && (!q || (r.p.name + ' ' + r.p.brand).toLowerCase().indexOf(q) !== -1);
     });
     rows.sort(function (a, b) {
-      if (state.sort === 'save') return (b.saving / b.low) - (a.saving / a.low);
+      if (a.priced !== b.priced) return a.priced ? -1 : 1;
+      if (state.sort === 'save') return (b.low ? b.saving / b.low : 0) - (a.low ? a.saving / a.low : 0);
       if (state.sort === 'stores') return b.offers.length - a.offers.length;
-      return a.low - b.low;
+      return a.priced ? a.low - b.low : 0;
     });
     rows.forEach(function (r, i) {
       g.appendChild(card(r));
@@ -250,7 +256,7 @@ footer a { color: var(--muted); }
       }
     });
     $('count').textContent = rows.length + (rows.length === 1 ? ' product' : ' products');
-    $('updated').textContent = 'Prices checked ' + data.updated;
+    $('updated').textContent = 'Updated ' + data.updated;
     $('empty').hidden = rows.length > 0;
   }
   $('region').value = state.region;
