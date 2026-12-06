@@ -40,6 +40,7 @@ def head(title, desc, path, extra=""):
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
 
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
 FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
@@ -55,6 +56,16 @@ def ad(name):
 
 def ads_in(html_text):
     return re.sub(r"<!--AD:(\w+)-->", lambda m: ad(m.group(1)), html_text)
+
+def reviews_html(p, rv):
+    stars = lambda n: "★" * n + "☆" * (5 - n)
+    items = "".join(f'<li style="padding:12px 0;border-top:1px solid var(--line)"><div style="color:var(--accent);letter-spacing:2px" aria-label="{r["stars"]} out of 5">{stars(r["stars"])}</div>'
+                    f'<p style="margin:4px 0">{e(r["text"])}</p><small style="color:var(--muted)">{e(r["name"])} · {e(r["date"])}</small></li>' for r in rv)
+    avg = (f'<p class="sub" style="margin:0"><strong style="color:var(--ink)">{p["rating"]} out of 5</strong> from {len(rv)} {"review" if len(rv) == 1 else "reviews"}, best first</p>'
+           if rv else '<p class="sub" style="margin:0">No reviews yet. Be the first to share what you think.</p>')
+    return (f'<section class="card" id="reviews" style="margin-top:16px"><h2 style="margin:0">Reviews</h2>{avg}'
+            f'<ul style="list-style:none;margin:0;padding:0">{items}</ul>'
+            f'<a href="{FORM}{e(p["id"])}" target="_blank" rel="noopener" style="justify-self:start;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600">Write a review</a></section>')
 
 def main():
     tpl = open("src/index.html", encoding="utf-8").read()
@@ -83,6 +94,11 @@ def main():
             if (r.get("product_id") or "").strip() == p["id"] or (r.get("brand") or "").strip().lower() == p["brand"].lower() and not (r.get("product_id") or "").strip():
                 p["sponsored"] = (r.get("label") or "").strip() or "Sponsored"
                 break
+    reviews = json.load(open("data/reviews.json", encoding="utf-8")) if os.path.exists("data/reviews.json") else {}
+    for p in prods:
+        rv = reviews.get(p["id"]) or []
+        if rv:
+            p["rating"] = round(sum(r["stars"] for r in rv) / len(rv), 1); p["reviews"] = len(rv)
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
     json.dump(data, open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -125,6 +141,10 @@ def main():
               "category": cat, "url": f'{SITE}/p/{p["id"]}.html'}
         if offers_ld:
             ld["offers"] = offers_ld
+        if p.get("reviews"):
+            ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": p["rating"], "reviewCount": p["reviews"]}
+            ld["review"] = [{"@type": "Review", "reviewRating": {"@type": "Rating", "ratingValue": r["stars"]}, "author": {"@type": "Person", "name": r["name"]},
+                             "reviewBody": r["text"]} for r in (reviews.get(p["id"]) or [])[:5]]
         if p.get("image"):
             ld["image"] = p.get("image_large") or p["image"]
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
@@ -143,6 +163,7 @@ def main():
 {f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
+{reviews_html(p, reviews.get(p["id"]) or [])}
 
 </main>
 <footer><div class="wrap">{FOOTNAV}<span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>

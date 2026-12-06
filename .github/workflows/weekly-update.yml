@@ -28,6 +28,8 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID }}
         run: python scripts/ebay_enrich.py
+      - name: Approved reviews from the review form
+        run: python scripts/reviews.py
       - name: Build pages, sitemap and robots.txt
         env:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
