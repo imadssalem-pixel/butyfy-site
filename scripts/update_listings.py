@@ -19,12 +19,28 @@ def load_rows(src):
             text = f.read()
     return list(csv.DictReader(io.StringIO(text)))
 
+def merged_rows(sources):
+    """Rows from every source; a later source's row for the same product, country and store
+    replaces an earlier one (so a hand-filled sheet price replaces the plain search link).
+    Sheet rows with neither price nor url are ignored."""
+    rows = {}
+    for src in sources:
+        for row in load_rows(src):
+            if not (row.get("price") or "").strip() and not (row.get("url") or "").strip():
+                continue
+            key = ((row.get("id") or "").strip(), (row.get("country") or "").strip().upper(), (row.get("source") or "").strip().lower())
+            old = rows.get(key)
+            if old and not (row.get("url") or "").strip():
+                row = {**row, "url": old.get("url", "")}  # price typed without a link: keep the store link
+            rows[key] = row
+    return list(rows.values())
+
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SHEET_CSV_URL")
-    if not src:
-        sys.exit("Give a CSV path or set SHEET_CSV_URL")
+    sources = sys.argv[1:] or [os.environ.get("SHEET_CSV_URL")]
+    if not all(sources):
+        sys.exit("Give CSV paths or set SHEET_CSV_URL")
     products = {}
-    for row in load_rows(src):
+    for row in merged_rows(sources):
         pid = (row.get("id") or "").strip()
         country = (row.get("country") or "").strip().upper()
         if not pid or country not in ("US", "UK", "EU"):
