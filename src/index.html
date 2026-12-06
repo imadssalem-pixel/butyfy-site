@@ -283,13 +283,13 @@ footer a { color: var(--muted); }
     if (r.p.reviews) c.appendChild(el('div', 'stars', '★ ' + r.p.rating + ' (' + r.p.reviews + ')'));
     var h = el('h2'), a = el('a', null, r.p.name); a.href = 'p/' + r.p.id + '.html'; h.appendChild(a); c.appendChild(h);
     var from = el('div', 'from');
-    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, 'at ' + r.offers[0].source)); c.appendChild(from); }
-    if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving)));
+    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, (r.offers.filter(function (o) { return o.price != null; }).length > 1 ? 'cheapest at ' : 'at ') + r.offers[0].source)); c.appendChild(from); }
+    if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving) + ' vs. other stores'));
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
       var li = el('li'); if (i === 0 && r.priced && r.offers.length > 1 && o.price != null) li.className = 'best';
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? 'Buy ' : 'See price of ') + r.p.name + ' at ' + o.source);
-      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', null, o.price != null ? money(o.price) : 'See price'));
+      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', null, o.price != null ? money(o.price) + (li.className === 'best' ? ' · Cheapest' : '') : 'See price'));
       li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul);
