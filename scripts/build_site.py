@@ -14,7 +14,7 @@ ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
-CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body"}
+CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body", "acc": "Accessories"}
 e = html.escape
 
 def head(title, desc, path, extra=""):

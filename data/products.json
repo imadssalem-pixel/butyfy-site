@@ -18923,6 +18923,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Kitsch+Satin+Pillowcase"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Satin+Pillowcase"
      }
     ],
     "UK": [],
@@ -18957,6 +18962,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Slip+Pure+Silk+Skinnies+Hair+Ties"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Slip+Pure+Silk+Skinnies+Hair+Ties"
      }
     ],
     "UK": [],
@@ -32453,6 +32463,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+Pure+Sport"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+Pure+Sport"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+Pure+Sport"
      }
     ],
     "UK": [],
@@ -32487,6 +32507,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Eucerin+%2C+Roughness+Relief+Lotion%2C+Fragrance+Free"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Eucerin+%2C+Roughness+Relief+Lotion%2C+Fragrance+Free"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Eucerin+%2C+Roughness+Relief+Lotion%2C+Fragrance+Free"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=Eucerin+%2C+Roughness+Relief+Lotion%2C+Fragrance+Free"
      }
     ],
     "UK": [],
@@ -32555,6 +32590,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+Swagger+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+Swagger+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+Swagger+Deodorant"
      }
     ],
     "UK": [],
@@ -32691,6 +32736,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Beauty+of+Joseon+eye+serum"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Beauty+of+Joseon+eye+serum"
      }
     ],
     "UK": [],
@@ -32725,6 +32775,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Daily+Moisturizing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Daily+Moisturizing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Daily+Moisturizing+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Daily+Moisturizing+Lotion"
      }
     ],
     "UK": [],
@@ -32827,6 +32892,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Eucerin+Advanced+Repair+Hand+Cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Eucerin+Advanced+Repair+Hand+Cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Eucerin+Advanced+Repair+Hand+Cream"
      }
     ],
     "UK": [],
@@ -32895,6 +32970,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=St.+Ives+St+Ives+Moisturizer"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=St.+Ives+St+Ives+Moisturizer"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=St.+Ives+St+Ives+Moisturizer"
      }
     ],
     "UK": [],
@@ -32929,6 +33014,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=L%27Or%C3%A9al+Paris+Elvive+Extraordinary+Oil+Hair+Oil"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=L%27Or%C3%A9al+Paris+Elvive+Extraordinary+Oil+Hair+Oil"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=L%27Or%C3%A9al+Paris+Elvive+Extraordinary+Oil+Hair+Oil"
      }
     ],
     "UK": [],
@@ -33031,6 +33126,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Bondi+Sands+Daily+Moisturising+face+SPF+50%2B"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Bondi+Sands+Daily+Moisturising+face+SPF+50%2B"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Bondi+Sands+Daily+Moisturising+face+SPF+50%2B"
      }
     ],
     "UK": [],
@@ -33065,6 +33170,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=La+Roche-Posay+Toleriane+Purifying+Foaming+Cleanser"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=La+Roche-Posay+Toleriane+Purifying+Foaming+Cleanser"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=La+Roche-Posay+Toleriane+Purifying+Foaming+Cleanser"
      }
     ],
     "UK": [],
@@ -33099,6 +33214,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=SheaMoisture+Coconut+%26+Hibiscus+Curl+Enhancing+Smoothie"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=SheaMoisture+Coconut+%26+Hibiscus+Curl+Enhancing+Smoothie"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=SheaMoisture+Coconut+%26+Hibiscus+Curl+Enhancing+Smoothie"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=SheaMoisture+Coconut+%26+Hibiscus+Curl+Enhancing+Smoothie"
      }
     ],
     "UK": [],
@@ -33133,6 +33263,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dr.+Bronner%27s+All-One+Lavender+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dr.+Bronner%27s+All-One+Lavender+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dr.+Bronner%27s+All-One+Lavender+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Dr.+Bronner%27s+All-One+Lavender+Pure-Castile+Bar+Soap"
      }
     ],
     "UK": [],
@@ -33303,6 +33448,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Neutrogena+Sunscreen"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Neutrogena+Sunscreen"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Neutrogena+Sunscreen"
      }
     ],
     "UK": [],
@@ -33337,6 +33492,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=La+Roche-Posay+la+roche-posay"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=La+Roche-Posay+la+roche-posay"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=La+Roche-Posay+la+roche-posay"
      }
     ],
     "UK": [],
@@ -33371,6 +33536,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+Swagger+Scent+Boosted+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+Swagger+Scent+Boosted+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+Swagger+Scent+Boosted+Deodorant"
      }
     ],
     "UK": [],
@@ -33405,6 +33580,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Native+Coconut+%26+Vanilla+Moisturizing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Native+Coconut+%26+Vanilla+Moisturizing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Native+Coconut+%26+Vanilla+Moisturizing+Lotion"
      }
     ],
     "UK": [],
@@ -33473,6 +33658,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Neutrogena+sport+face+oil-free+lotion+sunscreen+70"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Neutrogena+sport+face+oil-free+lotion+sunscreen+70"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Neutrogena+sport+face+oil-free+lotion+sunscreen+70"
      }
     ],
     "UK": [],
@@ -33507,6 +33702,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Body+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Body+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Body+Lotion"
      }
     ],
     "UK": [],
@@ -33609,6 +33814,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dr.+Bronner%27s+All-One+Peppermint+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dr.+Bronner%27s+All-One+Peppermint+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dr.+Bronner%27s+All-One+Peppermint+Pure-Castile+Bar+Soap"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Dr.+Bronner%27s+All-One+Peppermint+Pure-Castile+Bar+Soap"
      }
     ],
     "UK": [],
@@ -33643,6 +33863,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Listerine+Cool+Mint+Antiseptic"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Listerine+Cool+Mint+Antiseptic"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Listerine+Cool+Mint+Antiseptic"
      }
     ],
     "UK": [],
@@ -33677,6 +33907,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Vanicream+Moisturizing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Vanicream+Moisturizing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Vanicream+Moisturizing+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Vanicream+Moisturizing+Lotion"
      }
     ],
     "UK": [],
@@ -33711,6 +33956,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Invisible+Mineral+Sunscreen+SPF+50+Face"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Invisible+Mineral+Sunscreen+SPF+50+Face"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Invisible+Mineral+Sunscreen+SPF+50+Face"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Invisible+Mineral+Sunscreen+SPF+50+Face"
      }
     ],
     "UK": [],
@@ -33745,6 +34005,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Hydrating+Facial+Cleanser"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Hydrating+Facial+Cleanser"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Hydrating+Facial+Cleanser"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Hydrating+Facial+Cleanser"
      }
     ],
     "UK": [],
@@ -33813,6 +34088,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Moisturing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Moisturing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Moisturing+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Moisturing+Lotion"
      }
     ],
     "UK": [],
@@ -33847,6 +34137,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Neutrogena+hand+cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Neutrogena+hand+cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Neutrogena+hand+cream"
      }
     ],
     "UK": [],
@@ -33949,6 +34249,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Listerine+Original+Antiseptic"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Listerine+Original+Antiseptic"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Listerine+Original+Antiseptic"
      }
     ],
     "UK": [],
@@ -33983,6 +34293,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Hello+Clean+%2B+Fresh+24+Hr.+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Hello+Clean+%2B+Fresh+24+Hr.+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Hello+Clean+%2B+Fresh+24+Hr.+Deodorant"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Hello+Clean+%2B+Fresh+24+Hr.+Deodorant"
      }
     ],
     "UK": [],
@@ -34153,6 +34478,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Palmer%27s+Firms+Tones+Firming+Body+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Palmer%27s+Firms+Tones+Firming+Body+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Palmer%27s+Firms+Tones+Firming+Body+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Palmer%27s+Firms+Tones+Firming+Body+Lotion"
      }
     ],
     "UK": [],
@@ -34187,6 +34527,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Mario+Badescu+Lip+Balm"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Mario+Badescu+Lip+Balm"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Mario+Badescu+Lip+Balm"
      }
     ],
     "UK": [],
@@ -34221,6 +34571,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+Soap"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+Soap"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+Soap"
      }
     ],
     "UK": [],
@@ -34595,6 +34955,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Method+Sea+Minerals+Foaming+Hand+Wash"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Method+Sea+Minerals+Foaming+Hand+Wash"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Method+Sea+Minerals+Foaming+Hand+Wash"
      }
     ],
     "UK": [],
@@ -34731,6 +35101,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Garnier+Micellar+Cleansing+Water"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Garnier+Micellar+Cleansing+Water"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Garnier+Micellar+Cleansing+Water"
      }
     ],
     "UK": [],
@@ -34765,6 +35145,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=St.+Ives+Oil-Free+Acne+Control+Apricot+Face+Scrub"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=St.+Ives+Oil-Free+Acne+Control+Apricot+Face+Scrub"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=St.+Ives+Oil-Free+Acne+Control+Apricot+Face+Scrub"
      }
     ],
     "UK": [],
@@ -34833,6 +35223,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Eucerin+Skin+Calming+Body+Lotion+for+Dry+and+Itchy+Skin"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Eucerin+Skin+Calming+Body+Lotion+for+Dry+and+Itchy+Skin"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Eucerin+Skin+Calming+Body+Lotion+for+Dry+and+Itchy+Skin"
      }
     ],
     "UK": [],
@@ -34867,6 +35267,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Daily+Moisturizing+Oil+Mist"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Daily+Moisturizing+Oil+Mist"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Daily+Moisturizing+Oil+Mist"
      }
     ],
     "UK": [],
@@ -35173,6 +35583,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Bondi+Sands+FACE+SPF+50%2B"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Bondi+Sands+FACE+SPF+50%2B"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Bondi+Sands+FACE+SPF+50%2B"
      }
     ],
     "UK": [],
@@ -35207,6 +35627,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=TRESemm%C3%A9+Moisture+Rich+Conditioner"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=TRESemm%C3%A9+Moisture+Rich+Conditioner"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=TRESemm%C3%A9+Moisture+Rich+Conditioner"
      }
     ],
     "UK": [],
@@ -35377,6 +35807,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Burt%27s+Bees+Almond+%26+Milk+Hand+Cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Burt%27s+Bees+Almond+%26+Milk+Hand+Cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Burt%27s+Bees+Almond+%26+Milk+Hand+Cream"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Burt%27s+Bees+Almond+%26+Milk+Hand+Cream"
      }
     ],
     "UK": [],
@@ -35411,6 +35856,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+Daily+Moisture+Shampoo"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+Daily+Moisture+Shampoo"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+Daily+Moisture+Shampoo"
      }
     ],
     "UK": [],
@@ -35445,6 +35900,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Moisturizing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Moisturizing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Moisturizing+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Moisturizing+Lotion"
      }
     ],
     "UK": [],
@@ -35479,6 +35949,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=L%27Or%C3%A9al+Paris+Revitalift+1.5%25+Pure+Hyaluronic+Acid+Serum+for+Face"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=L%27Or%C3%A9al+Paris+Revitalift+1.5%25+Pure+Hyaluronic+Acid+Serum+for+Face"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=L%27Or%C3%A9al+Paris+Revitalift+1.5%25+Pure+Hyaluronic+Acid+Serum+for+Face"
      }
     ],
     "UK": [],
@@ -35683,6 +36163,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Jergens+Moisturizer"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Jergens+Moisturizer"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Jergens+Moisturizer"
      }
     ],
     "UK": [],
@@ -35785,6 +36275,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+Women+Cool+Essentials"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+Women+Cool+Essentials"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+Women+Cool+Essentials"
      }
     ],
     "UK": [],
@@ -35819,6 +36319,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Adidas+Ice+Dive"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=Adidas+Ice+Dive"
      }
     ],
     "UK": [],
@@ -35853,6 +36358,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=TRESemm%C3%A9+Silky+Smooth+Shampoo"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=TRESemm%C3%A9+Silky+Smooth+Shampoo"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=TRESemm%C3%A9+Silky+Smooth+Shampoo"
      }
     ],
     "UK": [],
@@ -35887,6 +36402,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Intensive+Moisturizing+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Intensive+Moisturizing+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Intensive+Moisturizing+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Intensive+Moisturizing+Lotion"
      }
     ],
     "UK": [],
@@ -35955,6 +36485,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Hello+Wild+Berry+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Hello+Wild+Berry+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Hello+Wild+Berry+Deodorant"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Hello+Wild+Berry+Deodorant"
      }
     ],
     "UK": [],
@@ -35989,6 +36534,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Hello+Golden+Hour+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Hello+Golden+Hour+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Hello+Golden+Hour+Deodorant"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Hello+Golden+Hour+Deodorant"
      }
     ],
     "UK": [],
@@ -36125,6 +36685,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aussie+Miracle+Curls+Shampoo"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aussie+Miracle+Curls+Shampoo"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aussie+Miracle+Curls+Shampoo"
      }
     ],
     "UK": [],
@@ -36159,6 +36729,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Kids+Bubble+Bath+Sensitive+Skin"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Kids+Bubble+Bath+Sensitive+Skin"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Kids+Bubble+Bath+Sensitive+Skin"
      }
     ],
     "UK": [],
@@ -36193,6 +36773,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Neutrogena+Clear+face+Serum+Sunscreen"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Neutrogena+Clear+face+Serum+Sunscreen"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Neutrogena+Clear+face+Serum+Sunscreen"
      }
     ],
     "UK": [],
@@ -36295,6 +36885,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Neutrogena+Makeup+Remover+Cleansing+Towelettes+%26+Face+Wipes"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Neutrogena+Makeup+Remover+Cleansing+Towelettes+%26+Face+Wipes"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Neutrogena+Makeup+Remover+Cleansing+Towelettes+%26+Face+Wipes"
      }
     ],
     "UK": [],
@@ -36329,6 +36929,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Skin+Relief+Moisturising+Body+Lotion+Sensitive+1L"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Skin+Relief+Moisturising+Body+Lotion+Sensitive+1L"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Skin+Relief+Moisturising+Body+Lotion+Sensitive+1L"
      }
     ],
     "UK": [],
@@ -36363,6 +36973,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Stress+relief+moisturizing+lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Stress+relief+moisturizing+lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Stress+relief+moisturizing+lotion"
      }
     ],
     "UK": [],
@@ -36431,6 +37051,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=AXE+Apollo+48H+High+Definition+Scent"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=AXE+Apollo+48H+High+Definition+Scent"
      }
     ],
     "UK": [],
@@ -36499,6 +37124,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+even+tone+rejuvenating+blossom+antiperspirant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+even+tone+rejuvenating+blossom+antiperspirant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+even+tone+rejuvenating+blossom+antiperspirant"
      }
     ],
     "UK": [],
@@ -36533,6 +37168,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Garnier+micellar+water"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Garnier+micellar+water"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Garnier+micellar+water"
      }
     ],
     "UK": [],
@@ -36601,6 +37246,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Secret+Clinical+Dry+Spray+Antiperspirant+%2F+Deodorant"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Secret+Clinical+Dry+Spray+Antiperspirant+%2F+Deodorant"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Secret+Clinical+Dry+Spray+Antiperspirant+%2F+Deodorant"
      }
     ],
     "UK": [],
@@ -36805,6 +37460,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Crest+3D+White"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Crest+3D+White"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Crest+3D+White"
      }
     ],
     "UK": [],
@@ -36839,6 +37504,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Herbal+Essences+Purify+and+Hydrate+Strawberry+and+Mint+Silicone+Free+Shampoo"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Herbal+Essences+Purify+and+Hydrate+Strawberry+and+Mint+Silicone+Free+Shampoo"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Herbal+Essences+Purify+and+Hydrate+Strawberry+and+Mint+Silicone+Free+Shampoo"
      }
     ],
     "UK": [],
@@ -36873,6 +37548,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Crest+Toothpaste"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Crest+Toothpaste"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Crest+Toothpaste"
      }
     ],
     "UK": [],
@@ -36941,6 +37626,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+Swagger+Underarm+%26+Body+Spray+Aluminum+Free"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+Swagger+Underarm+%26+Body+Spray+Aluminum+Free"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+Swagger+Underarm+%26+Body+Spray+Aluminum+Free"
      }
     ],
     "UK": [],
@@ -37009,6 +37704,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Kirkland+Signature+BabyWipes+Fragrance+Free"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=Kirkland+Signature+BabyWipes+Fragrance+Free"
      }
     ],
     "UK": [],
@@ -37043,6 +37743,11 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Herm%C3%A8s+Bar%C3%A9nia+Eau+de+Parfum"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=Herm%C3%A8s+Bar%C3%A9nia+Eau+de+Parfum"
      }
     ],
     "UK": [],
@@ -37077,6 +37782,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Colgate+Watermelon+Burst+Toothpaste"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Colgate+Watermelon+Burst+Toothpaste"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Colgate+Watermelon+Burst+Toothpaste"
      }
     ],
     "UK": [],
@@ -37179,6 +37894,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+Men+Care+bar+soap"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+Men+Care+bar+soap"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+Men+Care+bar+soap"
      }
     ],
     "UK": [],
@@ -37281,6 +38006,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Sun+Bum+Daily+50+Body+Lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sun+Bum+Daily+50+Body+Lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sun+Bum+Daily+50+Body+Lotion"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Sun+Bum+Daily+50+Body+Lotion"
      }
     ],
     "UK": [],
@@ -37451,6 +38191,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Vaseline+healthy+bright+gluta+hya+serum+burst+lotion"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Vaseline+healthy+bright+gluta+hya+serum+burst+lotion"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Vaseline+healthy+bright+gluta+hya+serum+burst+lotion"
      }
     ],
     "UK": [],
@@ -37485,6 +38235,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+Timber"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+Timber"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+Timber"
      }
     ],
     "UK": [],
@@ -37519,6 +38279,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Native+Conditioner"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Native+Conditioner"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Native+Conditioner"
      }
     ],
     "UK": [],
@@ -37587,6 +38357,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dr.+Bronner%27s+Magic+Soap+Almond"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dr.+Bronner%27s+Magic+Soap+Almond"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dr.+Bronner%27s+Magic+Soap+Almond"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Dr.+Bronner%27s+Magic+Soap+Almond"
      }
     ],
     "UK": [],
@@ -37689,6 +38474,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Maybelline+SuperStay+Full+Coverage+Foundation+110+Porcelain"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Maybelline+SuperStay+Full+Coverage+Foundation+110+Porcelain"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Maybelline+SuperStay+Full+Coverage+Foundation+110+Porcelain"
      }
     ],
     "UK": [],
@@ -37723,6 +38518,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=L%27Or%C3%A9al+Paris+Infallible+Full+Wear+Concealer+330+Ivory"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=L%27Or%C3%A9al+Paris+Infallible+Full+Wear+Concealer+330+Ivory"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=L%27Or%C3%A9al+Paris+Infallible+Full+Wear+Concealer+330+Ivory"
      }
     ],
     "UK": [],
@@ -37859,6 +38664,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+calming+comfort+bath"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+calming+comfort+bath"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+calming+comfort+bath"
      }
     ],
     "UK": [],
@@ -37893,6 +38708,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Aveeno+Daily+Moisturizing+Cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Aveeno+Daily+Moisturizing+Cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Aveeno+Daily+Moisturizing+Cream"
      }
     ],
     "UK": [],
@@ -37927,6 +38752,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Sun+Bum+Premium+sunscreen+face+stick"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sun+Bum+Premium+sunscreen+face+stick"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sun+Bum+Premium+sunscreen+face+stick"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Sun+Bum+Premium+sunscreen+face+stick"
      }
     ],
     "UK": [],
@@ -37961,6 +38801,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Sun+Bum+Premium+Moisturizing+Sunscreen+Lotion+SPF+30"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sun+Bum+Premium+Moisturizing+Sunscreen+Lotion+SPF+30"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sun+Bum+Premium+Moisturizing+Sunscreen+Lotion+SPF+30"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Sun+Bum+Premium+Moisturizing+Sunscreen+Lotion+SPF+30"
      }
     ],
     "UK": [],
@@ -38063,6 +38918,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Moisturizing+Cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Moisturizing+Cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Moisturizing+Cream"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Moisturizing+Cream"
      }
     ],
     "UK": [],
@@ -38097,6 +38967,21 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=CeraVe+Diabetics%27+Dry+Skin+Relief+Moisturizing+Cream"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=CeraVe+Diabetics%27+Dry+Skin+Relief+Moisturizing+Cream"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=CeraVe+Diabetics%27+Dry+Skin+Relief+Moisturizing+Cream"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=CeraVe+Diabetics%27+Dry+Skin+Relief+Moisturizing+Cream"
      }
     ],
     "UK": [],
@@ -38131,6 +39016,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Method+Body+Body+Wash"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Method+Body+Body+Wash"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Method+Body+Body+Wash"
      }
     ],
     "UK": [],
@@ -38233,6 +39128,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Dove+Men%2BCare+Hydrating+Clean+Comfort+Body+and+Face+Wash"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Dove+Men%2BCare+Hydrating+Clean+Comfort+Body+and+Face+Wash"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Dove+Men%2BCare+Hydrating+Clean+Comfort+Body+and+Face+Wash"
      }
     ],
     "UK": [],
@@ -38301,6 +39206,16 @@
       "source": "Ulta",
       "price": null,
       "url": "https://www.ulta.com/search?search=Old+Spice+24%2F7+Lasting+Scent+Smell+Sniffworthy"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Old+Spice+24%2F7+Lasting+Scent+Smell+Sniffworthy"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Old+Spice+24%2F7+Lasting+Scent+Smell+Sniffworthy"
      }
     ],
     "UK": [],
@@ -38341,6 +39256,4300 @@
     "EU": []
    },
    "rank": 182
+  },
+  {
+   "id": "kitsch-satin-scrunchies-5-pack",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Satin Scrunchies 5 Pack",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Satin+Scrunchies+5+Pack&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Satin+Scrunchies+5+Pack"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Satin+Scrunchies+5+Pack"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Satin+Scrunchies+5+Pack"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Satin+Scrunchies+5+Pack"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 1
+  },
+  {
+   "id": "kitsch-claw-clip-set",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Claw Clip Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Claw+Clip+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Claw+Clip+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Claw+Clip+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Claw+Clip+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Claw+Clip+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 2
+  },
+  {
+   "id": "kitsch-microfiber-hair-towel",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Microfiber Hair Towel",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Microfiber+Hair+Towel&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Microfiber+Hair+Towel"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Microfiber+Hair+Towel"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Microfiber+Hair+Towel"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Microfiber+Hair+Towel"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 3
+  },
+  {
+   "id": "kitsch-heatless-curling-set",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Heatless Curling Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Heatless+Curling+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Heatless+Curling+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Heatless+Curling+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Heatless+Curling+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Heatless+Curling+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 4
+  },
+  {
+   "id": "kitsch-satin-sleep-mask",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Satin Sleep Mask",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Satin+Sleep+Mask&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Satin+Sleep+Mask"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Satin+Sleep+Mask"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Satin+Sleep+Mask"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Satin+Sleep+Mask"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 5
+  },
+  {
+   "id": "kitsch-bobby-pins",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Bobby Pins",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Bobby+Pins&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Bobby+Pins"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Bobby+Pins"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Bobby+Pins"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Bobby+Pins"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 6
+  },
+  {
+   "id": "kitsch-spiral-hair-ties",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Spiral Hair Ties",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Spiral+Hair+Ties&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Spiral+Hair+Ties"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Spiral+Hair+Ties"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Spiral+Hair+Ties"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Spiral+Hair+Ties"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 7
+  },
+  {
+   "id": "slip-silk-sleep-mask",
+   "cat": "acc",
+   "brand": "Slip",
+   "name": "Silk Sleep Mask",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Slip+Silk+Sleep+Mask&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Slip+Silk+Sleep+Mask"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Slip+Silk+Sleep+Mask"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Slip+Silk+Sleep+Mask"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Slip+Silk+Sleep+Mask"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 8
+  },
+  {
+   "id": "slip-pure-silk-scrunchies-large",
+   "cat": "acc",
+   "brand": "Slip",
+   "name": "Pure Silk Scrunchies Large",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Slip+Pure+Silk+Scrunchies+Large&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Slip+Pure+Silk+Scrunchies+Large"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Slip+Pure+Silk+Scrunchies+Large"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Slip+Pure+Silk+Scrunchies+Large"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Slip+Pure+Silk+Scrunchies+Large"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 9
+  },
+  {
+   "id": "invisibobble-original-traceless-hair-ring",
+   "cat": "acc",
+   "brand": "Invisibobble",
+   "name": "Original Traceless Hair Ring",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Invisibobble+Original+Traceless+Hair+Ring&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Invisibobble+Original+Traceless+Hair+Ring"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Invisibobble+Original+Traceless+Hair+Ring"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Invisibobble+Original+Traceless+Hair+Ring"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Invisibobble+Original+Traceless+Hair+Ring"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Invisibobble+Original+Traceless+Hair+Ring"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 10
+  },
+  {
+   "id": "invisibobble-sprunchie-spiral-hair-ring",
+   "cat": "acc",
+   "brand": "Invisibobble",
+   "name": "Sprunchie Spiral Hair Ring",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Invisibobble+Sprunchie+Spiral+Hair+Ring&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Invisibobble+Sprunchie+Spiral+Hair+Ring"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Invisibobble+Sprunchie+Spiral+Hair+Ring"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Invisibobble+Sprunchie+Spiral+Hair+Ring"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Invisibobble+Sprunchie+Spiral+Hair+Ring"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Invisibobble+Sprunchie+Spiral+Hair+Ring"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 11
+  },
+  {
+   "id": "scunci-no-damage-elastics",
+   "cat": "acc",
+   "brand": "Scünci",
+   "name": "No-Damage Elastics",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sc%C3%BCnci+No-Damage+Elastics&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sc%C3%BCnci+No-Damage+Elastics"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sc%C3%BCnci+No-Damage+Elastics"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sc%C3%BCnci+No-Damage+Elastics"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sc%C3%BCnci+No-Damage+Elastics"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sc%C3%BCnci+No-Damage+Elastics"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 12
+  },
+  {
+   "id": "goody-ouchless-elastic-hair-ties",
+   "cat": "acc",
+   "brand": "Goody",
+   "name": "Ouchless Elastic Hair Ties",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Goody+Ouchless+Elastic+Hair+Ties&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Goody+Ouchless+Elastic+Hair+Ties"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Goody+Ouchless+Elastic+Hair+Ties"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Goody+Ouchless+Elastic+Hair+Ties"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Goody+Ouchless+Elastic+Hair+Ties"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Goody+Ouchless+Elastic+Hair+Ties"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 13
+  },
+  {
+   "id": "goody-claw-clips",
+   "cat": "acc",
+   "brand": "Goody",
+   "name": "Claw Clips",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Goody+Claw+Clips&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Goody+Claw+Clips"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Goody+Claw+Clips"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Goody+Claw+Clips"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Goody+Claw+Clips"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Goody+Claw+Clips"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 14
+  },
+  {
+   "id": "lelet-ny-pearl-embellished-headband",
+   "cat": "acc",
+   "brand": "Lelet NY",
+   "name": "Pearl Embellished Headband",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Lelet+NY+Pearl+Embellished+Headband&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Lelet+NY+Pearl+Embellished+Headband"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Lelet+NY+Pearl+Embellished+Headband"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Lelet+NY+Pearl+Embellished+Headband"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Lelet+NY+Pearl+Embellished+Headband"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 15
+  },
+  {
+   "id": "emi-jay-big-effing-claw-clip",
+   "cat": "acc",
+   "brand": "Emi Jay",
+   "name": "Big Effing Claw Clip",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Emi+Jay+Big+Effing+Claw+Clip&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Emi+Jay+Big+Effing+Claw+Clip"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Emi+Jay+Big+Effing+Claw+Clip"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Emi+Jay+Big+Effing+Claw+Clip"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Emi+Jay+Big+Effing+Claw+Clip"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 16
+  },
+  {
+   "id": "teleties-spiral-hair-ties",
+   "cat": "acc",
+   "brand": "Teleties",
+   "name": "Spiral Hair Ties",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Teleties+Spiral+Hair+Ties&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Teleties+Spiral+Hair+Ties"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Teleties+Spiral+Hair+Ties"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Teleties+Spiral+Hair+Ties"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 17
+  },
+  {
+   "id": "aquis-original-hair-turban",
+   "cat": "acc",
+   "brand": "Aquis",
+   "name": "Original Hair Turban",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Aquis+Original+Hair+Turban&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Aquis+Original+Hair+Turban"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Aquis+Original+Hair+Turban"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Aquis+Original+Hair+Turban"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 18
+  },
+  {
+   "id": "turbie-twist-microfiber-hair-towel-wrap",
+   "cat": "acc",
+   "brand": "Turbie Twist",
+   "name": "Microfiber Hair Towel Wrap",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Turbie+Twist+Microfiber+Hair+Towel+Wrap&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Turbie+Twist+Microfiber+Hair+Towel+Wrap"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Turbie+Twist+Microfiber+Hair+Towel+Wrap"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Turbie+Twist+Microfiber+Hair+Towel+Wrap"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 19
+  },
+  {
+   "id": "riley-kate-satin-pillowcase",
+   "cat": "acc",
+   "brand": "Riley Kate",
+   "name": "Satin Pillowcase",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Riley+Kate+Satin+Pillowcase&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Riley+Kate+Satin+Pillowcase"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Riley+Kate+Satin+Pillowcase"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Riley+Kate+Satin+Pillowcase"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 20
+  },
+  {
+   "id": "blissy-silk-pillowcase",
+   "cat": "acc",
+   "brand": "Blissy",
+   "name": "Silk Pillowcase",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Blissy+Silk+Pillowcase&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Blissy+Silk+Pillowcase"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Blissy+Silk+Pillowcase"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Blissy+Silk+Pillowcase"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 21
+  },
+  {
+   "id": "bluelinen-satin-pillowcase",
+   "cat": "acc",
+   "brand": "Bluelinen",
+   "name": "Satin Pillowcase",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Bluelinen+Satin+Pillowcase&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Bluelinen+Satin+Pillowcase"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Bluelinen+Satin+Pillowcase"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Bluelinen+Satin+Pillowcase"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 22
+  },
+  {
+   "id": "tangle-teezer-the-ultimate-detangler",
+   "cat": "acc",
+   "brand": "Tangle Teezer",
+   "name": "The Ultimate Detangler",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tangle+Teezer+The+Ultimate+Detangler&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tangle+Teezer+The+Ultimate+Detangler"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tangle+Teezer+The+Ultimate+Detangler"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tangle+Teezer+The+Ultimate+Detangler"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 23
+  },
+  {
+   "id": "wet-brush-pro-flex-dry-brush",
+   "cat": "acc",
+   "brand": "Wet Brush",
+   "name": "Pro Flex Dry Brush",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Wet+Brush+Pro+Flex+Dry+Brush&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Wet+Brush+Pro+Flex+Dry+Brush"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Wet+Brush+Pro+Flex+Dry+Brush"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Wet+Brush+Pro+Flex+Dry+Brush"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Wet+Brush+Pro+Flex+Dry+Brush"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Wet+Brush+Pro+Flex+Dry+Brush"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 24
+  },
+  {
+   "id": "mason-pearson-junior-bristle-and-nylon-brush",
+   "cat": "acc",
+   "brand": "Mason Pearson",
+   "name": "Junior Bristle & Nylon Brush",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Mason+Pearson+Junior+Bristle+%26+Nylon+Brush&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Mason+Pearson+Junior+Bristle+%26+Nylon+Brush"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Mason+Pearson+Junior+Bristle+%26+Nylon+Brush"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Mason+Pearson+Junior+Bristle+%26+Nylon+Brush"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 25
+  },
+  {
+   "id": "olivia-garden-nanothermic-ceramic-round-brush",
+   "cat": "acc",
+   "brand": "Olivia Garden",
+   "name": "NanoThermic Ceramic Round Brush",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Olivia+Garden+NanoThermic+Ceramic+Round+Brush&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Olivia+Garden+NanoThermic+Ceramic+Round+Brush"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Olivia+Garden+NanoThermic+Ceramic+Round+Brush"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Olivia+Garden+NanoThermic+Ceramic+Round+Brush"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 26
+  },
+  {
+   "id": "conair-satin-rollers",
+   "cat": "acc",
+   "brand": "Conair",
+   "name": "Satin Rollers",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Conair+Satin+Rollers&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Conair+Satin+Rollers"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Conair+Satin+Rollers"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Conair+Satin+Rollers"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Conair+Satin+Rollers"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Conair+Satin+Rollers"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 27
+  },
+  {
+   "id": "t3-volume-hot-rollers",
+   "cat": "acc",
+   "brand": "T3",
+   "name": "Volume Hot Rollers",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=T3+Volume+Hot+Rollers&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=T3+Volume+Hot+Rollers"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=T3+Volume+Hot+Rollers"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=T3+Volume+Hot+Rollers"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=T3+Volume+Hot+Rollers"
+     },
+     {
+      "source": "Nordstrom",
+      "price": null,
+      "url": "https://www.nordstrom.com/sr?keyword=T3+Volume+Hot+Rollers"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 28
+  },
+  {
+   "id": "revlon-jumbo-hot-rollers",
+   "cat": "acc",
+   "brand": "Revlon",
+   "name": "Jumbo Hot Rollers",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Revlon+Jumbo+Hot+Rollers&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Revlon+Jumbo+Hot+Rollers"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Revlon+Jumbo+Hot+Rollers"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Revlon+Jumbo+Hot+Rollers"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Revlon+Jumbo+Hot+Rollers"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Revlon+Jumbo+Hot+Rollers"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 29
+  },
+  {
+   "id": "sephora-collection-weekender-makeup-bag",
+   "cat": "acc",
+   "brand": "Sephora Collection",
+   "name": "Weekender Makeup Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sephora+Collection+Weekender+Makeup+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sephora+Collection+Weekender+Makeup+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sephora+Collection+Weekender+Makeup+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sephora+Collection+Weekender+Makeup+Bag"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Sephora+Collection+Weekender+Makeup+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 30
+  },
+  {
+   "id": "beis-the-cosmetic-case",
+   "cat": "acc",
+   "brand": "Béis",
+   "name": "The Cosmetic Case",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=B%C3%A9is+The+Cosmetic+Case&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=B%C3%A9is+The+Cosmetic+Case"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=B%C3%A9is+The+Cosmetic+Case"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=B%C3%A9is+The+Cosmetic+Case"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=B%C3%A9is+The+Cosmetic+Case"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 31
+  },
+  {
+   "id": "beis-the-hanging-toiletry-bag",
+   "cat": "acc",
+   "brand": "Béis",
+   "name": "The Hanging Toiletry Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=B%C3%A9is+The+Hanging+Toiletry+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=B%C3%A9is+The+Hanging+Toiletry+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=B%C3%A9is+The+Hanging+Toiletry+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=B%C3%A9is+The+Hanging+Toiletry+Bag"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=B%C3%A9is+The+Hanging+Toiletry+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 32
+  },
+  {
+   "id": "stoney-clover-lane-classic-small-pouch",
+   "cat": "acc",
+   "brand": "Stoney Clover Lane",
+   "name": "Classic Small Pouch",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Stoney+Clover+Lane+Classic+Small+Pouch&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Stoney+Clover+Lane+Classic+Small+Pouch"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Stoney+Clover+Lane+Classic+Small+Pouch"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Stoney+Clover+Lane+Classic+Small+Pouch"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 33
+  },
+  {
+   "id": "vera-bradley-large-cosmetic-bag",
+   "cat": "acc",
+   "brand": "Vera Bradley",
+   "name": "Large Cosmetic Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Vera+Bradley+Large+Cosmetic+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Vera+Bradley+Large+Cosmetic+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Vera+Bradley+Large+Cosmetic+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Vera+Bradley+Large+Cosmetic+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 34
+  },
+  {
+   "id": "calpak-mini-makeup-case",
+   "cat": "acc",
+   "brand": "Calpak",
+   "name": "Mini Makeup Case",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Calpak+Mini+Makeup+Case&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Calpak+Mini+Makeup+Case"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Calpak+Mini+Makeup+Case"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Calpak+Mini+Makeup+Case"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 35
+  },
+  {
+   "id": "narwey-travel-makeup-bag",
+   "cat": "acc",
+   "brand": "Narwey",
+   "name": "Travel Makeup Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Narwey+Travel+Makeup+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Narwey+Travel+Makeup+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Narwey+Travel+Makeup+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Narwey+Travel+Makeup+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 36
+  },
+  {
+   "id": "bagsmart-toiletry-bag",
+   "cat": "acc",
+   "brand": "BAGSMART",
+   "name": "Toiletry Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=BAGSMART+Toiletry+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=BAGSMART+Toiletry+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=BAGSMART+Toiletry+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=BAGSMART+Toiletry+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 37
+  },
+  {
+   "id": "relavel-travel-makeup-bag",
+   "cat": "acc",
+   "brand": "Relavel",
+   "name": "Travel Makeup Bag",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Relavel+Travel+Makeup+Bag&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Relavel+Travel+Makeup+Bag"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Relavel+Travel+Makeup+Bag"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Relavel+Travel+Makeup+Bag"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 38
+  },
+  {
+   "id": "simplehuman-sensor-mirror-8-inch",
+   "cat": "acc",
+   "brand": "Simplehuman",
+   "name": "Sensor Mirror 8 inch",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Simplehuman+Sensor+Mirror+8+inch&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Simplehuman+Sensor+Mirror+8+inch"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Simplehuman+Sensor+Mirror+8+inch"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Simplehuman+Sensor+Mirror+8+inch"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 39
+  },
+  {
+   "id": "simplehuman-wide-view-sensor-mirror",
+   "cat": "acc",
+   "brand": "Simplehuman",
+   "name": "Wide-View Sensor Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Simplehuman+Wide-View+Sensor+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Simplehuman+Wide-View+Sensor+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Simplehuman+Wide-View+Sensor+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Simplehuman+Wide-View+Sensor+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 40
+  },
+  {
+   "id": "fancii-lighted-travel-makeup-mirror",
+   "cat": "acc",
+   "brand": "Fancii",
+   "name": "Lighted Travel Makeup Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Fancii+Lighted+Travel+Makeup+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Fancii+Lighted+Travel+Makeup+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Fancii+Lighted+Travel+Makeup+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Fancii+Lighted+Travel+Makeup+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 41
+  },
+  {
+   "id": "riki-loves-riki-skinny-lighted-mirror",
+   "cat": "acc",
+   "brand": "Riki Loves Riki",
+   "name": "Skinny Lighted Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Riki+Loves+Riki+Skinny+Lighted+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Riki+Loves+Riki+Skinny+Lighted+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Riki+Loves+Riki+Skinny+Lighted+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Riki+Loves+Riki+Skinny+Lighted+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 42
+  },
+  {
+   "id": "conair-reflections-double-sided-lighted-makeup-mirror",
+   "cat": "acc",
+   "brand": "Conair",
+   "name": "Reflections Double-Sided Lighted Makeup Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Conair+Reflections+Double-Sided+Lighted+Makeup+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 43
+  },
+  {
+   "id": "jerrybox-hollywood-vanity-mirror",
+   "cat": "acc",
+   "brand": "Jerrybox",
+   "name": "Hollywood Vanity Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Jerrybox+Hollywood+Vanity+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Jerrybox+Hollywood+Vanity+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Jerrybox+Hollywood+Vanity+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Jerrybox+Hollywood+Vanity+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 44
+  },
+  {
+   "id": "zadro-led-lighted-makeup-mirror",
+   "cat": "acc",
+   "brand": "Zadro",
+   "name": "LED Lighted Makeup Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Zadro+LED+Lighted+Makeup+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Zadro+LED+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Zadro+LED+Lighted+Makeup+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Zadro+LED+Lighted+Makeup+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 45
+  },
+  {
+   "id": "opi-nail-lacquer-big-apple-red",
+   "cat": "acc",
+   "brand": "OPI",
+   "name": "Nail Lacquer Big Apple Red",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=OPI+Nail+Lacquer+Big+Apple+Red&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=OPI+Nail+Lacquer+Big+Apple+Red"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=OPI+Nail+Lacquer+Big+Apple+Red"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=OPI+Nail+Lacquer+Big+Apple+Red"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=OPI+Nail+Lacquer+Big+Apple+Red"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=OPI+Nail+Lacquer+Big+Apple+Red"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 46
+  },
+  {
+   "id": "opi-nail-envy-nail-strengthener",
+   "cat": "acc",
+   "brand": "OPI",
+   "name": "Nail Envy Nail Strengthener",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=OPI+Nail+Envy+Nail+Strengthener&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=OPI+Nail+Envy+Nail+Strengthener"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=OPI+Nail+Envy+Nail+Strengthener"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=OPI+Nail+Envy+Nail+Strengthener"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=OPI+Nail+Envy+Nail+Strengthener"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=OPI+Nail+Envy+Nail+Strengthener"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 47
+  },
+  {
+   "id": "essie-nail-polish-ballet-slippers",
+   "cat": "acc",
+   "brand": "Essie",
+   "name": "Nail Polish Ballet Slippers",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Essie+Nail+Polish+Ballet+Slippers&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Essie+Nail+Polish+Ballet+Slippers"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Essie+Nail+Polish+Ballet+Slippers"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Essie+Nail+Polish+Ballet+Slippers"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Essie+Nail+Polish+Ballet+Slippers"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Essie+Nail+Polish+Ballet+Slippers"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 48
+  },
+  {
+   "id": "essie-gel-couture-top-coat",
+   "cat": "acc",
+   "brand": "Essie",
+   "name": "Gel Couture Top Coat",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Essie+Gel+Couture+Top+Coat&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Essie+Gel+Couture+Top+Coat"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Essie+Gel+Couture+Top+Coat"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Essie+Gel+Couture+Top+Coat"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Essie+Gel+Couture+Top+Coat"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Essie+Gel+Couture+Top+Coat"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 49
+  },
+  {
+   "id": "sally-hansen-miracle-gel-nail-polish",
+   "cat": "acc",
+   "brand": "Sally Hansen",
+   "name": "Miracle Gel Nail Polish",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sally+Hansen+Miracle+Gel+Nail+Polish&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sally+Hansen+Miracle+Gel+Nail+Polish"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sally+Hansen+Miracle+Gel+Nail+Polish"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sally+Hansen+Miracle+Gel+Nail+Polish"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sally+Hansen+Miracle+Gel+Nail+Polish"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sally+Hansen+Miracle+Gel+Nail+Polish"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 50
+  },
+  {
+   "id": "sally-hansen-hard-as-nails-strengthener",
+   "cat": "acc",
+   "brand": "Sally Hansen",
+   "name": "Hard as Nails Strengthener",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sally+Hansen+Hard+as+Nails+Strengthener&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sally+Hansen+Hard+as+Nails+Strengthener"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sally+Hansen+Hard+as+Nails+Strengthener"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sally+Hansen+Hard+as+Nails+Strengthener"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Sally+Hansen+Hard+as+Nails+Strengthener"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Sally+Hansen+Hard+as+Nails+Strengthener"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 51
+  },
+  {
+   "id": "olive-and-june-the-mani-system",
+   "cat": "acc",
+   "brand": "Olive & June",
+   "name": "The Mani System",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Olive+%26+June+The+Mani+System&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Olive+%26+June+The+Mani+System"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Olive+%26+June+The+Mani+System"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Olive+%26+June+The+Mani+System"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Olive+%26+June+The+Mani+System"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 52
+  },
+  {
+   "id": "olive-and-june-poppy-nail-tool",
+   "cat": "acc",
+   "brand": "Olive & June",
+   "name": "Poppy Nail Tool",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Olive+%26+June+Poppy+Nail+Tool&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Olive+%26+June+Poppy+Nail+Tool"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Olive+%26+June+Poppy+Nail+Tool"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Olive+%26+June+Poppy+Nail+Tool"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Olive+%26+June+Poppy+Nail+Tool"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 53
+  },
+  {
+   "id": "seche-vite-dry-fast-top-coat",
+   "cat": "acc",
+   "brand": "Seche Vite",
+   "name": "Dry Fast Top Coat",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Seche+Vite+Dry+Fast+Top+Coat&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Seche+Vite+Dry+Fast+Top+Coat"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Seche+Vite+Dry+Fast+Top+Coat"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Seche+Vite+Dry+Fast+Top+Coat"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Seche+Vite+Dry+Fast+Top+Coat"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Seche+Vite+Dry+Fast+Top+Coat"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 54
+  },
+  {
+   "id": "orly-bonder-base-coat",
+   "cat": "acc",
+   "brand": "Orly",
+   "name": "Bonder Base Coat",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Orly+Bonder+Base+Coat&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Orly+Bonder+Base+Coat"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Orly+Bonder+Base+Coat"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Orly+Bonder+Base+Coat"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 55
+  },
+  {
+   "id": "kiss-impress-press-on-manicure",
+   "cat": "acc",
+   "brand": "Kiss",
+   "name": "imPRESS Press-On Manicure",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kiss+imPRESS+Press-On+Manicure&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kiss+imPRESS+Press-On+Manicure"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kiss+imPRESS+Press-On+Manicure"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kiss+imPRESS+Press-On+Manicure"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Kiss+imPRESS+Press-On+Manicure"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Kiss+imPRESS+Press-On+Manicure"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 56
+  },
+  {
+   "id": "kiss-gel-fantasy-nails",
+   "cat": "acc",
+   "brand": "Kiss",
+   "name": "Gel Fantasy Nails",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kiss+Gel+Fantasy+Nails&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kiss+Gel+Fantasy+Nails"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kiss+Gel+Fantasy+Nails"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kiss+Gel+Fantasy+Nails"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Kiss+Gel+Fantasy+Nails"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Kiss+Gel+Fantasy+Nails"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 57
+  },
+  {
+   "id": "glamnetic-press-on-nails",
+   "cat": "acc",
+   "brand": "Glamnetic",
+   "name": "Press-On Nails",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Glamnetic+Press-On+Nails&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Glamnetic+Press-On+Nails"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Glamnetic+Press-On+Nails"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Glamnetic+Press-On+Nails"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 58
+  },
+  {
+   "id": "tweezerman-clipper-set",
+   "cat": "acc",
+   "brand": "Tweezerman",
+   "name": "Clipper Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tweezerman+Clipper+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tweezerman+Clipper+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tweezerman+Clipper+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tweezerman+Clipper+Set"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Tweezerman+Clipper+Set"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Tweezerman+Clipper+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 59
+  },
+  {
+   "id": "tweezerman-slant-tweezer",
+   "cat": "acc",
+   "brand": "Tweezerman",
+   "name": "Slant Tweezer",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tweezerman+Slant+Tweezer&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tweezerman+Slant+Tweezer"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tweezerman+Slant+Tweezer"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tweezerman+Slant+Tweezer"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Tweezerman+Slant+Tweezer"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Tweezerman+Slant+Tweezer"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 60
+  },
+  {
+   "id": "tweezerman-stainless-steel-cuticle-nipper",
+   "cat": "acc",
+   "brand": "Tweezerman",
+   "name": "Stainless Steel Cuticle Nipper",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tweezerman+Stainless+Steel+Cuticle+Nipper&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tweezerman+Stainless+Steel+Cuticle+Nipper"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tweezerman+Stainless+Steel+Cuticle+Nipper"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tweezerman+Stainless+Steel+Cuticle+Nipper"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Tweezerman+Stainless+Steel+Cuticle+Nipper"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Tweezerman+Stainless+Steel+Cuticle+Nipper"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 61
+  },
+  {
+   "id": "revlon-gold-series-titanium-slant-tweezer",
+   "cat": "acc",
+   "brand": "Revlon",
+   "name": "Gold Series Titanium Slant Tweezer",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Revlon+Gold+Series+Titanium+Slant+Tweezer&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Revlon+Gold+Series+Titanium+Slant+Tweezer"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Revlon+Gold+Series+Titanium+Slant+Tweezer"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Revlon+Gold+Series+Titanium+Slant+Tweezer"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Revlon+Gold+Series+Titanium+Slant+Tweezer"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Revlon+Gold+Series+Titanium+Slant+Tweezer"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 62
+  },
+  {
+   "id": "mr-pumice-ultimate-pumi-bar",
+   "cat": "acc",
+   "brand": "Mr. Pumice",
+   "name": "Ultimate Pumi Bar",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Mr.+Pumice+Ultimate+Pumi+Bar&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Mr.+Pumice+Ultimate+Pumi+Bar"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Mr.+Pumice+Ultimate+Pumi+Bar"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Mr.+Pumice+Ultimate+Pumi+Bar"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Mr.+Pumice+Ultimate+Pumi+Bar"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Mr.+Pumice+Ultimate+Pumi+Bar"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 63
+  },
+  {
+   "id": "cuccio-revitalizing-cuticle-oil",
+   "cat": "acc",
+   "brand": "Cuccio",
+   "name": "Revitalizing Cuticle Oil",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Cuccio+Revitalizing+Cuticle+Oil&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Cuccio+Revitalizing+Cuticle+Oil"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Cuccio+Revitalizing+Cuticle+Oil"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Cuccio+Revitalizing+Cuticle+Oil"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 64
+  },
+  {
+   "id": "cnd-solaroil-nail-and-cuticle-care",
+   "cat": "acc",
+   "brand": "CND",
+   "name": "SolarOil Nail & Cuticle Care",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=CND+SolarOil+Nail+%26+Cuticle+Care&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=CND+SolarOil+Nail+%26+Cuticle+Care"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=CND+SolarOil+Nail+%26+Cuticle+Care"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=CND+SolarOil+Nail+%26+Cuticle+Care"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 65
+  },
+  {
+   "id": "mylee-gel-nail-polish-kit-with-uv-led-lamp",
+   "cat": "acc",
+   "brand": "Mylee",
+   "name": "Gel Nail Polish Kit with UV LED Lamp",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Mylee+Gel+Nail+Polish+Kit+with+UV+LED+Lamp&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Mylee+Gel+Nail+Polish+Kit+with+UV+LED+Lamp"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Mylee+Gel+Nail+Polish+Kit+with+UV+LED+Lamp"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Mylee+Gel+Nail+Polish+Kit+with+UV+LED+Lamp"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 66
+  },
+  {
+   "id": "gelish-mini-18g-plus-led-light",
+   "cat": "acc",
+   "brand": "Gelish",
+   "name": "Mini 18G Plus LED Light",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Gelish+Mini+18G+Plus+LED+Light&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Gelish+Mini+18G+Plus+LED+Light"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Gelish+Mini+18G+Plus+LED+Light"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Gelish+Mini+18G+Plus+LED+Light"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 67
+  },
+  {
+   "id": "real-techniques-everyday-essentials-brush-set",
+   "cat": "acc",
+   "brand": "Real Techniques",
+   "name": "Everyday Essentials Brush Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Real+Techniques+Everyday+Essentials+Brush+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Real+Techniques+Everyday+Essentials+Brush+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Real+Techniques+Everyday+Essentials+Brush+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Real+Techniques+Everyday+Essentials+Brush+Set"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Real+Techniques+Everyday+Essentials+Brush+Set"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Real+Techniques+Everyday+Essentials+Brush+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 68
+  },
+  {
+   "id": "real-techniques-sponge-duo",
+   "cat": "acc",
+   "brand": "Real Techniques",
+   "name": "Sponge Duo",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Real+Techniques+Sponge+Duo&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Real+Techniques+Sponge+Duo"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Real+Techniques+Sponge+Duo"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Real+Techniques+Sponge+Duo"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Real+Techniques+Sponge+Duo"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Real+Techniques+Sponge+Duo"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 69
+  },
+  {
+   "id": "ecotools-start-the-day-beautifully-brush-kit",
+   "cat": "acc",
+   "brand": "EcoTools",
+   "name": "Start the Day Beautifully Brush Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=EcoTools+Start+the+Day+Beautifully+Brush+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=EcoTools+Start+the+Day+Beautifully+Brush+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=EcoTools+Start+the+Day+Beautifully+Brush+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=EcoTools+Start+the+Day+Beautifully+Brush+Kit"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=EcoTools+Start+the+Day+Beautifully+Brush+Kit"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=EcoTools+Start+the+Day+Beautifully+Brush+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 70
+  },
+  {
+   "id": "morphe-vacay-mode-brush-set",
+   "cat": "acc",
+   "brand": "Morphe",
+   "name": "Vacay Mode Brush Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Morphe+Vacay+Mode+Brush+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Morphe+Vacay+Mode+Brush+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Morphe+Vacay+Mode+Brush+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Morphe+Vacay+Mode+Brush+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 71
+  },
+  {
+   "id": "sigma-beauty-essential-kit",
+   "cat": "acc",
+   "brand": "Sigma Beauty",
+   "name": "Essential Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sigma+Beauty+Essential+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sigma+Beauty+Essential+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sigma+Beauty+Essential+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sigma+Beauty+Essential+Kit"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Sigma+Beauty+Essential+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 72
+  },
+  {
+   "id": "sephora-collection-pro-brush-set",
+   "cat": "acc",
+   "brand": "Sephora Collection",
+   "name": "PRO Brush Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sephora+Collection+PRO+Brush+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sephora+Collection+PRO+Brush+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sephora+Collection+PRO+Brush+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sephora+Collection+PRO+Brush+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Sephora+Collection+PRO+Brush+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 73
+  },
+  {
+   "id": "it-cosmetics-heavenly-luxe-complexion-perfection-brush",
+   "cat": "acc",
+   "brand": "It Cosmetics",
+   "name": "Heavenly Luxe Complexion Perfection Brush",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=It+Cosmetics+Heavenly+Luxe+Complexion+Perfection+Brush&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=It+Cosmetics+Heavenly+Luxe+Complexion+Perfection+Brush"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=It+Cosmetics+Heavenly+Luxe+Complexion+Perfection+Brush"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=It+Cosmetics+Heavenly+Luxe+Complexion+Perfection+Brush"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 74
+  },
+  {
+   "id": "fenty-beauty-portable-contour-and-concealer-brush-150",
+   "cat": "acc",
+   "brand": "Fenty Beauty",
+   "name": "Portable Contour & Concealer Brush 150",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Fenty+Beauty+Portable+Contour+%26+Concealer+Brush+150&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Fenty+Beauty+Portable+Contour+%26+Concealer+Brush+150"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Fenty+Beauty+Portable+Contour+%26+Concealer+Brush+150"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Fenty+Beauty+Portable+Contour+%26+Concealer+Brush+150"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Fenty+Beauty+Portable+Contour+%26+Concealer+Brush+150"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 75
+  },
+  {
+   "id": "beautyblender-blendercleanser-solid",
+   "cat": "acc",
+   "brand": "Beautyblender",
+   "name": "Blendercleanser Solid",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Beautyblender+Blendercleanser+Solid&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Beautyblender+Blendercleanser+Solid"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Beautyblender+Blendercleanser+Solid"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Beautyblender+Blendercleanser+Solid"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Beautyblender+Blendercleanser+Solid"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 76
+  },
+  {
+   "id": "cinema-secrets-makeup-brush-cleaner",
+   "cat": "acc",
+   "brand": "Cinema Secrets",
+   "name": "Makeup Brush Cleaner",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Cinema+Secrets+Makeup+Brush+Cleaner&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Cinema+Secrets+Makeup+Brush+Cleaner"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Cinema+Secrets+Makeup+Brush+Cleaner"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Cinema+Secrets+Makeup+Brush+Cleaner"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 77
+  },
+  {
+   "id": "shu-uemura-eyelash-curler",
+   "cat": "acc",
+   "brand": "Shu Uemura",
+   "name": "Eyelash Curler",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Shu+Uemura+Eyelash+Curler&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Shu+Uemura+Eyelash+Curler"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Shu+Uemura+Eyelash+Curler"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Shu+Uemura+Eyelash+Curler"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Shu+Uemura+Eyelash+Curler"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 78
+  },
+  {
+   "id": "tweezerman-procurl-lash-curler",
+   "cat": "acc",
+   "brand": "Tweezerman",
+   "name": "ProCurl Lash Curler",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tweezerman+ProCurl+Lash+Curler&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tweezerman+ProCurl+Lash+Curler"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tweezerman+ProCurl+Lash+Curler"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tweezerman+ProCurl+Lash+Curler"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Tweezerman+ProCurl+Lash+Curler"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Tweezerman+ProCurl+Lash+Curler"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 79
+  },
+  {
+   "id": "kevyn-aucoin-the-eyelash-curler",
+   "cat": "acc",
+   "brand": "Kevyn Aucoin",
+   "name": "The Eyelash Curler",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kevyn+Aucoin+The+Eyelash+Curler&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kevyn+Aucoin+The+Eyelash+Curler"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kevyn+Aucoin+The+Eyelash+Curler"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kevyn+Aucoin+The+Eyelash+Curler"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kevyn+Aucoin+The+Eyelash+Curler"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 80
+  },
+  {
+   "id": "ardell-demi-wispies-false-lashes",
+   "cat": "acc",
+   "brand": "Ardell",
+   "name": "Demi Wispies False Lashes",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Ardell+Demi+Wispies+False+Lashes&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Ardell+Demi+Wispies+False+Lashes"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Ardell+Demi+Wispies+False+Lashes"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Ardell+Demi+Wispies+False+Lashes"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Ardell+Demi+Wispies+False+Lashes"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Ardell+Demi+Wispies+False+Lashes"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 81
+  },
+  {
+   "id": "ardell-magnetic-lashes",
+   "cat": "acc",
+   "brand": "Ardell",
+   "name": "Magnetic Lashes",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Ardell+Magnetic+Lashes&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Ardell+Magnetic+Lashes"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Ardell+Magnetic+Lashes"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Ardell+Magnetic+Lashes"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Ardell+Magnetic+Lashes"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Ardell+Magnetic+Lashes"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 82
+  },
+  {
+   "id": "kiss-falscara-diy-lash-extensions-starter-kit",
+   "cat": "acc",
+   "brand": "Kiss",
+   "name": "Falscara DIY Lash Extensions Starter Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Kiss+Falscara+DIY+Lash+Extensions+Starter+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 83
+  },
+  {
+   "id": "lashify-control-kit",
+   "cat": "acc",
+   "brand": "Lashify",
+   "name": "Control Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Lashify+Control+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Lashify+Control+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Lashify+Control+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Lashify+Control+Kit"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Lashify+Control+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 84
+  },
+  {
+   "id": "anastasia-beverly-hills-brow-freeze-styling-kit",
+   "cat": "acc",
+   "brand": "Anastasia Beverly Hills",
+   "name": "Brow Freeze Styling Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Anastasia+Beverly+Hills+Brow+Freeze+Styling+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Anastasia+Beverly+Hills+Brow+Freeze+Styling+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Anastasia+Beverly+Hills+Brow+Freeze+Styling+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Anastasia+Beverly+Hills+Brow+Freeze+Styling+Kit"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Anastasia+Beverly+Hills+Brow+Freeze+Styling+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 85
+  },
+  {
+   "id": "mount-lai-gua-sha-facial-lifting-tool",
+   "cat": "acc",
+   "brand": "Mount Lai",
+   "name": "Gua Sha Facial Lifting Tool",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Mount+Lai+Gua+Sha+Facial+Lifting+Tool&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Mount+Lai+Gua+Sha+Facial+Lifting+Tool"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Mount+Lai+Gua+Sha+Facial+Lifting+Tool"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Mount+Lai+Gua+Sha+Facial+Lifting+Tool"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Mount+Lai+Gua+Sha+Facial+Lifting+Tool"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 86
+  },
+  {
+   "id": "herbivore-rose-quartz-facial-roller",
+   "cat": "acc",
+   "brand": "Herbivore",
+   "name": "Rose Quartz Facial Roller",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Herbivore+Rose+Quartz+Facial+Roller&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Herbivore+Rose+Quartz+Facial+Roller"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Herbivore+Rose+Quartz+Facial+Roller"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Herbivore+Rose+Quartz+Facial+Roller"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Herbivore+Rose+Quartz+Facial+Roller"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 87
+  },
+  {
+   "id": "nuface-miniplus-facial-toning-device",
+   "cat": "acc",
+   "brand": "NuFACE",
+   "name": "Mini+ Facial Toning Device",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=NuFACE+Mini%2B+Facial+Toning+Device&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=NuFACE+Mini%2B+Facial+Toning+Device"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=NuFACE+Mini%2B+Facial+Toning+Device"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=NuFACE+Mini%2B+Facial+Toning+Device"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=NuFACE+Mini%2B+Facial+Toning+Device"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 88
+  },
+  {
+   "id": "foreo-luna-4-mini-facial-cleansing-device",
+   "cat": "acc",
+   "brand": "Foreo",
+   "name": "Luna 4 Mini Facial Cleansing Device",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Foreo+Luna+4+Mini+Facial+Cleansing+Device&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Foreo+Luna+4+Mini+Facial+Cleansing+Device"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Foreo+Luna+4+Mini+Facial+Cleansing+Device"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Foreo+Luna+4+Mini+Facial+Cleansing+Device"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Foreo+Luna+4+Mini+Facial+Cleansing+Device"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 89
+  },
+  {
+   "id": "foreo-ufo-3-led-face-mask-device",
+   "cat": "acc",
+   "brand": "Foreo",
+   "name": "UFO 3 LED Face Mask Device",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Foreo+UFO+3+LED+Face+Mask+Device&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Foreo+UFO+3+LED+Face+Mask+Device"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Foreo+UFO+3+LED+Face+Mask+Device"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Foreo+UFO+3+LED+Face+Mask+Device"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Foreo+UFO+3+LED+Face+Mask+Device"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 90
+  },
+  {
+   "id": "solawave-4-in-1-radiant-renewal-skincare-wand",
+   "cat": "acc",
+   "brand": "Solawave",
+   "name": "4-in-1 Radiant Renewal Skincare Wand",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Solawave+4-in-1+Radiant+Renewal+Skincare+Wand&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Solawave+4-in-1+Radiant+Renewal+Skincare+Wand"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Solawave+4-in-1+Radiant+Renewal+Skincare+Wand"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Solawave+4-in-1+Radiant+Renewal+Skincare+Wand"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Solawave+4-in-1+Radiant+Renewal+Skincare+Wand"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 91
+  },
+  {
+   "id": "dermaflash-luxeplus-dermaplaning-exfoliation-device",
+   "cat": "acc",
+   "brand": "Dermaflash",
+   "name": "Luxe+ Dermaplaning Exfoliation Device",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Dermaflash+Luxe%2B+Dermaplaning+Exfoliation+Device&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Dermaflash+Luxe%2B+Dermaplaning+Exfoliation+Device"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Dermaflash+Luxe%2B+Dermaplaning+Exfoliation+Device"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Dermaflash+Luxe%2B+Dermaplaning+Exfoliation+Device"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Dermaflash+Luxe%2B+Dermaplaning+Exfoliation+Device"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 92
+  },
+  {
+   "id": "schick-hydro-silk-touch-up-dermaplaning-tool",
+   "cat": "acc",
+   "brand": "Schick",
+   "name": "Hydro Silk Touch-Up Dermaplaning Tool",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Schick+Hydro+Silk+Touch-Up+Dermaplaning+Tool"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 93
+  },
+  {
+   "id": "tinkle-eyebrow-razor",
+   "cat": "acc",
+   "brand": "Tinkle",
+   "name": "Eyebrow Razor",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Tinkle+Eyebrow+Razor&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Tinkle+Eyebrow+Razor"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Tinkle+Eyebrow+Razor"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Tinkle+Eyebrow+Razor"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 94
+  },
+  {
+   "id": "zitsticka-killa-kit",
+   "cat": "acc",
+   "brand": "ZitSticka",
+   "name": "Killa Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=ZitSticka+Killa+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=ZitSticka+Killa+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=ZitSticka+Killa+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=ZitSticka+Killa+Kit"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=ZitSticka+Killa+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 95
+  },
+  {
+   "id": "hero-cosmetics-mighty-patch-micropoint",
+   "cat": "acc",
+   "brand": "Hero Cosmetics",
+   "name": "Mighty Patch Micropoint",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Hero+Cosmetics+Mighty+Patch+Micropoint&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Hero+Cosmetics+Mighty+Patch+Micropoint"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Hero+Cosmetics+Mighty+Patch+Micropoint"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Hero+Cosmetics+Mighty+Patch+Micropoint"
+     },
+     {
+      "source": "CVS",
+      "price": null,
+      "url": "https://www.cvs.com/search?searchTerm=Hero+Cosmetics+Mighty+Patch+Micropoint"
+     },
+     {
+      "source": "Walgreens",
+      "price": null,
+      "url": "https://www.walgreens.com/search/results.jsp?Ntt=Hero+Cosmetics+Mighty+Patch+Micropoint"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 96
+  },
+  {
+   "id": "clean-skin-club-clean-towels-xl",
+   "cat": "acc",
+   "brand": "Clean Skin Club",
+   "name": "Clean Towels XL",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Clean+Skin+Club+Clean+Towels+XL&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Clean+Skin+Club+Clean+Towels+XL"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Clean+Skin+Club+Clean+Towels+XL"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Clean+Skin+Club+Clean+Towels+XL"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 97
+  },
+  {
+   "id": "face-halo-makeup-remover-pads",
+   "cat": "acc",
+   "brand": "Face Halo",
+   "name": "Makeup Remover Pads",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Face+Halo+Makeup+Remover+Pads&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Face+Halo+Makeup+Remover+Pads"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Face+Halo+Makeup+Remover+Pads"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Face+Halo+Makeup+Remover+Pads"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 98
+  },
+  {
+   "id": "hydro-flask-travel-bottle-set",
+   "cat": "acc",
+   "brand": "Hydro Flask",
+   "name": "Travel Bottle Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Hydro+Flask+Travel+Bottle+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Hydro+Flask+Travel+Bottle+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Hydro+Flask+Travel+Bottle+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Hydro+Flask+Travel+Bottle+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 99
+  },
+  {
+   "id": "cadence-refillable-capsules",
+   "cat": "acc",
+   "brand": "Cadence",
+   "name": "Refillable Capsules",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Cadence+Refillable+Capsules&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Cadence+Refillable+Capsules"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Cadence+Refillable+Capsules"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Cadence+Refillable+Capsules"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 100
+  },
+  {
+   "id": "humangear-gotoobplus-travel-bottles",
+   "cat": "acc",
+   "brand": "Humangear",
+   "name": "GoToob+ Travel Bottles",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Humangear+GoToob%2B+Travel+Bottles&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Humangear+GoToob%2B+Travel+Bottles"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Humangear+GoToob%2B+Travel+Bottles"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Humangear+GoToob%2B+Travel+Bottles"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 101
+  },
+  {
+   "id": "matador-flatpak-toiletry-bottle",
+   "cat": "acc",
+   "brand": "Matador",
+   "name": "FlatPak Toiletry Bottle",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Matador+FlatPak+Toiletry+Bottle&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Matador+FlatPak+Toiletry+Bottle"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Matador+FlatPak+Toiletry+Bottle"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Matador+FlatPak+Toiletry+Bottle"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 102
+  },
+  {
+   "id": "sol-de-janeiro-brazilian-glow-travel-set",
+   "cat": "acc",
+   "brand": "Sol de Janeiro",
+   "name": "Brazilian Glow Travel Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sol+de+Janeiro+Brazilian+Glow+Travel+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sol+de+Janeiro+Brazilian+Glow+Travel+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sol+de+Janeiro+Brazilian+Glow+Travel+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sol+de+Janeiro+Brazilian+Glow+Travel+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Sol+de+Janeiro+Brazilian+Glow+Travel+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 103
+  },
+  {
+   "id": "laneige-lip-sleeping-mask-mini-set",
+   "cat": "acc",
+   "brand": "Laneige",
+   "name": "Lip Sleeping Mask Mini Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Laneige+Lip+Sleeping+Mask+Mini+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Laneige+Lip+Sleeping+Mask+Mini+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Laneige+Lip+Sleeping+Mask+Mini+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Laneige+Lip+Sleeping+Mask+Mini+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Laneige+Lip+Sleeping+Mask+Mini+Set"
+     },
+     {
+      "source": "iHerb",
+      "price": null,
+      "url": "https://www.iherb.com/search?kw=Laneige+Lip+Sleeping+Mask+Mini+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 104
+  },
+  {
+   "id": "glossier-the-travel-kit",
+   "cat": "acc",
+   "brand": "Glossier",
+   "name": "The Travel Kit",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Glossier+The+Travel+Kit&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Glossier+The+Travel+Kit"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Glossier+The+Travel+Kit"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Glossier+The+Travel+Kit"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Glossier+The+Travel+Kit"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 105
+  },
+  {
+   "id": "ulta-beauty-collection-travel-makeup-brush-set",
+   "cat": "acc",
+   "brand": "Ulta Beauty Collection",
+   "name": "Travel Makeup Brush Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Ulta+Beauty+Collection+Travel+Makeup+Brush+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Ulta+Beauty+Collection+Travel+Makeup+Brush+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Ulta+Beauty+Collection+Travel+Makeup+Brush+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Ulta+Beauty+Collection+Travel+Makeup+Brush+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 106
+  },
+  {
+   "id": "kitsch-travel-bottle-set",
+   "cat": "acc",
+   "brand": "Kitsch",
+   "name": "Travel Bottle Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Kitsch+Travel+Bottle+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Kitsch+Travel+Bottle+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Kitsch+Travel+Bottle+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Kitsch+Travel+Bottle+Set"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Kitsch+Travel+Bottle+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 107
+  },
+  {
+   "id": "simplehuman-cordless-rechargeable-makeup-mirror",
+   "cat": "acc",
+   "brand": "Simplehuman",
+   "name": "Cordless Rechargeable Makeup Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Simplehuman+Cordless+Rechargeable+Makeup+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Simplehuman+Cordless+Rechargeable+Makeup+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Simplehuman+Cordless+Rechargeable+Makeup+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Simplehuman+Cordless+Rechargeable+Makeup+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 108
+  },
+  {
+   "id": "calpak-large-cosmetics-case",
+   "cat": "acc",
+   "brand": "Calpak",
+   "name": "Large Cosmetics Case",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Calpak+Large+Cosmetics+Case&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Calpak+Large+Cosmetics+Case"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Calpak+Large+Cosmetics+Case"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Calpak+Large+Cosmetics+Case"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 109
+  },
+  {
+   "id": "sephora-collection-vanity-mirror",
+   "cat": "acc",
+   "brand": "Sephora Collection",
+   "name": "Vanity Mirror",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sephora+Collection+Vanity+Mirror&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sephora+Collection+Vanity+Mirror"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sephora+Collection+Vanity+Mirror"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sephora+Collection+Vanity+Mirror"
+     },
+     {
+      "source": "Sephora",
+      "price": null,
+      "url": "https://www.sephora.com/search?keyword=Sephora+Collection+Vanity+Mirror"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 110
+  },
+  {
+   "id": "sonia-kashuk-core-tools-brush-set",
+   "cat": "acc",
+   "brand": "Sonia Kashuk",
+   "name": "Core Tools Brush Set",
+   "image": null,
+   "offers": {
+    "US": [
+     {
+      "source": "Amazon",
+      "price": null,
+      "url": "https://www.amazon.com/s?k=Sonia+Kashuk+Core+Tools+Brush+Set&tag=butyfy-20"
+     },
+     {
+      "source": "Walmart",
+      "price": null,
+      "url": "https://www.walmart.com/search?q=Sonia+Kashuk+Core+Tools+Brush+Set"
+     },
+     {
+      "source": "Target",
+      "price": null,
+      "url": "https://www.target.com/s?searchTerm=Sonia+Kashuk+Core+Tools+Brush+Set"
+     },
+     {
+      "source": "Ulta",
+      "price": null,
+      "url": "https://www.ulta.com/search?search=Sonia+Kashuk+Core+Tools+Brush+Set"
+     }
+    ],
+    "UK": [],
+    "EU": []
+   },
+   "rank": 111
   }
  ]
 }

@@ -29,6 +29,15 @@ SUBS = {
              ("Hand & foot", r"\bhand|foot|hands"),
              ("Body wash & soap", r"wash|soap|shower|cleanser|bar\b|castile"),
              ("Body oils", r"\boil\b"), ("Lotions & creams", r".")],
+    "acc": [("Hair accessories", r"scrunch|claw|clip|hair tie|elastic|headband|bobby|hair ring|sprunchie|teleties|turban|towel wrap|hair towel|pillowcase|rollers|heatless|sleep mask|spiral"),
+            ("Nail care", r"nail|cuticle|manicure|lacquer|polish|top coat|base coat|press-on|clipper|nipper|pumi|gel|mani"),
+            ("Lashes & brows", r"lash|brow|tweezer|eyebrow"),
+            ("Mirrors", r"mirror"),
+            ("Brushes & sponges", r"brush|sponge|blender"),
+            ("Skincare tools", r"gua sha|roller|device|wand|dermaplan|razor|patch|towels|pads|killa|micropoint"),
+            ("Makeup bags & cases", r"bag|case|pouch|weekender"),
+            ("Travel kits", r"travel|bottle|capsule|gotoob|flatpak|mini|set"),
+            ("Hair accessories", r".")],
 }
 
 
@@ -45,6 +54,7 @@ DISPLAY = {
     "makeup": ["Face", "Eyes", "Brows", "Lips", "Cheeks", "Tools"],
     "hair": ["Shampoo", "Conditioner", "Masks & treatments", "Styling", "Dry shampoo", "Scalp & growth", "Hair tools", "Accessories"],
     "frag": ["Women", "Men", "Unisex", "Body mists"],
+    "acc": ["Hair accessories", "Makeup bags & cases", "Brushes & sponges", "Nail care", "Lashes & brows", "Mirrors", "Skincare tools", "Travel kits"],
     "body": ["Lotions & creams", "Body wash & soap", "Scrubs", "Body oils", "Deodorant", "Sun & tan", "Shaving & hair removal", "Hand & foot", "Lip care", "Oral care", "Fragrance mists"],
 }
 
