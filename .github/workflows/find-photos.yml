@@ -22,4 +22,4 @@ jobs:
           git config user.name "butyfy-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/photos.json
-          if git commit -m "Update product photos"; then git push; gh workflow run weekly-update.yml --ref main; fi
+          if git commit -m "Update product photos"; then git pull --rebase origin main && git push; gh workflow run weekly-update.yml --ref main; fi
