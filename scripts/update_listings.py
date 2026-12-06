@@ -58,6 +58,8 @@ def main():
             "image": (row.get("image") or "").strip() or None,
             "offers": {"US": [], "UK": [], "EU": []},
         })
+        if not p.get("rank") and (row.get("rank") or "").strip().isdigit():
+            p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)
         p["offers"][country].append({"source": row.get("source", "").strip(),
                                      "price": price if price is None or not price.is_integer() else int(price),
                                      "url": url or "#"})
