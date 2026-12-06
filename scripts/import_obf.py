@@ -99,7 +99,11 @@ def main():
 
     if os.environ.get("OBF_MODE") == "brands":
         target = int(os.environ.get("OBF_PER_BRAND", "50"))
+        stop_at = time.time() + 60 * int(os.environ.get("OBF_MAX_MINUTES", "300"))
         for brand in sorted(per_brand, key=lambda b: -per_brand[b]):
+            if time.time() > stop_at:
+                print("Time budget reached, saving what we have; run again to continue", flush=True)
+                break
             for n in range(1, 6):
                 if per_brand.get(brand, 0) >= target:
                     break
