@@ -47,7 +47,7 @@ FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a
 
 def ad(name):
     """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
-    slot = (ADS.get(name) or "").strip()
+    slot = (ADS.get(name) or ADS.get("default") or "").strip()  # one "default" unit can fill every slot
     if not (ADSENSE_CLIENT and slot):
         return ""
     return (f'<div class="ad" style="margin-block:12px"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" '
@@ -109,7 +109,7 @@ def main():
 
     # Home page (product links for crawlers live on all-products.html).
     body_out = ads_in(body)
-    body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or "").strip()}) + ';</script>\n<script>', 1)
+    body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or ADS.get("default") or "").strip()}) + ';</script>\n<script>', 1)
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Butyfy", "url": SITE + "/"}
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
     desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."

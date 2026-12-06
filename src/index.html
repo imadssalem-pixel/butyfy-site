@@ -231,11 +231,15 @@ footer a { color: var(--muted); }
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
       head.appendChild(h); sec.appendChild(head);
       var box = el('div', 'grid'), shown = 0, more = el('button', 'more', 'See more'); more.type = 'button';
-      function fill() { list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = 'See more (' + (list.length - shown) + ' left)'; }
+      function fill() { if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
+        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = 'See more (' + (list.length - shown) + ' left)'; }
       more.addEventListener('click', fill); fill();
       if (catKey) { var all = el('button', null, 'View all ' + list.length); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
-      sec.appendChild(box); sec.appendChild(more); return sec;
+      sec.appendChild(box); sec.appendChild(more);
+      var after = feedAd(); if (after) { sec.appendChild(after); setTimeout(pushAd, 0); } // banner after See more
+      return sec;
     }
+    function pushAd() { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
     function feedAd() {
       var A = window.BUTYFY_ADS || {};
       if (!(A.client && A.feed)) return null;
@@ -248,8 +252,6 @@ footer a { color: var(--muted); }
       CATORDER.forEach(function (k, i) {
         var list = rows.filter(function (r) { return r.p.cat === k; }); if (!list.length) return;
         g.appendChild(section('Best-selling ' + CATS[k], list, k));
-        var ad = i < CATORDER.length - 1 ? feedAd() : null;
-        if (ad) { g.appendChild(ad); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
       });
     } else {
       var title = q ? 'Results for “' + state.q.trim() + '”' : (state.cat === 'all' ? 'All products' : (state.sort === 'pop' ? 'Best-selling ' : '') + CATS[state.cat]);

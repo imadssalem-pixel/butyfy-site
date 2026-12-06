@@ -1,0 +1,44 @@
+"""Subcategories for the category menu, worked out from product names (first matching rule wins)."""
+import re
+
+SUBS = {
+    "skin": [("Sunscreen", r"\bspf\b|sunscreen|sun serum|\bsun\b|uv "), ("Eye care", r"\beye"), ("Lip care", r"\blip"),
+             ("Masks & patches", r"mask|patch|pads?\b|strips"), ("Cleansers", r"cleans|wash|micellar|scrub|cold cream|foaming|makeup remov|microfoliant|towelettes"),
+             ("Toners & mists", r"toner|mist|water\b|witch hazel|spray|essence\b(?!.*serum)"),
+             ("Serums & treatments", r"serum|ampoule|booster|treatment|solution|retin|acid|peel|drops|essence|lotion\b(?=.*drying)|gel 0|concentrate|oil\b|ferulic"),
+             ("Moisturizers", r"cream|moistur|lotion|hydrator|gel|balm|baume|jelly|ointment")],
+    "makeup": [("Brows", r"brow"), ("Eyes", r"mascara|liner|eyeshadow|shadow|palette|lash|eye pencil|kohl"),
+               ("Lips", r"\blip|gloss|lipstick|lipcolor|lip kit|almost lipstick"),
+               ("Cheeks", r"blush|bronz|highlight|luminiz|contour|glow\b|killawatt|light wand|ambient|tint stick|sculpt|flush|cloud paint"),
+               ("Tools", r"sponge|brush|blender"), ("Face", r".")],
+    "hair": [("Hair tools", r"dryer|iron|styler|straightener|airwrap|flexstyle|volumizer|brush|corrale|curl id"),
+             ("Dry shampoo", r"dry shampoo|dryspun|detox dry"), ("Shampoo", r"shampoo|\bbain\b|cleansing conditioner|co-?wash"),
+             ("Conditioner", r"conditioner"), ("Scalp & growth", r"scalp|minoxidil|supplement|growth|nutrafol|rogaine"),
+             ("Accessories", r"pillowcase|hair ties|skinnies"),
+             ("Masks & treatments", r"mask|treatment|perfector|repair|bond|serum|oil|elixir|protector|ciment|reconstruct"),
+             ("Styling", r".")],
+    "frag": [("Body mists", r"\bmist\b"),
+             ("Men", r"homme|\bmen\b|\bman\b|for men|sauvage|bleu de|eros|invictus|1 million|phantom|le male|le beau(?! le parfum)|bad boy|spicebomb|luna rossa|\buomo\b|polo|boss|most wanted|explorer|legend|a\*men|gentleman|acqua di gi|\bcode\b|dylan blue|fahrenheit|aventus|silver mountain|club de nuit|layton|nautica|cool water|\by eau|l'homme|the one eau de parfum for men|212 vip black|hero eau|stronger with you|le beau le parfum"),
+             ("Unisex", r"lost cherry|tobacco vanille|oud wood|ombr|fabulous|replica|baccarat|santal|another 13|mojave|gypsy|jo malone|wood sage|english pear|peony|missing person|not a perfume|ck one|khamrah|vanilla 28|black orchid"),
+             ("Women", r".")],
+    "body": [("Oral care", r"tooth|floss|mouthwash|whitestrips|whitening|sonicare|oral-b|listerine|crest|colgate"),
+             ("Sun & tan", r"\bspf\b|sunscreen|tan|bronzing|self-tan|uv clear"),
+             ("Shaving & hair removal", r"razor|shave|hair remov|ingrown|venus|schick|veet|nair|flamingo|billie"),
+             ("Deodorant", r"deodorant|antiperspirant"), ("Lip care", r"\blip|chapstick|carmex|beeswax"),
+             ("Scrubs", r"scrub|exfoliat|kp bump"), ("Fragrance mists", r"\bmist\b"),
+             ("Hand & foot", r"\bhand|foot|hands"),
+             ("Body wash & soap", r"wash|soap|shower|cleanser|bar\b|castile"),
+             ("Body oils", r"\boil\b"), ("Lotions & creams", r".")],
+}
+
+
+def sub_for(p):
+    text = f'{p["name"]} {p["brand"]}'.lower()
+    for label, rx in SUBS.get(p["cat"], []):
+        if re.search(rx, text):
+            return label
+    return "Other"
+
+
+def sub_order():
+    return {c: [s for s, _ in rules] for c, rules in SUBS.items()}

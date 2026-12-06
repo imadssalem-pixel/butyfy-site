@@ -1,5 +1,6 @@
 {
- "_help": "AdSense ad unit slot IDs (the numbers in data-ad-slot). Leave empty to show no box there; Auto ads still work with all slots empty.",
+ "_help": "AdSense ad unit slot IDs (the number in data-ad-slot). Put one ID in default to fill every spot; or set each spot. Empty = no box (Auto ads still work).",
+ "default": "",
  "top": "",
  "feed": "",
  "bottom": "",
