@@ -26,6 +26,16 @@ EXTRA = [  # (store, search URL prefix, rule)
     ("iHerb", "https://www.iherb.com/search?kw=", lambda r: r["brand"] in IHERB),
 ]
 
+# UK stores (search links). They join Awin, so once Awin approves Butyfy these become affiliate links and feeds.
+US_ONLY = set("""Covergirl|Wet n Wild|Physicians Formula|Gold Bond|AmLactin|Jergens|Secret|Degree|Old Spice|ChapStick|Banana Boat|Coppertone|Suave|Not Your Mother's|Crest|Schick|Nair|Vanicream|Thayers|Rogaine|Waterpik|Kristin Ess|Eva NYC|Flamingo|Billie|Lume|O'Keeffe's|Mighty Patch|Hero Cosmetics|Differin|PanOxyl|Mr. Pumice""".split("|"))
+PRESTIGE = set(SEPHORA)
+UK = [  # (store, search URL prefix, rule)
+    ("Boots", "https://www.boots.com/sitesearch?searchTerm=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] in ("frag", "acc") or r["brand"] in ("Clinique", "Estée Lauder", "Benefit", "Lancôme", "No7", "Olaplex", "Dyson", "ghd"))),
+    ("Superdrug", "https://www.superdrug.com/search?text=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] == "acc")),
+    ("Lookfantastic", "https://www.lookfantastic.com/search?q=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))),
+    ("Cult Beauty", "https://www.cultbeauty.co.uk/search?q=", lambda r: r["brand"] in PRESTIGE),
+]
+
 def main(src, out):
     rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
     with open(out, "w", encoding="utf-8", newline="") as f:
@@ -43,6 +53,11 @@ def main(src, out):
             for source, prefix, ok in EXTRA:
                 if ok(r):
                     w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
+                                "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
+                    n += 1
+            for source, prefix, ok in UK:
+                if ok(r):
+                    w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "UK",
                                 "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
                     n += 1
     print(f"Wrote {n + len(rows)} rows to {out}")
