@@ -19,9 +19,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Refresh prices from the listings sheet
-        if: ${{ env.SHEET_CSV_URL != '' }}
-        run: python scripts/update_listings.py
+      - name: Refresh listings (sheet if set, otherwise data/listings.csv)
+        run: |
+          if [ -n "$SHEET_CSV_URL" ]; then python scripts/update_listings.py; else python scripts/update_listings.py data/listings.csv; fi
+      - name: Add eBay prices and photos
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID }}
+        run: python scripts/ebay_enrich.py
       - name: Build pages, sitemap and robots.txt
         env:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}

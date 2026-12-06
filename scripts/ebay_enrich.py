@@ -1,0 +1,66 @@
+"""Add eBay offers and photos to data/products.json using eBay's Browse API.
+
+Needs EBAY_CLIENT_ID and EBAY_CLIENT_SECRET (a Production keyset from developer.ebay.com).
+EPN_CAMPAIGN_ID (eBay Partner Network) makes the links earn commission; without it the
+links still work but earn nothing. US marketplace only for now.
+
+For each product: search eBay for new, buy-it-now listings matching brand + name, keep the
+cheapest listing whose title contains the brand, and add it as an "eBay" offer with price and
+link. If the product has no photo yet, use that listing's photo.
+"""
+import base64, json, os, sys, time, urllib.parse, urllib.request
+
+API = "https://api.ebay.com"
+
+def token(cid, secret):
+    req = urllib.request.Request(f"{API}/identity/v1/oauth2/token",
+        data=urllib.parse.urlencode({"grant_type": "client_credentials",
+                                     "scope": "https://api.ebay.com/oauth/api_scope"}).encode(),
+        headers={"Authorization": "Basic " + base64.b64encode(f"{cid}:{secret}".encode()).decode(),
+                 "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["access_token"]
+
+def search(tok, q, campaign):
+    params = urllib.parse.urlencode({"q": q, "limit": "20",
+        "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,deliveryCountry:US"})
+    headers = {"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_US"}
+    if campaign:
+        headers["X-EBAY-C-ENDUSERCTX"] = f"affiliateCampaignId={campaign}"
+    req = urllib.request.Request(f"{API}/buy/browse/v1/item_summary/search?{params}", headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r).get("itemSummaries", [])
+
+def main():
+    cid, secret = os.environ.get("EBAY_CLIENT_ID"), os.environ.get("EBAY_CLIENT_SECRET")
+    if not (cid and secret):
+        print("No eBay keys set, skipping"); return
+    campaign = os.environ.get("EPN_CAMPAIGN_ID", "").strip()
+    data = json.load(open("data/products.json", encoding="utf-8"))
+    tok = token(cid, secret)
+    added = photos = 0
+    for p in data["products"]:
+        try:
+            items = search(tok, f'{p["brand"]} {p["name"]}', campaign)
+        except Exception as ex:  # one failed search should not stop the weekly run
+            print("search failed:", p["id"], ex); continue
+        brand = p["brand"].lower().replace("'", "")
+        good = [i for i in items if brand in i.get("title", "").lower().replace("'", "")
+                and i.get("price", {}).get("currency") == "USD"]
+        if not good:
+            continue
+        best = min(good, key=lambda i: float(i["price"]["value"]))
+        url = best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")
+        us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
+        us.append({"source": "eBay", "price": round(float(best["price"]["value"]), 2), "url": url})
+        p["offers"]["US"] = us
+        added += 1
+        img = (best.get("image") or {}).get("imageUrl")
+        if img and not p.get("image"):
+            p["image"] = img; photos += 1
+        time.sleep(0.2)
+    json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"eBay: {added} offers, {photos} photos")
+
+if __name__ == "__main__":
+    main()

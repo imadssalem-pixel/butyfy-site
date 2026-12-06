@@ -100,6 +100,7 @@ def main():
 <p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
+{f'<img src="{e(p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" style="max-width:280px;width:100%;border-radius:16px;background:#fff;display:block;margin:8px 0 16px" loading="lazy">' if p.get("image") else ""}
 <!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 <!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
