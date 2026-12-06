@@ -3,7 +3,7 @@
 <meta name="description" content="Butyfy compares beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more, so you always buy at the lowest price.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: sticky header, compact hero with search, 6-column product grid with in-feed AdSense units, footer with region picker. Guides and How it works are separate pages. */
+/* Layout: sticky header, hero with search, best-selling sections per category (5 per row, 3 rows + See more), ad rail on the right, footer with region picker. Guides and How it works are separate pages. */
 :root {
   --bg: #F4F5F9; --surface: #FFFFFF; --ink: #17162B; --muted: #5C5B73; --line: #E3E4EE; --accent: #D6336C; --accent-ink: #FFFFFF; --tint: #FCE8EF; --best: #13795B; --ad: #EEF0F6; --ad-line: #C9CCDB;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --font-body: Inter, system-ui, sans-serif;
@@ -39,13 +39,26 @@ h1 em { font-style: normal; color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ad { display: block; max-width: 100%; margin-inline: auto; width: 100%; text-align: center; overflow: hidden; }
 .ad-feed { grid-column: 1 / -1; }
-.layout { padding-block: 20px 32px; }
-.results { min-width: 0; display: grid; gap: 14px; }
+.layout { padding-block: 20px 32px; display: flex; gap: 20px; align-items: flex-start; }
+.results { flex: 1 1 auto; min-width: 0; display: grid; gap: 14px; }
+.rail { flex: 0 0 300px; display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
+@media (max-width: 1099px) { .rail { display: none; } }
+.promo { background: var(--surface); border: 1px dashed var(--accent); border-radius: 14px; padding: 18px; display: grid; gap: 6px; text-decoration: none; color: var(--ink); min-height: 250px; align-content: center; text-align: center; }
+.promo small { color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.promo strong { font-size: 20px; font-family: var(--font-display); }
+.promo span { color: var(--muted); font-size: 14px; }
+.sect { display: grid; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.sect + .sect, .ad + .sect { padding-top: 6px; }
+.sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sect-head h2 { margin: 0; font-size: 24px; }
+.sect-head button, .more { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.more { justify-self: center; }
+.more:hover, .sect-head button:hover { border-color: var(--accent); }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1240px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pic { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 10px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: var(--accent); }
 .pic.has-img { background: #FFFFFF; }
@@ -120,9 +133,14 @@ footer a { color: var(--muted); }
     <div class="layout">
       <main class="results">
         <div class="meta"><span id="count"></span><span id="updated"></span></div>
-        <div class="grid" id="grid"></div>
+        <div id="grid" style="display:grid;gap:22px"></div>
         <p class="empty" id="empty" hidden>No products match. Try another search or category.</p>
       </main>
+      <aside class="rail" aria-label="Advertising">
+        <!--AD:rail1-->
+        <a class="promo" href="advertise.html"><small>For brands</small><strong>Feature your brand here</strong><span>Put your products at the top of Butyfy, seen by shoppers comparing prices.</span></a>
+        <!--AD:rail2-->
+      </aside>
     </div>
   </div>
 
@@ -205,15 +223,35 @@ footer a { color: var(--muted); }
       if (state.sort === 'stores') return b.offers.length - a.offers.length;
       return a.priced ? a.low - b.low : 0;
     });
-    rows.forEach(function (r, i) {
-      g.appendChild(card(r));
+    var PAGE = 15; // 3 rows of 5
+    function section(title, list, catKey) {
+      var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
+      head.appendChild(h); sec.appendChild(head);
+      var box = el('div', 'grid'), shown = 0, more = el('button', 'more', 'See more'); more.type = 'button';
+      function fill() { list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = 'See more (' + (list.length - shown) + ' left)'; }
+      more.addEventListener('click', fill); fill();
+      if (catKey) { var all = el('button', null, 'View all ' + list.length); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
+      sec.appendChild(box); sec.appendChild(more); return sec;
+    }
+    function feedAd() {
       var A = window.BUTYFY_ADS || {};
-      if (A.client && A.feed && (i + 1) % 12 === 0 && i < rows.length - 1) { // in-feed ad after every 2 rows
-        var ad = el('div', 'ad ad-feed'), ins = el('ins', 'adsbygoogle'); ins.style.display = 'block';
-        ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
-        ad.appendChild(ins); g.appendChild(ad); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {}
-      }
-    });
+      if (!(A.client && A.feed)) return null;
+      var ad = el('div', 'ad'), ins = el('ins', 'adsbygoogle'); ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
+      ad.appendChild(ins); return ad;
+    }
+    if (state.cat === 'all' && !q && state.sort === 'pop') {
+      // Home: one best-selling section per category, 3 rows each, with an ad between sections.
+      CATORDER.forEach(function (k, i) {
+        var list = rows.filter(function (r) { return r.p.cat === k; }); if (!list.length) return;
+        g.appendChild(section('Best-selling ' + CATS[k], list, k));
+        var ad = i < CATORDER.length - 1 ? feedAd() : null;
+        if (ad) { g.appendChild(ad); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
+      });
+    } else {
+      var title = q ? 'Results for “' + state.q.trim() + '”' : (state.cat === 'all' ? 'All products' : (state.sort === 'pop' ? 'Best-selling ' : '') + CATS[state.cat]);
+      g.appendChild(section(title, rows, null));
+    }
     $('count').textContent = rows.length + (rows.length === 1 ? ' product' : ' products');
     $('updated').textContent = 'Updated ' + data.updated;
     $('empty').hidden = rows.length > 0;
