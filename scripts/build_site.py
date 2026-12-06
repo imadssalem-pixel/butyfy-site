@@ -4,7 +4,9 @@ Makes: index.html, one SEO page per product (p/<id>.html), sitemap.xml,
 robots.txt (open to Google and AI crawlers), llms.txt, CNAME, data/products.json.
 Run: python scripts/build_site.py   (reads src/index.html and data/products.json)
 """
-import html, json, os, re, shutil
+import html, json, os, re, shutil, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from taxonomy import sub_for, sub_order
 from datetime import date
 
 SITE = "https://butyfy.com"
@@ -42,8 +44,8 @@ def money(v, region):
 
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
-NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
-FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
+NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
+FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
 
 def ad(name):
     """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
@@ -94,6 +96,9 @@ def main():
             if (r.get("product_id") or "").strip() == p["id"] or (r.get("brand") or "").strip().lower() == p["brand"].lower() and not (r.get("product_id") or "").strip():
                 p["sponsored"] = (r.get("label") or "").strip() or "Sponsored"
                 break
+    for p in prods:
+        p["sub"] = sub_for(p)
+    data["subs"] = sub_order()
     reviews = json.load(open("data/reviews.json", encoding="utf-8")) if os.path.exists("data/reviews.json") else {}
     for p in prods:
         rv = reviews.get(p["id"]) or []
@@ -156,7 +161,7 @@ def main():
 <body>
 <header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
-<p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
+<p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="../?cat={p["cat"]}" style="color:inherit">{e(cat)}</a> › <a href="../?cat={p["cat"]}&amp;sub={urllib.parse.quote(p["sub"])}" style="color:inherit">{e(p["sub"])}</a> · <a href="../?brand={urllib.parse.quote(p["brand"])}" style="color:inherit">More from {e(p["brand"])}</a></p>
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
@@ -207,6 +212,36 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 </html>
 ''')
         extra_urls.append(f"{SITE}/{slug}.html")
+
+    # Brands A-Z page.
+    bc = {}
+    for p in prods:
+        bc[p["brand"]] = bc.get(p["brand"], 0) + 1
+    letters = {}
+    for b in sorted(bc, key=str.lower):
+        k = b[0].upper() if b[0].isalpha() else "#"
+        letters.setdefault(k, []).append(b)
+    blist = "".join(f'<h2 id="l-{k}">{k}</h2><div class="glist" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">'
+                    + "".join(f'<a class="guide" href="/?brand={urllib.parse.quote(b)}"><strong style="font-family:var(--font-display);text-transform:uppercase;font-size:16px">{e(b)}</strong><span>{bc[b]} products</span></a>' for b in bs)
+                    + "</div>" for k, bs in letters.items())
+    jump = " ".join(f'<a href="#l-{k}">{k}</a>' for k in letters)
+    with open("dist/brands.html", "w", encoding="utf-8") as f:
+        f.write(head("Beauty brands A-Z | Butyfy", f"Compare prices on {len(bc)} beauty brands, from CeraVe and The Ordinary to Dior and Charlotte Tilbury.", "/brands.html", fonts + "\n" + style + "\n")
+                + f'''</head>
+<body>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<main class="wrap block" style="padding-top:28px;max-width:1100px">
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">Brands A–Z</h1>
+<p class="sub">{len(bc)} brands. Pick one to compare prices on all its products.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;font-weight:700">{jump}</p>
+{blist}
+{ad("bottom")}
+</main>
+<footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
+</body>
+</html>
+''')
+    extra_urls.append(f"{SITE}/brands.html")
 
     # All products: plain list of every product page (good for search engines), linked from the footer.
     by_cat = "".join(

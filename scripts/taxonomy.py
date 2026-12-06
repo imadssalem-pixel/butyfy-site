@@ -40,5 +40,14 @@ def sub_for(p):
     return "Other"
 
 
+DISPLAY = {
+    "skin": ["Cleansers", "Toners & mists", "Serums & treatments", "Moisturizers", "Sunscreen", "Eye care", "Masks & patches", "Lip care", "Other"],
+    "makeup": ["Face", "Eyes", "Brows", "Lips", "Cheeks", "Tools"],
+    "hair": ["Shampoo", "Conditioner", "Masks & treatments", "Styling", "Dry shampoo", "Scalp & growth", "Hair tools", "Accessories"],
+    "frag": ["Women", "Men", "Unisex", "Body mists"],
+    "body": ["Lotions & creams", "Body wash & soap", "Scrubs", "Body oils", "Deodorant", "Sun & tan", "Shaving & hair removal", "Hand & foot", "Lip care", "Oral care", "Fragrance mists"],
+}
+
+
 def sub_order():
-    return {c: [s for s, _ in rules] for c, rules in SUBS.items()}
+    return DISPLAY

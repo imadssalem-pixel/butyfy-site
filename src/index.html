@@ -17,7 +17,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
 .notice { background: var(--ink); color: var(--bg); font-size: 13px; text-align: center; padding-block: 7px; }
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+header { position: sticky; isolation: isolate; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 12px; }
 .logo { font-size: 26px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .logo i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
@@ -33,6 +33,27 @@ h1 em { font-style: normal; color: var(--accent); }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filters input, .filters select, .region select { min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; }
 .filters input { flex: 1 1 280px; }
+.catbtn { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.catbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.12); z-index: 7; }
+.mega .wrap { display: grid; grid-template-columns: 220px 1fr 300px; gap: 24px; padding-block: 18px 24px; align-items: start; }
+@media (max-width: 900px) { .mega .wrap { grid-template-columns: 1fr; } .mega .mbrands { display: none; } }
+.mcats { display: grid; gap: 2px; border-inline-end: 1px solid var(--line); padding-inline-end: 12px; }
+.mcats button { min-height: 44px; text-align: start; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.mcats button[aria-current="true"], .mcats button:hover { background: var(--tint); color: var(--accent); }
+.msubs h3, .mbrands h3 { margin: 4px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.msubs ul { list-style: none; margin: 0; padding: 0; columns: 2 180px; }
+.msubs li button { min-height: 40px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; padding: 0; text-align: start; }
+.msubs li button:hover { color: var(--accent); text-decoration: underline; }
+.msubs small { color: var(--muted); }
+.wm { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.wm button, .bstrip button { min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; padding: 0 10px; line-height: 1.1; }
+.wm button:hover, .bstrip button:hover, .bstrip button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.bstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.bstrip button { flex: 0 0 auto; min-width: 120px; }
+.subchips button { min-height: 38px; font-size: 14px; }
+.activef { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+.activef button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
 .chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -111,7 +132,15 @@ footer a { color: var(--muted); }
   <header>
     <div class="wrap">
       <a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>
-      <nav aria-label="Main"><a href="./">Deals</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a></nav>
+      <button type="button" class="catbtn" id="catbtn" aria-expanded="false" aria-controls="mega"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>All categories</button>
+      <nav aria-label="Main"><a href="brands.html">Brands</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a></nav>
+    </div>
+    <div class="mega" id="mega" hidden>
+      <div class="wrap">
+        <div class="mcats" id="mcats"></div>
+        <div class="msubs" id="msubs"></div>
+        <div class="mbrands"><h3 id="mbtitle">Top brands</h3><div class="wm" id="mbrands"></div></div>
+      </div>
     </div>
   </header>
 
@@ -121,11 +150,16 @@ footer a { color: var(--muted); }
       <p class="sub">Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.</p>
       <form class="filters" id="filters" role="search">
         <label for="q" class="sr">Search products or brands</label>
-        <input id="q" type="search" autocomplete="off" placeholder="Search serum, lipstick, a brand…">
+        <input id="q" type="search" autocomplete="off" placeholder="Search a product or brand, e.g. CeraVe, mascara…">
+        <label for="brandsel" class="sr">Brand</label>
+        <select id="brandsel"><option value="">All brands</option></select>
         <label for="sort" class="sr">Sort</label>
         <select id="sort"><option value="pop">Most popular</option><option value="rated">Top rated</option><option value="low">Lowest price</option><option value="save">Biggest saving</option><option value="stores">Most stores</option></select>
       </form>
       <div class="chips" id="chips"></div>
+      <div class="chips subchips" id="subchips" hidden></div>
+      <div class="bstrip" id="bstrip" aria-label="Top brands"></div>
+      <div class="activef" id="activef" hidden></div>
       <!--AD:top-->
     </div>
   </section>
@@ -172,7 +206,10 @@ footer a { color: var(--muted); }
     if (tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores') return 'EU';
     return 'US';
   }
-  var state = { region: detectRegion(), cat: 'all', q: '', sort: 'pop' };
+  var state = { region: detectRegion(), cat: 'all', sub: '', brand: '', q: '', sort: 'pop' };
+  (function () { try { var u = new URLSearchParams(location.search); if (u.get('cat')) state.cat = u.get('cat'); if (u.get('sub')) state.sub = u.get('sub'); if (u.get('brand')) state.brand = u.get('brand'); if (u.get('q')) state.q = u.get('q'); } catch (e) {} })();
+  function syncUrl() { try { var u = new URLSearchParams(); if (state.cat !== 'all') u.set('cat', state.cat); if (state.sub) u.set('sub', state.sub); if (state.brand) u.set('brand', state.brand); var qs = u.toString(); history.replaceState(null, '', qs ? '?' + qs : location.pathname); } catch (e) {} }
+  function go(cat, sub, brand) { state.cat = cat || 'all'; state.sub = sub || ''; state.brand = brand || ''; closeMega(); chips(); grid(); var d = $('deals'); if (d) window.scrollTo({ top: Math.max(0, d.offsetTop - 70) }); }
   try { var r = localStorage.getItem('butyfy-region'); if (r && CUR[r]) state.region = r; } catch (e) {}
   var data = null, $ = function (id) { return document.getElementById(id); };
   function money(n) { var c = CUR[state.region]; try { return new Intl.NumberFormat(c[1], { style: 'currency', currency: c[0] }).format(n); } catch (e) { return c[0] + ' ' + n; } }
@@ -183,8 +220,50 @@ footer a { color: var(--muted); }
     var box = $('chips'); box.innerHTML = '';
     Object.keys(CATS).forEach(function (k) {
       var b = el('button', null, CATS[k]); b.type = 'button'; b.setAttribute('aria-pressed', state.cat === k);
-      b.addEventListener('click', function () { state.cat = k; chips(); grid(); }); box.appendChild(b);
+      b.addEventListener('click', function () { state.cat = k; state.sub = ''; chips(); grid(); }); box.appendChild(b);
     });
+    var sc = $('subchips'); sc.innerHTML = ''; sc.hidden = state.cat === 'all' || !data;
+    if (!sc.hidden) (SUBS[state.cat] || []).forEach(function (s) {
+      var n = data.products.filter(function (p) { return p.cat === state.cat && p.sub === s; }).length; if (!n) return;
+      var b = el('button', null, s); b.type = 'button'; b.setAttribute('aria-pressed', state.sub === s);
+      b.addEventListener('click', function () { state.sub = state.sub === s ? '' : s; chips(); grid(); }); sc.appendChild(b);
+    });
+    var bs = $('bstrip'); bs.innerHTML = '';
+    if (data) topBrands(state.cat, 24).forEach(function (b) {
+      var x = el('button', null, b[0]); x.type = 'button'; x.setAttribute('aria-pressed', state.brand === b[0]); x.title = b[1] + ' products';
+      x.addEventListener('click', function () { state.brand = state.brand === b[0] ? '' : b[0]; chips(); grid(); }); bs.appendChild(x);
+    });
+    var sel = $('brandsel'); if (data && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); });
+    sel.value = state.brand;
+    var af = $('activef'); af.innerHTML = ''; var parts = [];
+    if (state.brand) parts.push(['Brand: ' + state.brand, function () { state.brand = ''; }]);
+    if (state.sub) parts.push([CATS[state.cat] + ' › ' + state.sub, function () { state.sub = ''; }]);
+    af.hidden = !parts.length; if (parts.length) { af.appendChild(el('span', null, 'Showing:')); parts.forEach(function (p) { var b = el('button', null, p[0] + ' ×'); b.type = 'button'; b.addEventListener('click', function () { p[1](); chips(); grid(); }); af.appendChild(b); }); }
+    syncUrl();
+  }
+  var SUBS = {};
+  function allBrands() { var m = {}; data.products.forEach(function (p) { m[p.brand] = (m[p.brand] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return [k, m[k]]; }); }
+  function topBrands(cat, n) { var m = {}; data.products.forEach(function (p) { if (cat === 'all' || p.cat === cat) m[p.brand] = (m[p.brand] || 0) + (1000 - Math.min(999, p.rank || 999)); }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, n).map(function (k) { return [k, m[k]]; }); }
+  function closeMega() { $('mega').hidden = true; $('catbtn').setAttribute('aria-expanded', 'false'); }
+  var megaCat = '';
+  function mega(cat) {
+    if (cat === megaCat) return; megaCat = cat;
+    var mc = $('mcats');
+    if (!mc.children.length) Object.keys(CATS).filter(function (k) { return k !== 'all'; }).forEach(function (k) {
+      var b = el('button', null, CATS[k]); b.type = 'button'; b.dataset.k = k;
+      b.appendChild(el('span', null, '›')); b.addEventListener('mouseenter', function () { mega(k); }); b.addEventListener('focus', function () { mega(k); });
+      b.addEventListener('click', function () { go(k); }); mc.appendChild(b);
+    });
+    Array.prototype.forEach.call(mc.children, function (b) { if (b.dataset.k === cat) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var ms = $('msubs'); ms.innerHTML = ''; ms.appendChild(el('h3', null, CATS[cat])); var ul = el('ul');
+    var all = el('li'), ab = el('button', null, 'All ' + CATS[cat]); ab.type = 'button'; ab.style.fontWeight = '700'; ab.addEventListener('click', function () { go(cat); }); all.appendChild(ab); ul.appendChild(all);
+    (SUBS[cat] || []).forEach(function (s) {
+      var n = data.products.filter(function (p) { return p.cat === cat && p.sub === s; }).length; if (!n) return;
+      var li = el('li'), b = el('button', null, s + ' '); b.type = 'button'; b.appendChild(el('small', null, '(' + n + ')')); b.addEventListener('click', function () { go(cat, s); }); li.appendChild(b); ul.appendChild(li);
+    });
+    ms.appendChild(ul);
+    $('mbtitle').textContent = 'Top ' + CATS[cat] + ' brands';
+    var mb = $('mbrands'); mb.innerHTML = ''; topBrands(cat, 8).forEach(function (b) { var x = el('button', null, b[0]); x.type = 'button'; x.addEventListener('click', function () { go(cat, '', b[0]); }); mb.appendChild(x); });
   }
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
@@ -215,7 +294,7 @@ footer a { color: var(--muted); }
       var low = priced.length ? priced[0].price : 0;
       return { p: p, offers: offers, priced: priced.length > 0, low: low, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0 };
     }).filter(function (r) {
-      return r.offers.length && (state.cat === 'all' || r.p.cat === state.cat) && (!q || (r.p.name + ' ' + r.p.brand).toLowerCase().indexOf(q) !== -1);
+      return r.offers.length && (state.cat === 'all' || r.p.cat === state.cat) && (!state.sub || r.p.sub === state.sub) && (!state.brand || r.p.brand === state.brand) && (!q || (r.p.name + ' ' + r.p.brand).toLowerCase().indexOf(q) !== -1);
     });
     rows.sort(function (a, b) {
       if (!!a.p.sponsored !== !!b.p.sponsored) return a.p.sponsored ? -1 : 1; // paid placements first, always labelled
@@ -247,14 +326,14 @@ footer a { color: var(--muted); }
       ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
       ad.appendChild(ins); return ad;
     }
-    if (state.cat === 'all' && !q && state.sort === 'pop') {
+    if (state.cat === 'all' && !q && !state.brand && state.sort === 'pop') {
       // Home: one best-selling section per category, 3 rows each, with an ad between sections.
       CATORDER.forEach(function (k, i) {
         var list = rows.filter(function (r) { return r.p.cat === k; }); if (!list.length) return;
         g.appendChild(section('Best-selling ' + CATS[k], list, k));
       });
     } else {
-      var title = q ? 'Results for “' + state.q.trim() + '”' : (state.cat === 'all' ? 'All products' : (state.sort === 'pop' ? 'Best-selling ' : '') + CATS[state.cat]);
+      var title = q ? 'Results for “' + state.q.trim() + '”' : (state.brand ? state.brand + (state.cat !== 'all' ? ' ' + CATS[state.cat] : '') : (state.cat === 'all' ? 'All products' : (state.sort === 'pop' ? 'Best-selling ' : '') + (state.sub || CATS[state.cat])));
       g.appendChild(section(title, rows, null));
     }
     $('count').textContent = rows.length + (rows.length === 1 ? ' product' : ' products');
@@ -266,9 +345,13 @@ footer a { color: var(--muted); }
   $('q').addEventListener('input', function (e) { state.q = e.target.value; grid(); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('brandsel').addEventListener('change', function (e) { state.brand = e.target.value; chips(); grid(); });
+  $('catbtn').addEventListener('click', function () { var m = $('mega'); if (!data) return; if (m.hidden) { megaCat = ''; mega(state.cat !== 'all' ? state.cat : 'skin'); m.hidden = false; this.setAttribute('aria-expanded', 'true'); } else closeMega(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMega(); });
+  document.addEventListener('click', function (e) { if (!$('mega').hidden && !e.target.closest('#mega') && !e.target.closest('#catbtn')) closeMega(); });
   chips();
   fetch('data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { data = d; $('notice').hidden = !d.sample; grid(); })
+    .then(function (d) { data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
     .catch(function () { $('empty').textContent = 'Could not load the product list. Refresh the page to try again.'; $('empty').hidden = false; });
 })();
 </script>
