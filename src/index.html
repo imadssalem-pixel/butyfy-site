@@ -364,8 +364,22 @@ footer a { color: var(--muted); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMega(); });
   document.addEventListener('click', function (e) { if (!$('mega').hidden && !e.target.closest('#mega') && !e.target.closest('#catbtn')) closeMega(); });
   chips();
+  function expand(d) {  // products.json stores most store links as an index into d.stores; rebuild them here
+    if (!d.stores) return;
+    d.products.forEach(function (p) {
+      var q = encodeURIComponent(p.brand + ' ' + p.name).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }).replace(/%20/g, '+'), offers = {};
+      Object.keys(p.o || {}).forEach(function (rg) {
+        offers[rg] = p.o[rg].map(function (x) {
+          if (typeof x === 'object' && !Array.isArray(x)) return { source: x.source, price: x.price == null ? null : x.price, url: x.url };
+          var i = Array.isArray(x) ? x[0] : x, st = d.stores[i];
+          return { source: st[0], price: Array.isArray(x) ? x[1] : null, url: st[1].replace('{q}', q) };
+        });
+      });
+      p.offers = offers; delete p.o;
+    });
+  }
   fetch('data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
+    .then(function (d) { expand(d); data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
     .catch(function () { $('empty').textContent = 'Could not load the product list. Refresh the page to try again.'; $('empty').hidden = false; });
 })();
 </script>

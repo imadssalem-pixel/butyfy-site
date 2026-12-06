@@ -1,18 +1,25 @@
 name: Import products from Open Beauty Facts
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "countries (new products by country) or brands (fill each brand up to 50)"
+        default: countries
 permissions:
   contents: write
   actions: write
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python scripts/import_obf.py
+        env:
+          OBF_MODE: ${{ inputs.mode }}
       - run: python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv && python scripts/update_listings.py data/listings.csv
       - name: Save and rebuild the site
         env:

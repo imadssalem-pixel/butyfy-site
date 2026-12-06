@@ -85,6 +85,36 @@ def reviews_html(p, rv):
             f'<ul style="list-style:none;margin:0;padding:0">{items}</ul>'
             f'<a href="{FORM}{e(p["id"])}" target="_blank" rel="noopener" style="justify-self:start;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600">Write a review</a></section>')
 
+def compact(data):
+    """Small products.json for the home page: each store link that is just the store's search for
+    "brand name" is stored as an index into a shared store table; the browser rebuilds the URL.
+    Offers with a price or a custom link keep them. Keeps the file small with 10,000+ products."""
+    import urllib.parse
+    stores, idx, out = [], {}, []
+    for p in data["products"]:
+        q = urllib.parse.quote_plus(f'{p["brand"]} {p["name"]}')
+        o2 = {}
+        for rg, offers in (p.get("offers") or {}).items():
+            lst = []
+            for o in offers:
+                url = o.get("url") or ""
+                tpl = url.replace(q, "{q}", 1) if q in url else None
+                key = (rg, o["source"], tpl)
+                if tpl:
+                    if key not in idx:
+                        idx[key] = len(stores); stores.append([o["source"], tpl])
+                    lst.append(idx[key] if o.get("price") is None else [idx[key], o["price"]])
+                else:
+                    lst.append({k: v for k, v in o.items() if v is not None})
+            if lst:
+                o2[rg] = lst
+        q2 = {k: v for k, v in p.items() if k != "offers" and v not in (None, "", [])}
+        q2["o"] = o2
+        out.append(q2)
+    d = {k: v for k, v in data.items() if k != "products"}
+    d["stores"] = stores; d["products"] = out
+    return d
+
 def main():
     tpl = open("src/index.html", encoding="utf-8").read()
     style = re.search(r"<style>.*?</style>", tpl, re.S).group(0)
@@ -127,7 +157,7 @@ def main():
             p["rating"] = round(sum(r["stars"] for r in rv) / len(rv), 1); p["reviews"] = len(rv)
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
-    json.dump(data, open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(compact(data), open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     extra_urls = []
     # Favicon and app icons (static/) go to the site root.
     for f in os.listdir("static"):
@@ -195,7 +225,7 @@ def main():
 <footer><div class="wrap">{FOOTNAV}<span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
-var CA=/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
+var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var r=tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US";try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
 var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
 </script>
 </body>
