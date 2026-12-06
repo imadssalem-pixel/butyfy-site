@@ -8,7 +8,7 @@ import html, json, os, re, shutil
 from datetime import date
 
 SITE = "https://butyfy.com"
-ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456, set after approval
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€")}
 CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Hair", "frag": "Fragrance", "body": "Body"}
 e = html.escape
