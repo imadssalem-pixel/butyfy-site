@@ -1,0 +1,25 @@
+name: Find product photos
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "0 3 1 * *"   # 1st of every month, for new products
+permissions:
+  contents: write
+  actions: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/find_photos.py
+      - name: Save photos and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "butyfy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/photos.json
+          if git commit -m "Update product photos"; then git push; gh workflow run weekly-update.yml --ref main; fi

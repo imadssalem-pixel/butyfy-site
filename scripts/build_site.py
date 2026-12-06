@@ -45,9 +45,14 @@ def main():
     body = tpl[tpl.index('<div id="app">'):]
     data = json.load(open("data/products.json", encoding="utf-8"))
     prods = data["products"]
+    # Openly licensed photos (Open Beauty Facts, CC BY-SA) found by scripts/find_photos.py
+    photos = json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") else {}
+    for p in prods:
+        if not p.get("image") and p["id"] in photos:
+            p["image"] = photos[p["id"]]["image"]; p["image_credit"] = photos[p["id"]]["source"]
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
-    shutil.copy("data/products.json", "dist/data/products.json")
+    json.dump(data, open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False)
     extra_urls = []
 
     # Home page: real HTML links to every product so crawlers see them without JavaScript.
@@ -102,7 +107,7 @@ def main():
 <p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
-{f'<img src="{e(p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" style="max-width:280px;width:100%;border-radius:16px;background:#fff;display:block;margin:8px 0 16px" loading="lazy">' if p.get("image") else ""}
+{f'<img src="{e(p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" style="max-width:280px;width:100%;border-radius:16px;background:#fff;display:block;margin:8px 0 4px" loading="lazy">' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 <!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 <!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>
