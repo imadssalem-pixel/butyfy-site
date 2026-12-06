@@ -32,6 +32,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Butyfy">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="impact-site-verification" value="c83f2884-45de-430f-b487-4d1881c400c5">
 {ads}{extra}"""
 
 def money(v, region):
