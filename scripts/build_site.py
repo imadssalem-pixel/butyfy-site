@@ -52,6 +52,8 @@ def main():
     for p in prods:
         if not p.get("image") and p["id"] in photos:
             p["image"] = photos[p["id"]]["image"]; p["image_credit"] = photos[p["id"]]["source"]
+            if re.search(r"\.400\.jpg$", p["image"]):  # Open Beauty Facts: 400px for cards, full size for sharp screens
+                p["image_large"] = re.sub(r"\.400\.jpg$", ".full.jpg", p["image"])
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
     json.dump(data, open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False)
@@ -99,7 +101,7 @@ def main():
         if offers_ld:
             ld["offers"] = offers_ld
         if p.get("image"):
-            ld["image"] = p["image"]
+            ld["image"] = p.get("image_large") or p["image"]
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
@@ -112,7 +114,7 @@ def main():
 <p class="brand"><a href="../" style="color:inherit">Home</a> › {e(cat)}</p>
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
-{f'<img src="{e(p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" style="max-width:280px;width:100%;border-radius:16px;background:#fff;display:block;margin:8px 0 4px" loading="lazy">' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
+{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 <!-- AD SLOT: 728x90 --><div class="ad ad-728"><b>Advertisement</b><span>728 × 90</span></div>
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 <!-- AD SLOT: 300x250 --><div class="ad ad-300x250"><b>Advertisement</b><span>300 × 250</span></div>

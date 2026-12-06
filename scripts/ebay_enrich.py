@@ -8,7 +8,7 @@ For each product: search eBay for new, buy-it-now listings matching brand + name
 cheapest listing whose title contains the brand, and add it as an "eBay" offer with price and
 link. If the product has no photo yet, use that listing's photo.
 """
-import base64, json, os, sys, time, urllib.parse, urllib.request
+import re, base64, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://api.ebay.com"
 
@@ -56,6 +56,9 @@ def main():
         p["offers"]["US"] = us
         added += 1
         img = (best.get("image") or {}).get("imageUrl")
+        if img:
+            img = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
+            p["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
         if img and not p.get("image"):
             p["image"] = img; photos += 1
         time.sleep(0.2)
