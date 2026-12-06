@@ -14,11 +14,24 @@ STORES = [  # (source, search URL prefix). Plain store search links, no prices: 
     ("Ulta", "https://www.ulta.com/search?search="),
 ]
 
+# Extra stores, only for brands they actually sell (search links; Skimlinks turns them into affiliate links).
+SEPHORA = """Rare Beauty|Fenty Beauty|Charlotte Tilbury|Too Faced|Benefit|Urban Decay|Huda Beauty|Tarte|Anastasia Beverly Hills|NARS|Laneige|Drunk Elephant|Tatcha|Glow Recipe|Supergoop!|Summer Fridays|Sol de Janeiro|Olaplex|K18|Moroccanoil|Briogeo|Living Proof|Ouai|Kérastase|Amika|Bumble and bumble|Gisou|Dyson|Dior|Chanel|Yves Saint Laurent|Lancôme|Giorgio Armani|Prada|Valentino|Gucci|Marc Jacobs|Tom Ford|Maison Margiela|Maison Francis Kurkdjian|Kayali|Phlur|Glossier|Kosas|Merit|Makeup by Mario|Hourglass|Kylie Cosmetics|Saie|Sunday Riley|Youth To The People|Fresh|Estée Lauder|SK-II|Dr. Jart+|Peter Thomas Roth|Farmacy|Biossance|Shiseido|Murad|First Aid Beauty|The Ordinary|Paula's Choice|Byredo|Burberry|Dolce&Gabbana|Viktor&Rolf|Jean Paul Gaultier|Carolina Herrera|Versace|Paco Rabanne|Mugler|Givenchy|Juliette Has a Gun|Kopari|Necessaire|Verb|Drybar|Color Wow|ghd|T3|Beautyblender|Clinique|Bio Ionic|Billie Eilish|Creed|Parfums de Marly|Make Up For Ever|IT Cosmetics|Kiehl's|Origins|Mario Badescu|Bubble|Naturium|Innisfree|Laura Mercier|Saie|Isle of Paradise|St. Tropez|Tan-Luxe|Fur|Megababe|Ariana Grande""".split("|")
+DRUG = """CeraVe|La Roche-Posay|Neutrogena|Cetaphil|Olay|Aveeno|Garnier|L'Oréal Paris|Maybelline|e.l.f.|NYX|essence|Milani|Wet n Wild|Covergirl|Revlon|Physicians Formula|Bioré|Differin|PanOxyl|Mighty Patch|Hero Cosmetics|Vaseline|Aquaphor|Eucerin|Nivea|Dove|Jergens|Gold Bond|AmLactin|Palmer's|Bio-Oil|Native|Secret|Degree|Old Spice|Burt's Bees|Carmex|ChapStick|Banana Boat|Coppertone|Sun Bum|Pantene|Head & Shoulders|TRESemmé|Herbal Essences|OGX|Garnier Fructis|Garnier Whole Blends|Aussie|Suave|John Frieda|Batiste|Not Your Mother's|SheaMoisture|Mielle|Cantu|Crest|Colgate|Oral-B|Listerine|Gillette|Schick|Veet|Nair|Vanicream|Simple|Pond's|St. Ives|Thayers|Nizoral|Rogaine|Got2b|Hello|Bondi Sands|Philips Sonicare|Waterpik|Eva NYC|Kristin Ess|Tree Hut|Dr. Bronner's|Method|Carol's Daughter|As I Am|Nexxus|Wet Brush|Conair|Real Techniques|EltaMD|Bioderma|Avène|Kopari|Nutrafol|Billie|Flamingo|Hempz|Soap & Glory|Lume|O'Keeffe's""".split("|")
+IHERB = """COSRX|Beauty of Joseon|Anua|Round Lab|Skin1004|Torriden|Innisfree|Some By Mi|Medicube|Mielle|The Ordinary|Paula's Choice|Thayers|Dr. Bronner's|Sun Bum|Burt's Bees|Byoma|Naturium|Bubble|Laneige|Mario Badescu|SheaMoisture|Cantu|Hello|Bio-Oil|Palmer's|Vanicream|Aquaphor|CeraVe""".split("|")
+EXTRA = [  # (store, search URL prefix, rule)
+    ("Sephora", "https://www.sephora.com/search?keyword=", lambda r: r["brand"] in SEPHORA),
+    ("CVS", "https://www.cvs.com/search?searchTerm=", lambda r: r["brand"] in DRUG),
+    ("Walgreens", "https://www.walgreens.com/search/results.jsp?Ntt=", lambda r: r["brand"] in DRUG),
+    ("Nordstrom", "https://www.nordstrom.com/sr?keyword=", lambda r: r["cat"] == "frag" or r["brand"] in ("Dyson", "ghd", "T3", "Charlotte Tilbury", "Tom Ford", "Dior", "Chanel")),
+    ("iHerb", "https://www.iherb.com/search?kw=", lambda r: r["brand"] in IHERB),
+]
+
 def main(src, out):
     rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id", "cat", "brand", "name", "country", "source", "price", "url", "image", "rank"])
         w.writeheader()
+        n = 0
         for r in rows:
             q = urllib.parse.quote_plus(f'{r["brand"]} {r["name"]}')
             w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
@@ -26,7 +39,13 @@ def main(src, out):
             for source, prefix in STORES:
                 w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
                             "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
-    print(f"Wrote {len(rows) * (1 + len(STORES))} rows to {out}")
+                n += 1
+            for source, prefix, ok in EXTRA:
+                if ok(r):
+                    w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
+                                "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
+                    n += 1
+    print(f"Wrote {n + len(rows)} rows to {out}")
 
 if __name__ == "__main__":
     main(*sys.argv[1:3])
