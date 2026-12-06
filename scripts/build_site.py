@@ -138,7 +138,7 @@ def main():
                            f'<div style="display:flex;align-items:center;gap:10px">'
                            + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
                            + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a></div></li>' for i, o in enumerate(offs))
-            summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>lowest of {len(priced)} stores, at {e(priced[0]["source"])}</span></p>'
+            summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>{"lowest of " + str(len(priced)) + " stores, at " if len(priced) > 1 else "at "}{e(priced[0]["source"])}</span></p>'
                        if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
             sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}'
                             f'<ul class="offers">{rows}</ul></section>')
