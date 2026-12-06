@@ -27,7 +27,7 @@ jobs:
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
-          EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID }}
+          EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID || '5339273047' }}
         run: python scripts/ebay_enrich.py
       - name: Approved reviews from the review form
         run: python scripts/reviews.py
