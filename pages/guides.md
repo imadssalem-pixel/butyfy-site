@@ -1,8 +1,13 @@
 title: Beauty buying guides
-description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol, mascara and hair repair products, and where to buy them for less.
+description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol, vitamin C, micellar water, dandruff shampoo, deodorant, mascara and hair repair products, and where to buy them for less.
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Compare</small><strong>CeraVe vs La Roche-Posay</strong><span>Which to buy, product by product</span></a>
+<a class="guide" href="guide-vitamin-c-serums.html"><small>Guide</small><strong>How to choose a vitamin C serum</strong><span>Strength, packaging and top picks</span></a>
+<a class="guide" href="guide-micellar-water.html"><small>Guide</small><strong>Best micellar waters</strong><span>For makeup removal and sensitive skin</span></a>
+<a class="guide" href="guide-dandruff-shampoos.html"><small>Hair</small><strong>Best dandruff shampoos</strong><span>Which active ingredient to choose</span></a>
+<a class="guide" href="guide-deodorants.html"><small>Body</small><strong>Deodorant vs antiperspirant</strong><span>Aluminum-free, clinical and whole-body</span></a>
 <a class="guide" href="guide-face-sunscreens.html"><small>Guide</small><strong>How to choose a face sunscreen</strong><span>9 popular picks for every skin type</span></a>
 <a class="guide" href="guide-serum-dupes.html"><small>Dupes</small><strong>Cheaper alternatives to cult serums</strong><span>Same key ingredients, lower price</span></a>
 <a class="guide" href="guide-drugstore-moisturizers.html"><small>Guide</small><strong>Best moisturizers for every skin type</strong><span>Drugstore staples and premium favourites</span></a>
