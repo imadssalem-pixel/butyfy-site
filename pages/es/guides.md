@@ -3,6 +3,9 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-sunscreen-hot-weather.html"><small>Calor</small><strong>Los mejores protectores solares para el calor</strong><span>SPF 50 ligero y resistente al sudor</span></a>
+<a class="guide" href="guide-frizzy-hair-humidity.html"><small>Cabello</small><strong>Cómo evitar el frizz con humedad</strong><span>Sérums, cremas y el champú adecuado</span></a>
+<a class="guide" href="guide-niacinamide-serums.html"><small>Guía</small><strong>Sérums de niacinamida: cuál comprar</strong><span>Poros, grasa y manchas</span></a>
 <a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Comparativa</small><strong>¿CeraVe o La Roche-Posay?</strong><span>Cuál comprar, producto a producto</span></a>
 <a class="guide" href="guide-vitamin-c-serums.html"><small>Guía</small><strong>Cómo elegir un sérum de vitamina C</strong><span>Concentración, envase y mejores opciones</span></a>
 <a class="guide" href="guide-micellar-water.html"><small>Guía</small><strong>Las mejores aguas micelares</strong><span>Para desmaquillar y para pieles sensibles</span></a>

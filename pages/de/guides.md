@@ -3,6 +3,9 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-sunscreen-hot-weather.html"><small>Hitze</small><strong>Die besten Sonnenschutzmittel für Hitze</strong><span>Leichter, schweißfester LSF 50</span></a>
+<a class="guide" href="guide-frizzy-hair-humidity.html"><small>Haare</small><strong>Frizz bei Feuchtigkeit stoppen</strong><span>Seren, Cremes und das richtige Shampoo</span></a>
+<a class="guide" href="guide-niacinamide-serums.html"><small>Ratgeber</small><strong>Niacinamid-Seren: welches kaufen</strong><span>Poren, Talg und Pigmentflecken</span></a>
 <a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Vergleich</small><strong>CeraVe oder La Roche-Posay?</strong><span>Was du kaufen solltest, Produkt für Produkt</span></a>
 <a class="guide" href="guide-vitamin-c-serums.html"><small>Ratgeber</small><strong>Das richtige Vitamin-C-Serum</strong><span>Konzentration, Verpackung und Top-Produkte</span></a>
 <a class="guide" href="guide-micellar-water.html"><small>Ratgeber</small><strong>Die besten Mizellenwasser</strong><span>Zum Abschminken und für empfindliche Haut</span></a>

@@ -3,6 +3,9 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-sunscreen-hot-weather.html"><small>Hot weather</small><strong>Best sunscreens for heat and humidity</strong><span>Light, sweat-resistant SPF 50</span></a>
+<a class="guide" href="guide-frizzy-hair-humidity.html"><small>Hair</small><strong>How to stop frizz in humidity</strong><span>Serums, creams and the right shampoo</span></a>
+<a class="guide" href="guide-niacinamide-serums.html"><small>Guide</small><strong>Niacinamide serums: which to buy</strong><span>Pores, oil and dark spots</span></a>
 <a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Compare</small><strong>CeraVe vs La Roche-Posay</strong><span>Which to buy, product by product</span></a>
 <a class="guide" href="guide-vitamin-c-serums.html"><small>Guide</small><strong>How to choose a vitamin C serum</strong><span>Strength, packaging and top picks</span></a>
 <a class="guide" href="guide-micellar-water.html"><small>Guide</small><strong>Best micellar waters</strong><span>For makeup removal and sensitive skin</span></a>

@@ -3,6 +3,9 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-sunscreen-hot-weather.html"><small>Chaleur</small><strong>Les meilleures crèmes solaires pour la chaleur</strong><span>SPF 50 léger et résistant à la transpiration</span></a>
+<a class="guide" href="guide-frizzy-hair-humidity.html"><small>Cheveux</small><strong>Stopper les frisottis à l’humidité</strong><span>Sérums, crèmes et le bon shampooing</span></a>
+<a class="guide" href="guide-niacinamide-serums.html"><small>Guide</small><strong>Sérums au niacinamide : lequel choisir</strong><span>Pores, sébum et taches</span></a>
 <a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Comparatif</small><strong>CeraVe ou La Roche-Posay ?</strong><span>Lequel acheter, produit par produit</span></a>
 <a class="guide" href="guide-vitamin-c-serums.html"><small>Guide</small><strong>Bien choisir son sérum à la vitamine C</strong><span>Concentration, flacon et meilleurs choix</span></a>
 <a class="guide" href="guide-micellar-water.html"><small>Guide</small><strong>Les meilleures eaux micellaires</strong><span>Pour se démaquiller et pour les peaux sensibles</span></a>
