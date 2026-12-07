@@ -32,20 +32,20 @@ def collections_for(p):
 CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Haircare", "frag": "Fragrance", "body": "Bodycare", "acc": "Accessories"}
 e = html.escape
 
-def head(title, desc, path, extra=""):
+def head(title, desc, path, extra="", lang="en", alts=None):
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
            if ADSENSE_CLIENT else "")
     if GA_ID:
         ads = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") + ads
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}{path}">
+<link rel="canonical" href="{SITE}{path}">{hreflang(alts)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Butyfy">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,13 +55,56 @@ def head(title, desc, path, extra=""):
 <meta name="fo-verify" content="09a6cde8-1001-4456-8e5d-9a7844f705cb" />
 {ads}{extra}"""
 
+# Languages: English is the main site; French and Spanish live under /fr/ and /es/ (data/i18n.json + pages/<lang>/*.md).
+I18N = json.load(open("data/i18n.json", encoding="utf-8")) if os.path.exists("data/i18n.json") else {}
+LANG_NAMES = {"en": "EN", "fr": "FR", "es": "ES"}
+
+def lpath(lang, path):
+    """/guides.html -> /fr/guides.html"""
+    return path if lang == "en" else f"/{lang}{path}"
+
+def hreflang(alts):
+    if not alts:
+        return ""
+    out = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{lpath(l, alts)}">' for l in ["en"] + list(I18N))
+    return out + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{alts}">'
+
+def langs_html(cur, path, avail=None):
+    """Language switch linking to the same page in each language (falls back to that language's home page)."""
+    links = []
+    for l in ["en"] + list(I18N):
+        href = lpath(l, path) if (avail is None or l in avail) else lpath(l, "/")
+        links.append(f'<a href="{href}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == cur else "") + f'>{LANG_NAMES.get(l, l.upper())}</a>')
+    return '<span class="langs">' + "".join(links) + "</span>"
+
+def tr_html(lang, text):
+    for a, b in (I18N.get(lang, {}).get("html") or []):
+        text = text.replace(a, b)
+    return text
+
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
 
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
-NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a></nav>'
+NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><!--LANGS--></nav>'
 FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
+
+def nav(lang="en", path="/", avail=None):
+    n = NAV.replace("<!--LANGS-->", langs_html(lang, path, avail))
+    if lang != "en":
+        for pg in ("/guides.html", "/how-it-works.html", '"/"'):
+            n = n.replace(f'href="{pg}"' if pg[0] == "/" else f"href={pg}", f'href="/{lang}{pg}"' if pg[0] == "/" else f'href="/{lang}/"')
+        n = tr_html(lang, n)
+    return n
+
+def footnav(lang="en"):
+    if lang == "en":
+        return FOOTNAV
+    n = FOOTNAV
+    for pg in ("/guides.html", "/how-it-works.html", "/about.html", "/privacy.html"):
+        n = n.replace(f'href="{pg}"', f'href="/{lang}{pg}"')
+    return tr_html(lang, n)
 
 def ad(name):
     """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
@@ -170,8 +213,19 @@ def main():
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
     desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."
     with open("dist/index.html", "w", encoding="utf-8") as f:
-        f.write(head("Butyfy: compare beauty prices across every store", desc, "/", fonts + "\n" + style + "\n" + ld)
-                + "</head>\n<body>\n" + body_out + "\n</body>\n</html>\n")
+        f.write(head("Butyfy: compare beauty prices across every store", desc, "/", fonts + "\n" + style + "\n" + ld, alts="/")
+                + "</head>\n<body>\n" + body_out.replace("<!--LANGS-->", langs_html("en", "/")) + "\n</body>\n</html>\n")
+    for lang, L in I18N.items():
+        cut = body_out.index("<script>")
+        static, script = body_out[:cut], body_out[cut:]
+        static = tr_html(lang, static.replace("Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases. Prices are set by each store and can change.", L["_meta"]["footer_aff"]))
+        static = static.replace("<!--LANGS-->", langs_html(lang, "/"))
+        script = script.replace("<script>", "<script>window.BUTYFY_I18N=" + json.dumps(L["ui"], ensure_ascii=False) + ";</script>\n<script>", 1)
+        os.makedirs(f"dist/{lang}", exist_ok=True)
+        with open(f"dist/{lang}/index.html", "w", encoding="utf-8") as f:
+            f.write(head(L["_meta"]["title"], L["_meta"]["desc"], f"/{lang}/", fonts + "\n" + style + "\n" + ld, lang=lang, alts="/")
+                    + "</head>\n<body>\n" + static + script + "\n</body>\n</html>\n")
+        extra_urls.append(f"{SITE}/{lang}/")
 
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
@@ -210,7 +264,7 @@ def main():
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="../?cat={p["cat"]}" style="color:inherit">{e(cat)}</a> › <a href="../?cat={p["cat"]}&amp;sub={urllib.parse.quote(p["sub"])}" style="color:inherit">{e(p["sub"])}</a> · <a href="../?brand={urllib.parse.quote(p["brand"])}" style="color:inherit">More from {e(p["brand"])}</a></p>
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
@@ -236,10 +290,16 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 
 
     # Simple text pages (about, privacy, contact) from pages/*.md: "title:", "description:", "---", then HTML body.
-    for fn in sorted(os.listdir("pages")) if os.path.isdir("pages") else []:
+    page_langs = {}  # slug -> languages it exists in
+    for lang in ["en"] + list(I18N):
+        d = "pages" if lang == "en" else f"pages/{lang}"
+        for fn in os.listdir(d) if os.path.isdir(d) else []:
+            if fn.endswith(".md"):
+                page_langs.setdefault(fn[:-3], []).append(lang)
+    for lang, fn in [(l, f) for l in ["en"] + list(I18N) for f in sorted(os.listdir("pages" if l == "en" else f"pages/{l}")) if os.path.isdir("pages" if l == "en" else f"pages/{l}")]:
         if not fn.endswith(".md"):
             continue
-        raw = open(os.path.join("pages", fn), encoding="utf-8").read()
+        raw = open(os.path.join("pages" if lang == "en" else f"pages/{lang}", fn), encoding="utf-8").read()
         meta, body_html = raw.split("\n---\n", 1)
         kv = dict(line.split(":", 1) for line in meta.strip().splitlines())
         title, desc = kv["title"].strip(), kv["description"].strip()
@@ -248,21 +308,25 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body_html)]
         faq_ld = (f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})}</script>\n'
                   if faq else "")
-        with open(f"dist/{slug}.html", "w", encoding="utf-8") as f:
-            f.write(head(f"{title} | Butyfy", desc, f"/{slug}.html", fonts + "\n" + style + "\n" + faq_ld)
+        avail = page_langs[slug]
+        if lang != "en":  # links to product pages and untranslated pages go to the English site
+            body_html = body_html.replace('href="p/', 'href="/p/')
+            body_html = re.sub(r'href="([a-z0-9-]+)\.html"', lambda m: m.group(0) if lang in page_langs.get(m.group(1), []) else f'href="/{m.group(1)}.html"', body_html)
+        with open(f"dist/{lpath(lang, '/' + slug + '.html')[1:]}", "w", encoding="utf-8") as f:
+            f.write(head(f"{title} | Butyfy", desc, lpath(lang, f"/{slug}.html"), fonts + "\n" + style + "\n" + faq_ld, lang=lang, alts=f"/{slug}.html" if len(avail) > 1 else None)
                     + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav(lang, f"/{slug}.html", avail)}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:{1100 if slug == "guides" else 760}px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(title)}</h1>
 {ads_in(body_html)}
 {ad("bottom")}
 </main>
-<footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap">{footnav(lang)}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
 </body>
 </html>
 ''')
-        extra_urls.append(f"{SITE}/{slug}.html")
+        extra_urls.append(SITE + lpath(lang, f"/{slug}.html"))
 
     # Brands A-Z page.
     bc = {}
@@ -282,7 +346,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         f.write(head("Beauty brands A-Z | Butyfy", f"Compare prices on {len(bc)} beauty brands, from CeraVe and The Ordinary to Dior and Charlotte Tilbury.", "/brands.html", fonts + "\n" + style + "\n")
                 + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:1100px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">Brands A–Z</h1>
 <p class="sub">{len(bc)} brands. Pick one to compare prices on all its products.</p>
@@ -306,7 +370,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                      "/all-products.html", fonts + "\n" + style + "\n")
                 + f'''</head>
 <body>
-<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{NAV}</div></header>
+<header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:1100px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">All products</h1>
 {by_cat}

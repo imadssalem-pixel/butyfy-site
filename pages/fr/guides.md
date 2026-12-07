@@ -1,0 +1,17 @@
+title: Guides d’achat beauté
+description: Les guides d’achat Butyfy : comment choisir sa crème solaire, son hydratant, son rétinol, sa vitamine C, son eau micellaire, son shampooing antipelliculaire, son déodorant, son mascara et ses soins pour cheveux abîmés.
+---
+<p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
+<div class="glist">
+<a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Comparatif</small><strong>CeraVe ou La Roche-Posay ?</strong><span>Lequel acheter, produit par produit</span></a>
+<a class="guide" href="guide-vitamin-c-serums.html"><small>Guide</small><strong>Bien choisir son sérum à la vitamine C</strong><span>Concentration, flacon et meilleurs choix</span></a>
+<a class="guide" href="guide-micellar-water.html"><small>Guide</small><strong>Les meilleures eaux micellaires</strong><span>Pour se démaquiller et pour les peaux sensibles</span></a>
+<a class="guide" href="guide-dandruff-shampoos.html"><small>Cheveux</small><strong>Les meilleurs shampooings antipelliculaires</strong><span>Quel actif choisir</span></a>
+<a class="guide" href="guide-deodorants.html"><small>Corps</small><strong>Déodorant ou anti-transpirant ?</strong><span>Sans aluminium, haute protection, corps entier</span></a>
+<a class="guide" href="guide-face-sunscreens.html"><small>Guide</small><strong>Bien choisir sa crème solaire visage</strong><span>9 produits populaires pour chaque type de peau</span></a>
+<a class="guide" href="guide-serum-dupes.html"><small>Dupes</small><strong>Alternatives moins chères aux sérums cultes</strong><span>Mêmes actifs, prix plus bas</span></a>
+<a class="guide" href="guide-drugstore-moisturizers.html"><small>Guide</small><strong>Les meilleurs hydratants pour chaque type de peau</strong><span>Classiques de pharmacie et favoris haut de gamme</span></a>
+<a class="guide" href="guide-retinol-beginners.html"><small>Guide</small><strong>Le rétinol pour débutants</strong><span>Comment commencer et quoi essayer</span></a>
+<a class="guide" href="guide-drugstore-mascaras.html"><small>Maquillage</small><strong>Les meilleurs mascaras longueur et volume</strong><span>Petits prix et haut de gamme</span></a>
+<a class="guide" href="guide-damaged-hair.html"><small>Cheveux</small><strong>Réparer des cheveux abîmés</strong><span>Soins réparateurs, masques et protection thermique</span></a>
+</div>

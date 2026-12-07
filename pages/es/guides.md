@@ -1,0 +1,17 @@
+title: Guías de compra de belleza
+description: Las guías de compra de Butyfy: cómo elegir protector solar, hidratante, retinol, vitamina C, agua micelar, champú anticaspa, desodorante, máscara de pestañas y tratamientos para el pelo dañado.
+---
+<p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
+<div class="glist">
+<a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>Comparativa</small><strong>¿CeraVe o La Roche-Posay?</strong><span>Cuál comprar, producto a producto</span></a>
+<a class="guide" href="guide-vitamin-c-serums.html"><small>Guía</small><strong>Cómo elegir un sérum de vitamina C</strong><span>Concentración, envase y mejores opciones</span></a>
+<a class="guide" href="guide-micellar-water.html"><small>Guía</small><strong>Las mejores aguas micelares</strong><span>Para desmaquillar y para pieles sensibles</span></a>
+<a class="guide" href="guide-dandruff-shampoos.html"><small>Cabello</small><strong>Los mejores champús anticaspa</strong><span>Qué activo elegir</span></a>
+<a class="guide" href="guide-deodorants.html"><small>Cuerpo</small><strong>¿Desodorante o antitranspirante?</strong><span>Sin aluminio, alta protección y para todo el cuerpo</span></a>
+<a class="guide" href="guide-face-sunscreens.html"><small>Guía</small><strong>Cómo elegir protector solar facial</strong><span>9 opciones populares para cada tipo de piel</span></a>
+<a class="guide" href="guide-serum-dupes.html"><small>Dupes</small><strong>Alternativas baratas a los sérums de culto</strong><span>Mismos activos, menor precio</span></a>
+<a class="guide" href="guide-drugstore-moisturizers.html"><small>Guía</small><strong>Las mejores hidratantes para cada tipo de piel</strong><span>Clásicos de farmacia y favoritos premium</span></a>
+<a class="guide" href="guide-retinol-beginners.html"><small>Guía</small><strong>Retinol para principiantes</strong><span>Cómo empezar y qué probar</span></a>
+<a class="guide" href="guide-drugstore-mascaras.html"><small>Maquillaje</small><strong>Las mejores máscaras de longitud y volumen</strong><span>Baratas y premium</span></a>
+<a class="guide" href="guide-damaged-hair.html"><small>Cabello</small><strong>Cómo reparar el pelo dañado</strong><span>Reparadores de enlaces, mascarillas y protección térmica</span></a>
+</div>

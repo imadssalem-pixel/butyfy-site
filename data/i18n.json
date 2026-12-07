@@ -1,0 +1,80 @@
+{
+ "fr": {
+  "_meta": {"name": "Français", "locale": "fr_FR",
+    "title": "Butyfy : comparez les prix beauté dans tous les magasins",
+    "desc": "Comparez les prix beauté chez Amazon, Notino, Douglas, Sephora, Lookfantastic et plus. Trouvez le prix le plus bas en soins, maquillage, cheveux et parfums.",
+    "footer_aff": "Butyfy touche une commission lorsque vous achetez via certains liens, sans frais supplémentaires pour vous. En tant que Partenaire Amazon, Butyfy perçoit une rémunération sur les achats remplissant les conditions requises. Les prix sont fixés par chaque magasin et peuvent changer."},
+  "ui": {
+   "All": "Tout", "New & Trending": "Nouveautés et tendances", "Skincare": "Soins visage", "Korean Beauty": "Beauté coréenne", "Makeup": "Maquillage", "Fragrance": "Parfums", "Haircare": "Cheveux", "Bodycare": "Soins du corps", "Men": "Homme", "Accessories": "Accessoires", "Gifts & Sets": "Coffrets et cadeaux",
+   "Brand: ": "Marque : ", "Showing:": "Filtres :", "All {v}": "Tout {v}", "Top {v} brands": "Meilleures marques {v}",
+   "cheapest at ": "le moins cher chez ", "at ": "chez ", "Save {v} vs. other stores": "Économisez {v} par rapport aux autres magasins",
+   " · Cheapest": " · Le moins cher", "See price": "Voir le prix", "Buy ": "Acheter ", "See price of ": "Voir le prix de ", " at ": " chez ",
+   "See more": "Voir plus", "See more ({v} left)": "Voir plus ({v} restants)", "View all {v}": "Tout voir ({v})", "Best-selling {v}": "Meilleures ventes : {v}",
+   "Results for “{v}”": "Résultats pour « {v} »", "All products": "Tous les produits", " product": " produit", " products": " produits", "Updated ": "Mis à jour le ",
+   "Could not load the product list. Refresh the page to try again.": "Impossible de charger la liste des produits. Actualisez la page pour réessayer.",
+   "Photo coming soon": "Photo bientôt disponible",
+   "Cleansers": "Nettoyants", "Toners & mists": "Lotions et brumes", "Serums & treatments": "Sérums et soins", "Moisturizers": "Hydratants", "Sunscreen": "Protection solaire", "Eye care": "Contour des yeux", "Masks & patches": "Masques et patchs", "Lip care": "Soins des lèvres", "Other": "Autres",
+   "Face": "Teint", "Eyes": "Yeux", "Brows": "Sourcils", "Lips": "Lèvres", "Cheeks": "Joues", "Tools": "Accessoires",
+   "Shampoo": "Shampooing", "Conditioner": "Après-shampooing", "Masks & treatments": "Masques et soins", "Styling": "Coiffage", "Dry shampoo": "Shampooing sec", "Scalp & growth": "Cuir chevelu et pousse", "Hair tools": "Appareils coiffants",
+   "Women": "Femme", "Unisex": "Mixte", "Body mists": "Brumes corps",
+   "Hair accessories": "Accessoires cheveux", "Makeup bags & cases": "Trousses de maquillage", "Brushes & sponges": "Pinceaux et éponges", "Nail care": "Ongles", "Lashes & brows": "Cils et sourcils", "Mirrors": "Miroirs", "Skincare tools": "Outils de soin", "Travel kits": "Kits de voyage",
+   "Lotions & creams": "Laits et crèmes", "Body wash & soap": "Gels douche et savons", "Scrubs": "Gommages", "Body oils": "Huiles corps", "Deodorant": "Déodorants", "Sun & tan": "Soleil et autobronzant", "Shaving & hair removal": "Rasage et épilation", "Hand & foot": "Mains et pieds", "Oral care": "Hygiène bucco-dentaire", "Fragrance mists": "Brumes parfumées"
+  },
+  "html": [
+   ["All categories</button>", "Toutes les catégories</button>"],
+   [">Brands<", ">Marques<"], [">Guides<", ">Guides<"], [">How it works<", ">Comment ça marche<"],
+   [">Top brands<", ">Meilleures marques<"],
+   ["One search. <em>Every store’s price.</em>", "Une recherche. <em>Les prix de tous les magasins.</em>"],
+   ["Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.", "Butyfy compare les prix beauté des grands magasins en ligne près de chez vous, d’Amazon à Sephora, pour que vous achetiez au meilleur prix."],
+   [">Search products or brands<", ">Rechercher des produits ou des marques<"],
+   ["placeholder=\"Search a product or brand, e.g. CeraVe, mascara…\"", "placeholder=\"Cherchez un produit ou une marque, ex. CeraVe, mascara…\""],
+   [">Brand<", ">Marque<"], [">Sort<", ">Trier<"], [">All brands<", ">Toutes les marques<"],
+   [">Most popular<", ">Les plus populaires<"], [">Top rated<", ">Les mieux notés<"], [">Lowest price<", ">Prix le plus bas<"], [">Biggest saving<", ">Plus grosse économie<"], [">Most stores<", ">Le plus de magasins<"],
+   ["aria-label=\"Top brands\"", "aria-label=\"Meilleures marques\""],
+   ["No products match. Try another search or category.", "Aucun produit ne correspond. Essayez une autre recherche ou catégorie."],
+   ["<small>For brands</small><strong>Feature your brand here</strong><span>Put your products at the top of Butyfy, seen by shoppers comparing prices.</span>", "<small>Pour les marques</small><strong>Mettez votre marque en avant</strong><span>Placez vos produits en haut de Butyfy, devant les acheteurs qui comparent les prix.</span>"],
+   [">Prices shown for<", ">Prix affichés pour<"],
+   [">United States (USD)<", ">États-Unis (USD)<"], [">United Kingdom (GBP)<", ">Royaume-Uni (GBP)<"], [">Europe (EUR)<", ">Europe (EUR)<"], [">Canada (CAD)<", ">Canada (CAD)<"],
+   [">All products<", ">Tous les produits<"], [">About<", ">À propos<"], [">Privacy &amp; cookies<", ">Confidentialité et cookies<"], [">Deals<", ">Accueil<"]
+  ]
+ },
+ "es": {
+  "_meta": {"name": "Español", "locale": "es_ES",
+    "title": "Butyfy: compara precios de belleza en todas las tiendas",
+    "desc": "Compara precios de belleza en Amazon, Notino, Douglas, Sephora, Lookfantastic y más. Encuentra el precio más bajo en cuidado facial, maquillaje, cabello y perfumes.",
+    "footer_aff": "Butyfy gana una comisión cuando compras a través de algunos enlaces, sin coste adicional para ti. Como Afiliado de Amazon, Butyfy obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Cada tienda fija sus precios, que pueden cambiar."},
+  "ui": {
+   "All": "Todo", "New & Trending": "Novedades y tendencias", "Skincare": "Cuidado facial", "Korean Beauty": "Cosmética coreana", "Makeup": "Maquillaje", "Fragrance": "Perfumes", "Haircare": "Cabello", "Bodycare": "Cuidado corporal", "Men": "Hombre", "Accessories": "Accesorios", "Gifts & Sets": "Regalos y sets",
+   "Brand: ": "Marca: ", "Showing:": "Filtros:", "All {v}": "Todo {v}", "Top {v} brands": "Mejores marcas de {v}",
+   "cheapest at ": "más barato en ", "at ": "en ", "Save {v} vs. other stores": "Ahorra {v} frente a otras tiendas",
+   " · Cheapest": " · Más barato", "See price": "Ver precio", "Buy ": "Comprar ", "See price of ": "Ver precio de ", " at ": " en ",
+   "See more": "Ver más", "See more ({v} left)": "Ver más (quedan {v})", "View all {v}": "Ver todo ({v})", "Best-selling {v}": "Más vendidos: {v}",
+   "Results for “{v}”": "Resultados para «{v}»", "All products": "Todos los productos", " product": " producto", " products": " productos", "Updated ": "Actualizado el ",
+   "Could not load the product list. Refresh the page to try again.": "No se pudo cargar la lista de productos. Recarga la página para intentarlo de nuevo.",
+   "Photo coming soon": "Foto próximamente",
+   "Cleansers": "Limpiadores", "Toners & mists": "Tónicos y brumas", "Serums & treatments": "Sérums y tratamientos", "Moisturizers": "Hidratantes", "Sunscreen": "Protección solar", "Eye care": "Contorno de ojos", "Masks & patches": "Mascarillas y parches", "Lip care": "Cuidado de labios", "Other": "Otros",
+   "Face": "Rostro", "Eyes": "Ojos", "Brows": "Cejas", "Lips": "Labios", "Cheeks": "Mejillas", "Tools": "Herramientas",
+   "Shampoo": "Champú", "Conditioner": "Acondicionador", "Masks & treatments": "Mascarillas y tratamientos", "Styling": "Peinado", "Dry shampoo": "Champú en seco", "Scalp & growth": "Cuero cabelludo y crecimiento", "Hair tools": "Aparatos para el cabello",
+   "Women": "Mujer", "Unisex": "Unisex", "Body mists": "Brumas corporales",
+   "Hair accessories": "Accesorios para el pelo", "Makeup bags & cases": "Neceseres", "Brushes & sponges": "Brochas y esponjas", "Nail care": "Uñas", "Lashes & brows": "Pestañas y cejas", "Mirrors": "Espejos", "Skincare tools": "Herramientas faciales", "Travel kits": "Kits de viaje",
+   "Lotions & creams": "Lociones y cremas", "Body wash & soap": "Geles y jabones", "Scrubs": "Exfoliantes", "Body oils": "Aceites corporales", "Deodorant": "Desodorantes", "Sun & tan": "Sol y autobronceador", "Shaving & hair removal": "Afeitado y depilación", "Hand & foot": "Manos y pies", "Oral care": "Higiene bucal", "Fragrance mists": "Brumas perfumadas"
+  },
+  "html": [
+   ["All categories</button>", "Todas las categorías</button>"],
+   [">Brands<", ">Marcas<"], [">Guides<", ">Guías<"], [">How it works<", ">Cómo funciona<"],
+   [">Top brands<", ">Mejores marcas<"],
+   ["One search. <em>Every store’s price.</em>", "Una búsqueda. <em>Los precios de todas las tiendas.</em>"],
+   ["Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.", "Butyfy compara los precios de belleza de las grandes tiendas online cerca de ti, de Amazon a Sephora, para que compres donde cuesta menos."],
+   [">Search products or brands<", ">Buscar productos o marcas<"],
+   ["placeholder=\"Search a product or brand, e.g. CeraVe, mascara…\"", "placeholder=\"Busca un producto o una marca, p. ej. CeraVe, máscara…\""],
+   [">Brand<", ">Marca<"], [">Sort<", ">Ordenar<"], [">All brands<", ">Todas las marcas<"],
+   [">Most popular<", ">Más populares<"], [">Top rated<", ">Mejor valorados<"], [">Lowest price<", ">Precio más bajo<"], [">Biggest saving<", ">Mayor ahorro<"], [">Most stores<", ">Más tiendas<"],
+   ["aria-label=\"Top brands\"", "aria-label=\"Mejores marcas\""],
+   ["No products match. Try another search or category.", "Ningún producto coincide. Prueba otra búsqueda o categoría."],
+   ["<small>For brands</small><strong>Feature your brand here</strong><span>Put your products at the top of Butyfy, seen by shoppers comparing prices.</span>", "<small>Para marcas</small><strong>Destaca tu marca aquí</strong><span>Coloca tus productos arriba en Butyfy, ante compradores que comparan precios.</span>"],
+   [">Prices shown for<", ">Precios para<"],
+   [">United States (USD)<", ">Estados Unidos (USD)<"], [">United Kingdom (GBP)<", ">Reino Unido (GBP)<"], [">Europe (EUR)<", ">Europa (EUR)<"], [">Canada (CAD)<", ">Canadá (CAD)<"],
+   [">All products<", ">Todos los productos<"], [">About<", ">Quiénes somos<"], [">Privacy &amp; cookies<", ">Privacidad y cookies<"], [">Deals<", ">Inicio<"]
+  ]
+ }
+}
