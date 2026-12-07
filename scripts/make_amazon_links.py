@@ -44,7 +44,6 @@ EU = [
     ("Lookfantastic", "https://www.lookfantastic.com/search?q=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))),
 ]
 CA = [
-    ("Amazon.ca", "https://www.amazon.ca/s?k=", lambda r: True),
     ("Walmart.ca", "https://www.walmart.ca/search?q=", lambda r: True),
     ("Sephora", "https://www.sephora.com/ca/en/search?keyword=", lambda r: r["brand"] in SEPHORA),
 ]
@@ -73,6 +72,11 @@ def main(src, out):
                     w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "UK",
                                 "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
                     n += 1
+            # Amazon "Global Earning": the US tag (butyfy-20) also pays when shoppers in the UK, Canada and EU
+            # countries click an amazon.com link; Amazon sends them to their local store.
+            for country in ("UK", "EU", "CA"):
+                w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,
+                            "source": "Amazon", "price": "", "url": f"https://www.amazon.com/s?k={q}&tag={TAG}", "image": "", "rank": r.get("rank", "")})
             for country, stores in (("EU", EU), ("CA", CA)):
                 for source, prefix, ok in stores:
                     if ok(r):
