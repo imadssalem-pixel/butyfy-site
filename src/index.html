@@ -106,6 +106,23 @@ h1 em { font-style: normal; color: var(--accent); }
 .offers a small { font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .offers li.best a { border-color: var(--best); }
 .offers li.best a small { color: var(--best); font-weight: 700; }
+.info { display: contents; }
+.cat-tag { color: var(--muted); font-size: 12px; }
+.grid.list { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.grid.list .card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 12px; }
+.grid.list .card:last-child { border-bottom: 0; }
+.grid.list .pic { width: 44px; height: 44px; flex: 0 0 44px; aspect-ratio: auto; border-radius: 10px; font-weight: 700; font-size: 18px; }
+.grid.list .pic img { padding: 4px; }
+.grid.list .info { display: grid; gap: 2px; flex: 1 1 200px; min-width: 0; }
+.grid.list .card h2 { min-height: 0; -webkit-line-clamp: 1; font-size: 15px; }
+.grid.list .offers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; flex: 1 1 100%; }
+.grid.list .offers a { min-height: 32px; flex-direction: row; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.grid.list .offers a small.np { display: none; }
+.grid.list .offers { gap: 5px; }
+@media (min-width: 900px) { .grid.list .offers { flex: 0 1 auto; max-width: 58%; justify-content: flex-end; } }
+.grid.list .ad-feed { padding: 10px; border-bottom: 1px solid var(--line); }
+.cat-tag { display: none; }
+.grid.list .cat-tag { display: inline; }
 .empty { padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 16px; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 8px; }
 .box h3 { margin: 0; font-size: 16px; }
@@ -278,21 +295,26 @@ footer a { color: var(--muted); }
     $('mbtitle').textContent = 'Top ' + CATS[cat] + ' brands';
     var mb = $('mbrands'); mb.innerHTML = ''; topBrands(cat, 8).forEach(function (b) { mb.appendChild(brandTile(b[0], function () { go(cat, '', b[0]); })); });
   }
+  // List view until real product photos exist; switches back to photo cards automatically once any product has an image.
+  var LIST = true;
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
     if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.src = r.p.image; if (r.p.image_large) img.srcset = r.p.image + ' 1x, ' + r.p.image_large + ' 2x'; img.alt = r.p.name; img.loading = 'lazy'; pic.appendChild(img); }
+    else if (LIST) { var L = (data && data.logos) || {}; if (L[r.p.brand]) { pic.className += ' has-img'; var li0 = el('img'); li0.src = L[r.p.brand]; li0.alt = ''; li0.loading = 'lazy'; li0.onerror = function () { this.replaceWith(document.createTextNode(r.p.brand.charAt(0).toUpperCase())); }; pic.appendChild(li0); } else pic.textContent = r.p.brand.charAt(0).toUpperCase(); }
     else { pic.innerHTML = BOTTLE; pic.appendChild(el('span', null, 'Photo coming soon')); }
-    c.appendChild(pic); if (r.p.sponsored) c.appendChild(el('span', 'spon', r.p.sponsored)); c.appendChild(el('div', 'brand', r.p.brand));
-    if (r.p.reviews) c.appendChild(el('div', 'stars', '★ ' + r.p.rating + ' (' + r.p.reviews + ')'));
-    var h = el('h2'), a = el('a', null, r.p.name); a.href = 'p/' + r.p.id + '.html'; h.appendChild(a); c.appendChild(h);
+    c.appendChild(pic); var info = el('div', 'info'); c.appendChild(info);
+    if (r.p.sponsored) info.appendChild(el('span', 'spon', r.p.sponsored));
+    var bl = el('div', 'brand', r.p.brand); bl.appendChild(el('span', 'cat-tag', ' · ' + (CATS[r.p.cat] || ''))); info.appendChild(bl);
+    if (r.p.reviews) info.appendChild(el('div', 'stars', '★ ' + r.p.rating + ' (' + r.p.reviews + ')'));
+    var h = el('h2'), a = el('a', null, r.p.name); a.href = 'p/' + r.p.id + '.html'; h.appendChild(a); info.appendChild(h);
     var from = el('div', 'from');
-    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, (r.offers.filter(function (o) { return o.price != null; }).length > 1 ? 'cheapest at ' : 'at ') + r.offers[0].source)); c.appendChild(from); }
-    if (r.saving > 0.005) c.appendChild(el('div', 'save', 'Save ' + money(r.saving) + ' vs. other stores'));
+    if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, (r.offers.filter(function (o) { return o.price != null; }).length > 1 ? 'cheapest at ' : 'at ') + r.offers[0].source)); info.appendChild(from); }
+    if (r.saving > 0.005) info.appendChild(el('div', 'save', 'Save ' + money(r.saving) + ' vs. other stores'));
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
       var li = el('li'); if (i === 0 && r.priced && r.offers.length > 1 && o.price != null) li.className = 'best';
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? 'Buy ' : 'See price of ') + r.p.name + ' at ' + o.source);
-      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', null, o.price != null ? money(o.price) + (li.className === 'best' ? ' · Cheapest' : '') : 'See price'));
+      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.className === 'best' ? ' · Cheapest' : '') : 'See price'));
       li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul);
@@ -323,7 +345,7 @@ footer a { color: var(--muted); }
     function section(title, list, catKey) {
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
       head.appendChild(h); sec.appendChild(head);
-      var box = el('div', 'grid'), shown = 0, more = el('button', 'more', 'See more'); more.type = 'button';
+      var box = el('div', LIST ? 'grid list' : 'grid'), shown = 0, more = el('button', 'more', 'See more'); more.type = 'button';
       function fill() { if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
         list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = 'See more (' + (list.length - shown) + ' left)'; }
       more.addEventListener('click', fill); fill();
@@ -379,7 +401,7 @@ footer a { color: var(--muted); }
     });
   }
   fetch('data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { expand(d); data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
+    .then(function (d) { expand(d); data = d; LIST = !d.products.some(function (p) { return p.image; }); SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
     .catch(function () { $('empty').textContent = 'Could not load the product list. Refresh the page to try again.'; $('empty').hidden = false; });
 })();
 </script>
