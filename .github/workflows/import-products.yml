@@ -5,6 +5,12 @@ on:
       mode:
         description: "countries (new products by country) or brands (fill each brand up to 50)"
         default: countries
+      countries:
+        description: "Open Beauty Facts country tags, comma separated (empty = US, UK, Canada and Europe)"
+        default: ""
+      brands:
+        description: "brands mode only: these brands (comma separated) instead of every brand on the site"
+        default: ""
 permissions:
   contents: write
   actions: write
@@ -17,9 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/import_obf.py
+      - run: |
+          if [ -n "$OBF_COUNTRIES_IN" ]; then export OBF_COUNTRIES="$OBF_COUNTRIES_IN"; fi
+          python scripts/import_obf.py
         env:
           OBF_MODE: ${{ inputs.mode }}
+          OBF_COUNTRIES_IN: ${{ inputs.countries }}
+          OBF_BRANDS: ${{ inputs.brands }}
       - run: python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv && python scripts/update_listings.py data/listings.csv
       - name: Save and rebuild the site
         env:

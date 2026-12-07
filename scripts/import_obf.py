@@ -100,7 +100,8 @@ def main():
     if os.environ.get("OBF_MODE") == "brands":
         target = int(os.environ.get("OBF_PER_BRAND", "50"))
         stop_at = time.time() + 60 * int(os.environ.get("OBF_MAX_MINUTES", "300"))
-        for brand in sorted(per_brand, key=lambda b: -per_brand[b]):
+        wanted = [b.strip() for b in os.environ.get("OBF_BRANDS", "").split(",") if b.strip()]
+        for brand in (wanted or sorted(per_brand, key=lambda b: -per_brand[b])):
             if time.time() > stop_at:
                 print("Time budget reached, saving what we have; run again to continue", flush=True)
                 break
@@ -118,7 +119,8 @@ def main():
             print(brand, per_brand.get(brand, 0), "| added so far", sum(added.values()), flush=True)
     else:
         for country in (c.strip() for c in COUNTRIES):
-            region = {"united-kingdom": "UK", "canada": "CA", "united-states": "US"}.get(country, "EU")
+            region = {"united-kingdom": "UK", "canada": "CA", "united-states": "US", "egypt": "EG", "saudi-arabia": "SA",
+                      "united-arab-emirates": "AE", "iraq": "IQ"}.get(country, "EU")
             for n in range(1, MAX_PAGES + 1):
                 items = fetch({"countries_tags_en": country, "page": n}, f"{country} page {n}")
                 if not items:

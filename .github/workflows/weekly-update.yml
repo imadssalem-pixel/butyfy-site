@@ -45,3 +45,10 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/deploy-pages@v4
+      - name: Tell Bing and other IndexNow engines about changed pages
+        continue-on-error: true
+        run: |
+          sleep 60
+          URLS=$(curl -s https://butyfy.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | grep -v '/p/' | head -500 | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"butyfy.com\",\"key\":\"76469c4363f0486abe17f8a6cd0fe229\",\"keyLocation\":\"https://butyfy.com/76469c4363f0486abe17f8a6cd0fe229.txt\",\"urlList\":$URLS}"
