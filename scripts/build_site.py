@@ -266,12 +266,20 @@ def main():
               "category": cat, "url": f'{SITE}/p/{p["id"]}.html'}
         if offers_ld:
             ld["offers"] = offers_ld
-        if p.get("reviews"):
+        prv = (reviews.get(p["id"]) or [])[:5]
+        if p.get("reviews") and prv:
             ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": p["rating"], "reviewCount": p["reviews"]}
             ld["review"] = [{"@type": "Review", "reviewRating": {"@type": "Rating", "ratingValue": r["stars"]}, "author": {"@type": "Person", "name": r["name"]},
-                             "reviewBody": r["text"]} for r in (reviews.get(p["id"]) or [])[:5]]
+                             "reviewBody": r["text"]} for r in prv]
         if p.get("image"):
             ld["image"] = p.get("image_large") or p["image"]
+        if "offers" not in ld and "review" not in ld:
+            # Google needs offers, review or aggregateRating on a Product. Without a price or reviews yet,
+            # publish a breadcrumb instead of an incomplete Product (fixes the Search Console warning).
+            ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Butyfy", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": cat, "item": f"{SITE}/all-products.html"},
+                {"@type": "ListItem", "position": 3, "name": f'{p["brand"]} {p["name"]}'}]}
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
