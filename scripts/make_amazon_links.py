@@ -43,6 +43,21 @@ EU = [
     ("Douglas", "https://www.douglas.de/de/search?q=", lambda r: r["brand"] not in US_ONLY and r["cat"] != "acc"),
     ("Lookfantastic", "https://www.lookfantastic.com/search?q=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))),
 ]
+# Middle East: Amazon's local stores (own Associates programmes, sign-up needed per country), noon, Jumia (Egypt),
+# Miswag (Iraq) and iHerb, which ships to all four. Plain search links until each programme approves Butyfy.
+ME = {
+    "EG": [("Amazon.eg", "https://www.amazon.eg/s?k=", lambda r: True),
+           ("noon", "https://www.noon.com/egypt-en/search/?q=", lambda r: r["brand"] not in US_ONLY),
+           ("Jumia", "https://www.jumia.com.eg/catalog/?q=", lambda r: r["brand"] not in US_ONLY)],
+    "SA": [("Amazon.sa", "https://www.amazon.sa/s?k=", lambda r: True),
+           ("noon", "https://www.noon.com/saudi-en/search/?q=", lambda r: r["brand"] not in US_ONLY),
+           ("iHerb", "https://sa.iherb.com/search?kw=", lambda r: r["brand"] in IHERB)],
+    "AE": [("Amazon.ae", "https://www.amazon.ae/s?k=", lambda r: True),
+           ("noon", "https://www.noon.com/uae-en/search/?q=", lambda r: r["brand"] not in US_ONLY),
+           ("iHerb", "https://ae.iherb.com/search?kw=", lambda r: r["brand"] in IHERB)],
+    "IQ": [("Miswag", "https://miswag.com/search?q=", lambda r: r["brand"] not in US_ONLY),
+           ("iHerb", "https://www.iherb.com/search?kw=", lambda r: r["brand"] in IHERB)],
+}
 CA = [
     ("Walmart.ca", "https://www.walmart.ca/search?q=", lambda r: True),
     ("Sephora", "https://www.sephora.com/ca/en/search?keyword=", lambda r: r["brand"] in SEPHORA),
@@ -77,7 +92,7 @@ def main(src, out):
             for country in ("UK", "EU", "CA"):
                 w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,
                             "source": "Amazon", "price": "", "url": f"https://www.amazon.com/s?k={q}&tag={TAG}", "image": "", "rank": r.get("rank", "")})
-            for country, stores in (("EU", EU), ("CA", CA)):
+            for country, stores in (("EU", EU), ("CA", CA)) + tuple(ME.items()):
                 for source, prefix, ok in stores:
                     if ok(r):
                         w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,

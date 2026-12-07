@@ -3,7 +3,7 @@ description: أدلة Butyfy: كيف تختار واقي الشمس والمرط
 ---
 <p class="sub" style="margin-bottom:20px">أدلة قصيرة وصادقة لتختار المنتج المناسب، ثم تقارن سعره بين المتاجر.</p>
 <div class="glist">
-<a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>مقارنة</small><strong>سيرافي أم لاروش بوزيه؟</strong><span>أيهما تشتري، منتجًا بمنتج</span></a>
+<a class="guide" href="guide-cerave-vs-la-roche-posay.html"><small>مقارنة</small><strong>سيرافي (CeraVe) أم لاروش بوزيه (La Roche-Posay)؟</strong><span>أيهما تشتري، منتجًا بمنتج</span></a>
 <a class="guide" href="guide-vitamin-c-serums.html"><small>دليل</small><strong>كيف تختار سيروم فيتامين سي</strong><span>التركيز والعبوة وأفضل الخيارات</span></a>
 <a class="guide" href="guide-micellar-water.html"><small>دليل</small><strong>أفضل أنواع الماء الميسيلار</strong><span>لإزالة المكياج وللبشرة الحساسة</span></a>
 <a class="guide" href="guide-dandruff-shampoos.html"><small>الشعر</small><strong>أفضل شامبو للقشرة</strong><span>أي مادة فعالة تختار</span></a>

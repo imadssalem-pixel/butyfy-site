@@ -35,6 +35,8 @@ def merged_rows(sources):
             rows[key] = row
     return list(rows.values())
 
+REGIONS = ("US", "UK", "EU", "CA", "EG", "SA", "AE", "IQ")
+
 def main():
     sources = sys.argv[1:] or [os.environ.get("SHEET_CSV_URL")]
     if not all(sources):
@@ -43,7 +45,7 @@ def main():
     for row in merged_rows(sources):
         pid = (row.get("id") or "").strip()
         country = (row.get("country") or "").strip().upper()
-        if not pid or country not in ("US", "UK", "EU", "CA"):
+        if not pid or country not in REGIONS:
             continue
         url = (row.get("url") or "").strip()
         try:
@@ -56,7 +58,7 @@ def main():
             "id": pid, "cat": row.get("cat", "").strip(), "brand": row.get("brand", "").strip(),
             "name": (row.get("name") or row.get("name_en") or "").strip(),
             "image": (row.get("image") or "").strip() or None,
-            "offers": {"US": [], "UK": [], "EU": [], "CA": []},
+            "offers": {r: [] for r in REGIONS},
         })
         if not p.get("rank") and (row.get("rank") or "").strip().isdigit():
             p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)

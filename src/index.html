@@ -209,7 +209,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="region">
         <label for="region">Prices shown for</label>
-        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="CA">Canada (CAD)</option></select>
+        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="CA">Canada (CAD)</option><option value="EG">Egypt (EGP)</option><option value="SA">Saudi Arabia (SAR)</option><option value="AE">United Arab Emirates (AED)</option><option value="IQ">Iraq (IQD)</option></select>
       </div>
       <span>Butyfy earns a commission when you buy through some links, at no extra cost to you. As an Amazon Associate, Butyfy earns from qualifying purchases. Prices are set by each store and can change.</span>
       <nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
@@ -227,9 +227,10 @@ footer a { color: var(--muted); }
   var COLS = { trending: 1, kbeauty: 1, men: 1, gifts: 1 };
   function inCat(p, c) { return c === 'all' || (COLS[c] ? (p.cols || []).indexOf(c) !== -1 : p.cat === c); }
   var CATORDER = ['skin', 'kbeauty', 'makeup', 'hair', 'frag', 'body', 'acc'];
-  var CUR = { US: ['USD', 'en-US'], UK: ['GBP', 'en-GB'], EU: ['EUR', 'de-DE'], CA: ['CAD', 'en-CA'] };
+  var CUR = { US: ['USD', 'en-US'], UK: ['GBP', 'en-GB'], EU: ['EUR', 'de-DE'], CA: ['CAD', 'en-CA'], EG: ['EGP', 'en-EG'], SA: ['SAR', 'en-SA'], AE: ['AED', 'en-AE'], IQ: ['IQD', 'en-IQ'] };
   function detectRegion() {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var ME = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Baghdad': 'IQ' }; if (ME[tz]) return ME[tz];
     if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'UK';
     if (tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores') return 'EU';
     if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz)) return 'CA';

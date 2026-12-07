@@ -14,7 +14,7 @@ description: ما الذي يفعله الماء الميسيلار، وكيف �
 <h3><a href="p/nivea-micellar-water.html">Nivea ماء ميسيلار</a></h3>
 <p>خيار يومي اقتصادي آخر.</p>
 <h3><a href="p/vichy-mineral-micellar-water.html">Vichy ماء ميسيلار معدني</a></h3>
-<p>بمياه فيشي البركانية للبشرة الحساسة.</p>
+<p>بمياه فيشي (Vichy) البركانية للبشرة الحساسة.</p>
 <h3><a href="p/eau-thermale-avene-micellar.html">Avène لوشن ميسيلار</a></h3>
 <p>خيار مهدئ من ماركة الصيدليات الفرنسية.</p>
 <h3><a href="p/kiehls-herbal-infused-micellar-cleansing-water.html">Kiehl's Herbal Infused Micellar Cleansing Water</a></h3>

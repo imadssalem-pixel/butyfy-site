@@ -188,6 +188,22 @@
     ">Canada (CAD)<"
    ],
    [
+    ">Egypt (EGP)<",
+    ">Égypte (EGP)<"
+   ],
+   [
+    ">Saudi Arabia (SAR)<",
+    ">Arabie saoudite (SAR)<"
+   ],
+   [
+    ">United Arab Emirates (AED)<",
+    ">Émirats arabes unis (AED)<"
+   ],
+   [
+    ">Iraq (IQD)<",
+    ">Irak (IQD)<"
+   ],
+   [
     ">All products<",
     ">Tous les produits<"
    ],
@@ -392,6 +408,22 @@
    [
     ">Canada (CAD)<",
     ">Canadá (CAD)<"
+   ],
+   [
+    ">Egypt (EGP)<",
+    ">Egipto (EGP)<"
+   ],
+   [
+    ">Saudi Arabia (SAR)<",
+    ">Arabia Saudí (SAR)<"
+   ],
+   [
+    ">United Arab Emirates (AED)<",
+    ">Emiratos Árabes Unidos (AED)<"
+   ],
+   [
+    ">Iraq (IQD)<",
+    ">Irak (IQD)<"
    ],
    [
     ">All products<",
@@ -600,6 +632,22 @@
     ">Kanada (CAD)<"
    ],
    [
+    ">Egypt (EGP)<",
+    ">Ägypten (EGP)<"
+   ],
+   [
+    ">Saudi Arabia (SAR)<",
+    ">Saudi-Arabien (SAR)<"
+   ],
+   [
+    ">United Arab Emirates (AED)<",
+    ">Vereinigte Arabische Emirate (AED)<"
+   ],
+   [
+    ">Iraq (IQD)<",
+    ">Irak (IQD)<"
+   ],
+   [
     ">All products<",
     ">Alle Produkte<"
    ],
@@ -628,7 +676,7 @@
   },
   "ui": {
    "All": "الكل",
-   "New & Trending": "جديد ورائج",
+   "New & Trending": "منتجات جديدة",
    "Skincare": "العناية بالبشرة",
    "Korean Beauty": "الجمال الكوري",
    "Makeup": "المكياج",
@@ -732,7 +780,7 @@
    ],
    [
     "Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.",
-    "يقارن Butyfy أسعار منتجات التجميل في كبرى المتاجر الإلكترونية القريبة منك، من Amazon إلى Sephora، لتشتري من حيث السعر الأقل."
+    "يقارن Butyfy أسعار منتجات التجميل والعناية في كبرى المتاجر الإلكترونية القريبة منك، لتحصلي على أقل سعر."
    ],
    [
     ">Search products or brands<",
@@ -805,6 +853,22 @@
    [
     ">Canada (CAD)<",
     ">كندا (CAD)<"
+   ],
+   [
+    ">Egypt (EGP)<",
+    ">مصر (EGP)<"
+   ],
+   [
+    ">Saudi Arabia (SAR)<",
+    ">السعودية (SAR)<"
+   ],
+   [
+    ">United Arab Emirates (AED)<",
+    ">الإمارات (AED)<"
+   ],
+   [
+    ">Iraq (IQD)<",
+    ">العراق (IQD)<"
    ],
    [
     ">All products<",
