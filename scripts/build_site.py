@@ -39,7 +39,7 @@ def head(title, desc, path, extra="", lang="en", alts=None):
         ads = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") + ads
     return f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{' dir="rtl"' if I18N.get(lang, {}).get("_meta", {}).get("dir") == "rtl" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,7 +57,7 @@ def head(title, desc, path, extra="", lang="en", alts=None):
 
 # Languages: English is the main site; French and Spanish live under /fr/ and /es/ (data/i18n.json + pages/<lang>/*.md).
 I18N = json.load(open("data/i18n.json", encoding="utf-8")) if os.path.exists("data/i18n.json") else {}
-LANG_NAMES = {"en": "EN", "fr": "FR", "es": "ES"}
+LANG_NAMES = {"en": "EN", "fr": "FR", "es": "ES", "de": "DE", "ar": "عربي"}
 
 def lpath(lang, path):
     """/guides.html -> /fr/guides.html"""
@@ -81,6 +81,20 @@ def tr_html(lang, text):
     for a, b in (I18N.get(lang, {}).get("html") or []):
         text = text.replace(a, b)
     return text
+
+SIZE_RE = re.compile(r"(?<![\d.,(])(\d+(?:[.,]\d+)?)\s*(fl\.?\s*oz|oz|ml)\b(?!\s*\()", re.I)
+def sizes(n):
+    """Show sizes in both units: "16 oz" -> "16 oz (473 ml)", "200 ml" -> "200 ml (6.8 oz)"."""
+    def f(m):
+        v, u = m.group(1), m.group(2)
+        x = float(v.replace(",", "."))
+        if not x:
+            return m.group(0)
+        if "oz" in u.lower():
+            return f"{v} oz ({round(x * 29.5735)} ml)"
+        o = round(x / 29.5735, 1)
+        return f"{v} ml ({int(o) if o == int(o) else o} oz)"
+    return SIZE_RE.sub(f, n)
 
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
@@ -268,8 +282,8 @@ def main():
 <main class="wrap block" style="padding-top:28px;max-width:860px">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="../?cat={p["cat"]}" style="color:inherit">{e(cat)}</a> › <a href="../?cat={p["cat"]}&amp;sub={urllib.parse.quote(p["sub"])}" style="color:inherit">{e(p["sub"])}</a> · <a href="../?brand={urllib.parse.quote(p["brand"])}" style="color:inherit">More from {e(p["brand"])}</a></p>
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
-<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(p["name"])}</h1>
-<p class="sub">{e(p["brand"])} · {e(cat)}. Updated {e(data["updated"])}. Stores set their own prices, which can change.</p>
+<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(sizes(p["name"]))}</h1>
+<p class="sub">{e(p["brand"])} · {e(cat)}. Stores set their own prices, which can change.</p>
 {f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
@@ -363,7 +377,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
     # All products: plain list of every product page (good for search engines), linked from the footer.
     by_cat = "".join(
         f'<h2>{e(CATS.get(c, c))}</h2><ul style="columns:2 260px;margin:0 0 20px;padding-inline-start:20px">'
-        + "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["brand"])} {e(p["name"])}</a></li>' for p in prods if p["cat"] == c) + "</ul>"
+        + "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["brand"])} {e(sizes(p["name"]))}</a></li>' for p in prods if p["cat"] == c) + "</ul>"
         for c in CATS if any(p["cat"] == c for p in prods))
     with open("dist/all-products.html", "w", encoding="utf-8") as f:
         f.write(head("All products | Butyfy", f"Every beauty product on Butyfy: {len(prods)} skincare, makeup, hair, fragrance and body products with prices compared across stores.",

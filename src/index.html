@@ -192,7 +192,6 @@ footer a { color: var(--muted); }
   <div class="wrap" id="deals">
     <div class="layout">
       <main class="results">
-        <div class="meta"><span id="count"></span><span id="updated"></span></div>
         <div id="grid" style="display:grid;gap:22px"></div>
         <p class="empty" id="empty" hidden>No products match. Try another search or category.</p>
       </main>
@@ -303,6 +302,14 @@ footer a { color: var(--muted); }
   }
   // List view until real product photos exist; switches back to photo cards automatically once any product has an image.
   var LIST = true;
+  // Sizes in both units: "16 oz" -> "16 oz (473 ml)", "200 ml" -> "200 ml (6.8 oz)"
+  function sizes(n) {
+    return n.replace(/(?<![\d.,(])(\d+(?:[.,]\d+)?)\s*(fl\.?\s*oz|oz|ml)\b(?!\s*\()/gi, function (m, v, u) {
+      var x = parseFloat(v.replace(',', '.')); if (!x) return m;
+      if (/oz/i.test(u)) return v + ' oz (' + Math.round(x * 29.5735) + ' ml)';
+      var o = Math.round(x / 29.5735 * 10) / 10; return v + ' ml (' + o + ' oz)';
+    });
+  }
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
     if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.src = r.p.image; if (r.p.image_large) img.srcset = r.p.image + ' 1x, ' + r.p.image_large + ' 2x'; img.alt = r.p.name; img.loading = 'lazy'; pic.appendChild(img); }
@@ -312,7 +319,7 @@ footer a { color: var(--muted); }
     if (r.p.sponsored) info.appendChild(el('span', 'spon', r.p.sponsored));
     var bl = el('div', 'brand', r.p.brand); bl.appendChild(el('span', 'cat-tag', ' · ' + (CATS[r.p.cat] || ''))); info.appendChild(bl);
     if (r.p.reviews) info.appendChild(el('div', 'stars', '★ ' + r.p.rating + ' (' + r.p.reviews + ')'));
-    var h = el('h2'), a = el('a', null, r.p.name); a.href = '/p/' + r.p.id + '.html'; h.appendChild(a); info.appendChild(h);
+    var h = el('h2'), a = el('a', null, sizes(r.p.name)); a.href = '/p/' + r.p.id + '.html'; h.appendChild(a); info.appendChild(h);
     var from = el('div', 'from');
     if (r.priced) { from.appendChild(el('strong', null, money(r.low))); from.appendChild(el('span', null, (r.offers.filter(function (o) { return o.price != null; }).length > 1 ? T('cheapest at ') : T('at ')) + r.offers[0].source)); info.appendChild(from); }
     if (r.saving > 0.005) info.appendChild(el('div', 'save', F('Save {v} vs. other stores', money(r.saving))));
@@ -378,8 +385,6 @@ footer a { color: var(--muted); }
       var title = q ? F('Results for “{v}”', state.q.trim()) : (state.brand ? state.brand + (state.cat !== 'all' ? ' ' + CATS[state.cat] : '') : (state.cat === 'all' ? T('All products') : (state.sort === 'pop' ? F('Best-selling {v}', T(state.sub) || CATS[state.cat]) : (T(state.sub) || CATS[state.cat]))));
       g.appendChild(section(title, rows, null));
     }
-    $('count').textContent = rows.length + (rows.length === 1 ? T(' product') : T(' products'));
-    $('updated').textContent = T('Updated ') + data.updated;
     $('empty').hidden = rows.length > 0;
   }
   $('region').value = state.region;

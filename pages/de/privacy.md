@@ -1,0 +1,22 @@
+title: Datenschutz und Cookies
+description: Wie Butyfy mit deinen Daten, Cookies und Werbung umgeht.
+---
+<p><strong>Zuletzt aktualisiert: 7. Dezember 2026</strong></p>
+<p>Diese Seite ist eine Übersetzung. Bei Abweichungen gilt die <a href="/privacy.html">englische Fassung</a>.</p>
+<h2>Was wir erheben</h2>
+<p>Bei Butyfy musst du kein Konto anlegen. Wir verkaufen keine personenbezogenen Daten.</p>
+<ul>
+<li><strong>Region:</strong> dein Browser ermittelt deine Region anhand der Zeitzone deines Geräts, damit wir lokale Preise zeigen. Diese Angabe bleibt auf deinem Gerät; wir fragen deine IP-Adresse nicht ab.</li>
+<li><strong>Einstellungen:</strong> wenn du die Region änderst, wird deine Wahl im lokalen Speicher deines Browsers gesichert.</li>
+<li><strong>E-Mail-Benachrichtigungen:</strong> wenn du dich für Preisalarme anmeldest, speichern wir deine E-Mail-Adresse nur für diese E-Mails. Du kannst dich jederzeit abmelden.</li>
+</ul>
+<h2>Statistik</h2>
+<p>Wir nutzen Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten beliebt sind. Dabei werden Cookies verwendet und Informationen wie aufgerufene Seiten und dein ungefährer Standort erfasst. Du kannst widersprechen mit dem <a href="https://tools.google.com/dlpage/gaoptout">Browser-Add-on zur Deaktivierung von Google Analytics</a>.</p>
+<h2>Werbung und Cookies</h2>
+<p>Wir nutzen Google AdSense, um Anzeigen zu zeigen. Google und seine Partner können Cookies verwenden, um Anzeigen auf Grundlage deiner Besuche auf dieser und anderen Websites zu schalten. Personalisierte Werbung kannst du in den <a href="https://adssettings.google.com">Google-Anzeigeneinstellungen</a> deaktivieren. Mehr dazu, <a href="https://policies.google.com/technologies/partner-sites">wie Google Daten von Websites nutzt, die seine Dienste verwenden</a>.</p>
+<p>Besucher aus dem Europäischen Wirtschaftsraum, dem Vereinigten Königreich und der Schweiz werden um ihre Einwilligung gebeten, bevor Werbe-Cookies verwendet werden.</p>
+<h2>Affiliate-Links</h2>
+<p>Wir nutzen Skimlinks, um manche Links zu Shops in Affiliate-Links umzuwandeln. Skimlinks kann Cookies setzen, um zu erfassen, dass ein Kauf von Butyfy kam. Siehe die <a href="https://skimlinks.com/privacy-policy/">Datenschutzerklärung von Skimlinks</a>.</p>
+<p>Wenn du auf einen Link zu einem Shop klickst, kann dieser eigene Cookies setzen, um zu erfassen, dass du von Butyfy kommst. Auf seiner Website gilt seine Datenschutzerklärung.</p>
+<h2>Deine Rechte</h2>
+<p>Du kannst Auskunft über deine bei uns gespeicherten personenbezogenen Daten verlangen oder ihre Löschung beantragen. Schreib uns per E-Mail (Adresse folgt in Kürze).</p>
