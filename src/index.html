@@ -1,11 +1,12 @@
 <title>Butyfy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Butyfy compares beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more, so you always buy at the lowest price.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Layout: sticky header, hero with search, best-selling sections per category (5 per row, 3 rows + See more), ad rail on the right, footer with region picker. Guides and How it works are separate pages. */
 :root {
-  --bg: #F4F5F9; --surface: #FFFFFF; --ink: #17162B; --muted: #5C5B73; --line: #E3E4EE; --accent: #D6336C; --accent-ink: #FFFFFF; --tint: #FCE8EF; --best: #13795B; --ad: #EEF0F6; --ad-line: #C9CCDB;
+  --bg: #F4F5F9; --surface: #FFFFFF; --ink: #17162B; --muted: #5C5B73; --line: #E3E4EE; --accent: #C42563; --accent-ink: #FFFFFF; --tint: #FCE8EF; --best: #13795B; --ad: #EEF0F6; --ad-line: #C9CCDB;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --font-body: Inter, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -59,7 +60,9 @@ h1 em { font-style: normal; color: var(--accent); }
 .subchips button { min-height: 38px; font-size: 14px; }
 .activef { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 .activef button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; scrollbar-width: none; }
+.chips button { flex: 0 0 auto; }
+#chips { min-height: 44px; } #bstrip { min-height: 102px; } #grid:empty { min-height: 100vh; } /* reserve space before products load (stops layout shift) */
 .chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
 .chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
