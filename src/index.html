@@ -72,6 +72,10 @@ h1 em { font-style: normal; color: var(--accent); }
 .results { flex: 1 1 auto; min-width: 0; display: grid; gap: 14px; }
 .rail { flex: 0 0 300px; display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
 @media (max-width: 1099px) { .rail { display: none; } }
+.pban { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.pban img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.pban small { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+#pbtop { max-width: 300px; margin: 16px auto 0; } @media (min-width: 1100px) { #pbtop { display: none; } }
 .promo { background: var(--surface); border: 1px dashed var(--accent); border-radius: 14px; padding: 18px; display: grid; gap: 6px; text-decoration: none; color: var(--ink); min-height: 250px; align-content: center; text-align: center; }
 .promo small { color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
 .promo strong { font-size: 20px; font-family: var(--font-display); }
@@ -189,6 +193,7 @@ footer a { color: var(--muted); }
       <div class="bstrip" id="bstrip" aria-label="Top brands"></div>
       <div class="activef" id="activef" hidden></div>
       <!--AD:top-->
+      <div id="pbtop"></div>
     </div>
   </section>
 
@@ -199,6 +204,7 @@ footer a { color: var(--muted); }
         <p class="empty" id="empty" hidden>No products match. Try another search or category.</p>
       </main>
       <aside class="rail" aria-label="Advertising">
+        <div id="pbrail"></div>
         <!--AD:rail1-->
         <a class="promo" href="advertise.html"><small>For brands</small><strong>Feature your brand here</strong><span>Put your products at the top of Butyfy, seen by shoppers comparing prices.</span></a>
         <!--AD:rail2-->
@@ -391,8 +397,22 @@ footer a { color: var(--muted); }
     }
     $('empty').hidden = rows.length > 0;
   }
-  $('region').value = state.region;
-  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} grid(); });
+  // Partner banners (official affiliate creatives), shown only in the matching region and always labelled.
+  var PBAN = { SA: { url: 'https://www.noon.com/saudi-en/', urlAr: 'https://www.noon.com/saudi-ar/', store: 'noon',
+    en: 'https://x.nooncdn.com/noon-affiliate/campaign_assets/Post%20Sized%20(4:5)%20(Instagram,%20Facebook,%20LinkedIn,%20etc.)ab4117d27c6a2025-04-30.png',
+    ar: 'https://x.nooncdn.com/noon-affiliate/campaign_assets/Post%20Sized%20(4:5)%20(Instagram,%20Facebook,%20LinkedIn,%20etc.)ea2f7249c34b2025-04-30.png' } };
+  function partnerBanners() {
+    var b = PBAN[state.region], ar = document.documentElement.lang === 'ar';
+    ['pbtop', 'pbrail'].forEach(function (id) {
+      var box = $(id); if (!box) return; box.innerHTML = '';
+      if (!b) return;
+      var a = el('a', 'pban'); a.href = ar ? b.urlAr : b.url; a.target = '_blank'; a.rel = 'sponsored noopener';
+      var img = el('img'); img.src = ar ? b.ar : b.en; img.alt = b.store; img.loading = 'lazy'; img.width = 1080; img.height = 1350;
+      a.appendChild(img); a.appendChild(el('small', null, T('Sponsored') + ' · ' + b.store)); box.appendChild(a);
+    });
+  }
+  $('region').value = state.region; partnerBanners();
+  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} grid(); partnerBanners(); });
   $('q').addEventListener('input', function (e) { state.q = e.target.value; grid(); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
