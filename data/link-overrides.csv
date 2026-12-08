@@ -1,4 +1,12 @@
 id,cat,brand,name,country,source,price,url,image,rank
 cerave-moisturizing-cream-16oz,skin,CeraVe,Moisturizing Cream 16 oz,US,Walmart,,https://sovrn.co/1o41b6x,,1
-celixi-plex-5lusa-leave-in-250ml,hair,Celixi,PLEX 5LUSA Leave-In Conditioner Spray 250 ml,SA,noon,,https://www.noon.com/saudi-en/search/?q=Celixi%20PLEX,,1
-celixi-plex-5lusa-leave-in-250ml,hair,Celixi,PLEX 5LUSA Leave-In Conditioner Spray 250 ml,AE,noon,,https://www.noon.com/uae-en/search/?q=Celixi%20PLEX,,1
+celixi-plex-3-bond-perfecting-hair-treatment,hair,Celixi,Plex 3 Bond Perfecting Hair Treatment 125 ml,EG,Celixi,700,https://celixi.com/en/products/celixi-plex-3-bond-perfecting-hair-treatment,,1
+celixi-plex-4-bond-repair-shampoo,hair,Celixi,"Plex 4 Bond Repair Shampoo, Sulfate-Free 250 ml",EG,Celixi,549,https://celixi.com/en/products/celixi-plex-4-bond-repair-shampoo,,2
+celixi-plex-5-bond-repair-conditioner,hair,Celixi,Plex 5 Bond Repair Conditioner 250 ml,EG,Celixi,549,https://celixi.com/en/products/celixi-plex-5-bond-repair-conditioner,,3
+celixi-plex-5l-leave-in-conditioning-mist,hair,Celixi,Plex 5L Leave-In Conditioning Mist 250 ml,EG,Celixi,549,https://celixi.com/en/products/celixi-plex-5l-leave-in-conditioning-mist,,4
+celixi-pure-balancing-serum,skin,Celixi,"Pure Balancing Serum, Niacinamide 10% + Zinc 1% 30 ml",EG,Celixi,450,https://celixi.com/en/products/celixi-pure-balancing-serum,,5
+celixi-pure-clarifying-cleanser,skin,Celixi,"Pure Clarifying Cleanser, Niacinamide + Salicylic Acid 200 ml",EG,Celixi,259,https://celixi.com/en/products/celixi-pure-clarifying-cleanser,,6
+celixi-pure-mattifying-hydrator,skin,Celixi,"Pure Mattifying Hydrator, Niacinamide + Ceramide 3 50 ml",EG,Celixi,370,https://celixi.com/en/products/celixi-pure-mattifying-hydrator,,7
+celixi-pure-toning-mist,skin,Celixi,"Pure Toning Mist, Niacinamide + Centella Asiatica 200 ml",EG,Celixi,299,https://celixi.com/en/products/celixi-pure-toning-mist,,8
+celixi-plex-5l-leave-in-conditioning-mist,hair,Celixi,Plex 5L Leave-In Conditioning Mist 250 ml,SA,noon,,https://www.noon.com/saudi-en/search/?q=Celixi%20PLEX,,4
+celixi-plex-5l-leave-in-conditioning-mist,hair,Celixi,Plex 5L Leave-In Conditioning Mist 250 ml,AE,noon,,https://www.noon.com/uae-en/search/?q=Celixi%20PLEX,,4

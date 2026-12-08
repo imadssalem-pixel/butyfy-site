@@ -997682,17 +997682,95 @@
    "rank": 3057
   },
   {
-   "id": "celixi-plex-5lusa-leave-in-250ml",
+   "id": "celixi-plex-3-bond-perfecting-hair-treatment",
    "cat": "hair",
    "brand": "Celixi",
-   "name": "PLEX 5LUSA Leave-In Conditioner Spray 250 ml",
+   "name": "Plex 3 Bond Perfecting Hair Treatment 125 ml",
    "image": null,
    "offers": {
     "US": [],
     "UK": [],
     "EU": [],
     "CA": [],
-    "EG": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 700,
+      "url": "https://celixi.com/en/products/celixi-plex-3-bond-perfecting-hair-treatment"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 1
+  },
+  {
+   "id": "celixi-plex-4-bond-repair-shampoo",
+   "cat": "hair",
+   "brand": "Celixi",
+   "name": "Plex 4 Bond Repair Shampoo, Sulfate-Free 250 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 549,
+      "url": "https://celixi.com/en/products/celixi-plex-4-bond-repair-shampoo"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 2
+  },
+  {
+   "id": "celixi-plex-5-bond-repair-conditioner",
+   "cat": "hair",
+   "brand": "Celixi",
+   "name": "Plex 5 Bond Repair Conditioner 250 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 549,
+      "url": "https://celixi.com/en/products/celixi-plex-5-bond-repair-conditioner"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 3
+  },
+  {
+   "id": "celixi-plex-5l-leave-in-conditioning-mist",
+   "cat": "hair",
+   "brand": "Celixi",
+   "name": "Plex 5L Leave-In Conditioning Mist 250 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 549,
+      "url": "https://celixi.com/en/products/celixi-plex-5l-leave-in-conditioning-mist"
+     }
+    ],
     "SA": [
      {
       "source": "noon",
@@ -997709,7 +997787,103 @@
     ],
     "IQ": []
    },
-   "rank": 1
+   "rank": 4
+  },
+  {
+   "id": "celixi-pure-balancing-serum",
+   "cat": "skin",
+   "brand": "Celixi",
+   "name": "Pure Balancing Serum, Niacinamide 10% + Zinc 1% 30 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 450,
+      "url": "https://celixi.com/en/products/celixi-pure-balancing-serum"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 5
+  },
+  {
+   "id": "celixi-pure-clarifying-cleanser",
+   "cat": "skin",
+   "brand": "Celixi",
+   "name": "Pure Clarifying Cleanser, Niacinamide + Salicylic Acid 200 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 259,
+      "url": "https://celixi.com/en/products/celixi-pure-clarifying-cleanser"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 6
+  },
+  {
+   "id": "celixi-pure-mattifying-hydrator",
+   "cat": "skin",
+   "brand": "Celixi",
+   "name": "Pure Mattifying Hydrator, Niacinamide + Ceramide 3 50 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 370,
+      "url": "https://celixi.com/en/products/celixi-pure-mattifying-hydrator"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 7
+  },
+  {
+   "id": "celixi-pure-toning-mist",
+   "cat": "skin",
+   "brand": "Celixi",
+   "name": "Pure Toning Mist, Niacinamide + Centella Asiatica 200 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [
+     {
+      "source": "Celixi",
+      "price": 299,
+      "url": "https://celixi.com/en/products/celixi-pure-toning-mist"
+     }
+    ],
+    "SA": [],
+    "AE": [],
+    "IQ": []
+   },
+   "rank": 8
   }
  ]
 }
