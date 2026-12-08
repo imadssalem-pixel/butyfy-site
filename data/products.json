@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "products": [
   {
    "id": "cerave-moisturizing-cream-16oz",
@@ -18,7 +18,7 @@
      {
       "source": "Walmart",
       "price": null,
-      "url": "https://www.walmart.com/search?q=CeraVe+Moisturizing+Cream+16+oz"
+      "url": "https://sovrn.co/1o41b6x"
      },
      {
       "source": "Target",
@@ -997680,6 +997680,36 @@
     ]
    },
    "rank": 3057
+  },
+  {
+   "id": "celixi-plex-5lusa-leave-in-250ml",
+   "cat": "hair",
+   "brand": "Celixi",
+   "name": "PLEX 5LUSA Leave-In Conditioner Spray 250 ml",
+   "image": null,
+   "offers": {
+    "US": [],
+    "UK": [],
+    "EU": [],
+    "CA": [],
+    "EG": [],
+    "SA": [
+     {
+      "source": "noon",
+      "price": null,
+      "url": "https://www.noon.com/saudi-en/search/?q=Celixi%20PLEX"
+     }
+    ],
+    "AE": [
+     {
+      "source": "noon",
+      "price": null,
+      "url": "https://www.noon.com/uae-en/search/?q=Celixi%20PLEX"
+     }
+    ],
+    "IQ": []
+   },
+   "rank": 1
   }
  ]
 }

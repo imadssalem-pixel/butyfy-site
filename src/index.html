@@ -57,6 +57,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .btile span { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .bstrip button { flex: 0 0 auto; min-width: 104px; max-width: 140px; }
+.bstrip .feat { display: block; font-family: var(--font-body, inherit); font-size: 9px; font-weight: 600; letter-spacing: .04em; color: var(--muted, #777); text-transform: uppercase; }
 .subchips button { min-height: 38px; font-size: 14px; }
 .activef { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 .activef button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -268,8 +269,14 @@ footer a { color: var(--muted); }
       b.addEventListener('click', function () { state.sub = state.sub === s ? '' : s; chips(); grid(); }); sc.appendChild(b);
     });
     var bs = $('bstrip'); bs.innerHTML = '';
-    if (data) topBrands(state.cat, 24).forEach(function (b) {
-      bs.appendChild(brandTile(b[0], function () { state.brand = state.brand === b[0] ? '' : b[0]; chips(); grid(); }, state.brand === b[0]));
+    if (data) pinBrands(topBrands(state.cat, 24)).forEach(function (b) {
+      var t = brandTile(b[0], function () {
+        state.brand = state.brand === b[0] ? '' : b[0];
+        if (state.brand && !data.products.some(function (p) { return p.brand === b[0] && inCat(p, state.cat); })) { state.cat = 'all'; state.sub = ''; }
+        chips(); grid();
+      }, state.brand === b[0]);
+      if (PIN[b[0]] != null) { t.classList.add('pinned'); t.appendChild(el('small', 'feat', T('Featured'))); }
+      bs.appendChild(t);
     });
     var sel = $('brandsel'); if (data && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); });
     sel.value = state.brand;
@@ -280,6 +287,15 @@ footer a { color: var(--muted); }
     syncUrl();
   }
   var SUBS = {};
+  // Brands always shown at a fixed spot in the top logo strip (0-based index). Marked "Featured".
+  var PIN = { 'Celixi': 2 };
+  function pinBrands(list) {
+    Object.keys(PIN).forEach(function (name) {
+      list = list.filter(function (b) { return b[0] !== name; });
+      list.splice(Math.min(PIN[name], list.length), 0, [name, 0]);
+    });
+    return list;
+  }
   function brandTile(name, onclick, pressed) {
     var x = el('button', 'btile'); x.type = 'button'; if (pressed != null) x.setAttribute('aria-pressed', pressed); x.title = name;
     var L = (data && data.logos) || {};

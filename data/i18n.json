@@ -85,7 +85,8 @@
    "Hand & foot": "Mains et pieds",
    "Oral care": "Hygiène bucco-dentaire",
    "Fragrance mists": "Brumes parfumées",
-   "Sponsored": "Sponsorisé"
+   "Sponsored": "Sponsorisé",
+   "Featured": "En vedette"
   },
   "html": [
    [
@@ -308,7 +309,8 @@
    "Hand & foot": "Manos y pies",
    "Oral care": "Higiene bucal",
    "Fragrance mists": "Brumas perfumadas",
-   "Sponsored": "Patrocinado"
+   "Sponsored": "Patrocinado",
+   "Featured": "Destacado"
   },
   "html": [
    [
@@ -531,7 +533,8 @@
    "Hand & foot": "Hände & Füße",
    "Oral care": "Mundpflege",
    "Fragrance mists": "Duftsprays",
-   "Sponsored": "Gesponsert"
+   "Sponsored": "Gesponsert",
+   "Featured": "Empfohlen"
   },
   "html": [
    [
@@ -755,7 +758,8 @@
    "Hand & foot": "اليدين والقدمين",
    "Oral care": "العناية بالفم",
    "Fragrance mists": "رذاذ العطر",
-   "Sponsored": "إعلان"
+   "Sponsored": "إعلان",
+   "Featured": "مميز"
   },
   "html": [
    [
