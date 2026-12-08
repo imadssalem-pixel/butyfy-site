@@ -208,6 +208,7 @@ def main():
     # Brand logos: each brand's own site icon via Google's public favicon service (brand -> domain in data/brand_domains.json).
     doms = json.load(open("data/brand_domains.json", encoding="utf-8")) if os.path.exists("data/brand_domains.json") else {}
     data["logos"] = {b: f"https://www.google.com/s2/favicons?domain={d}&sz=128" for b, d in doms.items()}
+    data["logos"]["Celixi"] = "/brand-celixi.png"  # Emad's own logo file (static/)
     reviews = json.load(open("data/reviews.json", encoding="utf-8")) if os.path.exists("data/reviews.json") else {}
     for p in prods:
         rv = reviews.get(p["id"]) or []
