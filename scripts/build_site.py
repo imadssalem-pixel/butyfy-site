@@ -38,7 +38,13 @@ def pin_img(slug, title):
     if not os.path.exists(f"static/pin-{slug}.jpg"):
         return ""
     return (f'<figure style="margin:32px 0;text-align:center"><img src="/pin-{slug}.jpg" alt="{e(title)} - Butyfy" '
-            f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>')
+            f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>') + tip_imgs(slug)
+
+TIPS = json.load(open("data/pinterest-tips.json", encoding="utf-8")) if os.path.exists("data/pinterest-tips.json") else {}
+def tip_imgs(slug):
+    """Quick-tip graphics (also posted to Pinterest) under the matching English guide."""
+    return "".join(f'<h2>Quick tip: {e(t["title"])}</h2><figure style="margin:16px 0 32px;text-align:center"><img src="/{t["slug"]}.jpg" alt="{e(t["title"])} - Butyfy tip" '
+                   f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto"></figure>' for t in TIPS.get(slug, []))
 
 def head(title, desc, path, extra="", lang="en", alts=None):
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
