@@ -33,6 +33,13 @@ def collections_for(p):
 CATS = {"skin": "Skincare", "makeup": "Makeup", "hair": "Haircare", "frag": "Fragrance", "body": "Bodycare", "acc": "Accessories"}
 e = html.escape
 
+def pin_img(slug, title):
+    """Pinterest-size image at the end of an English guide, so the guide can be saved to Pinterest."""
+    if not os.path.exists(f"static/pin-{slug}.jpg"):
+        return ""
+    return (f'<figure style="margin:32px 0;text-align:center"><img src="/pin-{slug}.jpg" alt="{e(title)} - Butyfy" '
+            f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>')
+
 def head(title, desc, path, extra="", lang="en", alts=None):
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
            if ADSENSE_CLIENT else "")
@@ -339,7 +346,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
             body_html = body_html.replace('href="p/', 'href="/p/')
             body_html = re.sub(r'href="([a-z0-9-]+)\.html"', lambda m: m.group(0) if lang in page_langs.get(m.group(1), []) else f'href="/{m.group(1)}.html"', body_html)
         with open(f"dist/{lpath(lang, '/' + slug + '.html')[1:]}", "w", encoding="utf-8") as f:
-            f.write(head(f"{title} | Butyfy", desc, lpath(lang, f"/{slug}.html"), fonts + "\n" + style + "\n" + faq_ld, lang=lang, alts=f"/{slug}.html" if len(avail) > 1 else None)
+            f.write(head(f"{title} | Butyfy", desc, lpath(lang, f"/{slug}.html"), (f'<meta property="og:image" content="{SITE}/pin-{slug}.jpg">\n' if os.path.exists(f"static/pin-{slug}.jpg") else "") + fonts + "\n" + style + "\n" + faq_ld, lang=lang, alts=f"/{slug}.html" if len(avail) > 1 else None)
                     + f'''</head>
 <body>
 {tr_html(lang, TOPBAR)}
@@ -347,6 +354,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 <main class="wrap block" style="padding-top:28px;max-width:{1100 if slug == "guides" else 760}px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(title)}</h1>
 {ads_in(body_html)}
+{pin_img(slug, title) if lang == "en" else ""}
 {ad("bottom")}
 </main>
 <footer><div class="wrap">{footnav(lang)}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
