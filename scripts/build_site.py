@@ -248,7 +248,7 @@ def main():
     for lang, L in I18N.items():
         cut = body_out.index("<script>")
         static, script = body_out[:cut], body_out[cut:]
-        static = tr_html(lang, static.replace("We help you find your products at the best price across all platforms. As an Amazon Associate, Butyfy earns from qualifying purchases, and some other links earn a small commission at no extra cost to you.", L["_meta"]["footer_aff"]))
+        static = tr_html(lang, static.replace("We help you find your products at the best price across all platforms.", L["_meta"]["footer_aff"]))
         static = static.replace("<!--LANGS-->", langs_html(lang, "/"))
         script = script.replace("<script>", "<script>window.BUTYFY_I18N=" + json.dumps(L["ui"], ensure_ascii=False) + ";</script>\n<script>", 1)
         os.makedirs(f"dist/{lang}", exist_ok=True)
@@ -315,7 +315,7 @@ def main():
 {reviews_html(p, reviews.get(p["id"]) or [])}
 
 </main>
-<footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms. As an Amazon Associate, Butyfy earns from qualifying purchases, and some other links earn a small commission at no extra cost to you.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
 var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Baghdad":"IQ"}};var r=ME[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
