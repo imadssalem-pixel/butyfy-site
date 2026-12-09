@@ -5,7 +5,7 @@
    "locale": "fr_FR",
    "title": "Butyfy : comparez les prix beauté dans tous les magasins",
    "desc": "Comparez les prix beauté chez Amazon, Notino, Douglas, Sephora, Lookfantastic et plus. Trouvez le prix le plus bas en soins, maquillage, cheveux et parfums.",
-   "footer_aff": "Butyfy touche une commission lorsque vous achetez via certains liens, sans frais supplémentaires pour vous. En tant que Partenaire Amazon, Butyfy perçoit une rémunération sur les achats remplissant les conditions requises. Les prix sont fixés par chaque magasin et peuvent changer."
+   "footer_aff": "Nous vous aidons à trouver vos produits au meilleur prix sur toutes les plateformes. En tant que Partenaire Amazon, Butyfy perçoit une rémunération sur les achats remplissant les conditions requises, et certains autres liens rapportent une petite commission, sans frais supplémentaires pour vous."
   },
   "ui": {
    "All": "Tout",
@@ -229,7 +229,7 @@
    "locale": "es_ES",
    "title": "Butyfy: compara precios de belleza en todas las tiendas",
    "desc": "Compara precios de belleza en Amazon, Notino, Douglas, Sephora, Lookfantastic y más. Encuentra el precio más bajo en cuidado facial, maquillaje, cabello y perfumes.",
-   "footer_aff": "Butyfy gana una comisión cuando compras a través de algunos enlaces, sin coste adicional para ti. Como Afiliado de Amazon, Butyfy obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Cada tienda fija sus precios, que pueden cambiar."
+   "footer_aff": "Te ayudamos a encontrar tus productos al mejor precio en todas las plataformas. Como Afiliado de Amazon, Butyfy obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables, y algunos otros enlaces generan una pequeña comisión sin coste adicional para ti."
   },
   "ui": {
    "All": "Todo",
@@ -453,7 +453,7 @@
    "locale": "de_DE",
    "title": "Butyfy: Beauty-Preise in allen Shops vergleichen",
    "desc": "Vergleiche Beauty-Preise bei Amazon, Notino, Douglas, Lookfantastic, Sephora und mehr. Finde den günstigsten Preis für Hautpflege, Make-up, Haare und Düfte.",
-   "footer_aff": "Butyfy erhält eine Provision, wenn du über manche Links kaufst, ohne Mehrkosten für dich. Als Amazon-Partner verdient Butyfy an qualifizierten Verkäufen. Die Preise legt jeder Shop selbst fest; sie können sich ändern."
+   "footer_aff": "Wir helfen dir, deine Produkte zum besten Preis auf allen Plattformen zu finden. Als Amazon-Partner verdient Butyfy an qualifizierten Verkäufen, und manche andere Links bringen eine kleine Provision, ohne Mehrkosten für dich."
   },
   "ui": {
    "All": "Alle",
@@ -678,7 +678,7 @@
    "dir": "rtl",
    "title": "Butyfy: قارن أسعار منتجات التجميل في كل المتاجر",
    "desc": "قارن أسعار منتجات التجميل في Amazon وNotino وDouglas وSephora وغيرها. اعثر على أقل سعر للعناية بالبشرة والمكياج والشعر والعطور.",
-   "footer_aff": "يحصل Butyfy على عمولة عند الشراء عبر بعض الروابط، دون أي تكلفة إضافية عليك. بصفته شريكًا في برنامج Amazon Associates، يربح Butyfy من عمليات الشراء المؤهلة. يحدد كل متجر أسعاره، وقد تتغير."
+   "footer_aff": "نساعدك في العثور على منتجاتك بأفضل سعر عبر جميع المنصات. بصفته شريكًا في برنامج Amazon Associates، يربح Butyfy من عمليات الشراء المؤهلة، وبعض الروابط الأخرى تمنحنا عمولة صغيرة دون أي تكلفة إضافية عليك."
   },
   "ui": {
    "All": "الكل",
