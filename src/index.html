@@ -57,7 +57,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .btile span { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .bstrip button { flex: 0 0 auto; min-width: 104px; max-width: 140px; }
-.bstrip .feat { display: block; font-family: var(--font-body, inherit); font-size: 9px; font-weight: 600; letter-spacing: .04em; color: var(--muted, #777); text-transform: uppercase; }
 .subchips button { min-height: 38px; font-size: 14px; }
 .activef { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
 .activef button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -276,7 +275,7 @@ footer a { color: var(--muted); }
         if (state.brand && !data.products.some(function (p) { return p.brand === b[0] && inCat(p, state.cat); })) { state.cat = 'all'; state.sub = ''; }
         chips(); grid();
       }, state.brand === b[0]);
-      if (PIN[b[0]] != null) { t.classList.add('pinned'); t.appendChild(el('small', 'feat', T('Featured'))); }
+      // Celixi is pinned 3rd like a regular brand (no tag)
       bs.appendChild(t);
     });
     var sel = $('brandsel'); if (data && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); });
