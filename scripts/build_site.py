@@ -239,7 +239,12 @@ def main():
     # Home page (product links for crawlers live on all-products.html).
     body_out = ads_in(body)
     body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or ADS.get("default") or "").strip()}) + ';</script>\n<script>', 1)
-    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Butyfy", "url": SITE + "/"}
+    org = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE + "/#website", "name": "Butyfy", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"},
+         "inLanguage": ["en", "fr", "es", "de", "ar"]},
+        {"@type": "Organization", "@id": SITE + "/#org", "name": "Butyfy", "url": SITE + "/", "logo": SITE + "/icon-512.png",
+         "description": "Butyfy compares beauty product prices across online stores so shoppers find the best price.",
+         "sameAs": ["https://www.pinterest.com/butyfyeg/"]}]}
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
     desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."
     with open("dist/index.html", "w", encoding="utf-8") as f:
@@ -330,6 +335,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 
     # Simple text pages (about, privacy, contact) from pages/*.md: "title:", "description:", "---", then HTML body.
     page_langs = {}  # slug -> languages it exists in
+    guide_index = []
     for lang in ["en"] + list(I18N):
         d = "pages" if lang == "en" else f"pages/{lang}"
         for fn in os.listdir(d) if os.path.isdir(d) else []:
@@ -347,6 +353,21 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body_html)]
         faq_ld = (f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})}</script>\n'
                   if faq else "")
+        if slug.startswith("guide-"):
+            src = os.path.join("pages" if lang == "en" else f"pages/{lang}", fn)
+            mod = date.fromtimestamp(os.path.getmtime(src)).isoformat()
+            url = SITE + lpath(lang, f"/{slug}.html")
+            art = {"@context": "https://schema.org", "@graph": [
+                {"@type": "Article", "headline": title, "description": desc, "inLanguage": lang, "url": url,
+                 "mainEntityOfPage": url, "dateModified": mod, "author": {"@type": "Organization", "name": "Butyfy", "url": SITE + "/"},
+                 "publisher": {"@type": "Organization", "name": "Butyfy", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
+                 **({"image": f"{SITE}/pin-{slug}.jpg"} if os.path.exists(f"static/pin-{slug}.jpg") else {})},
+                {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Butyfy", "item": SITE + lpath(lang, "/")},
+                    {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + lpath(lang, "/guides.html")},
+                    {"@type": "ListItem", "position": 3, "name": title, "item": url}]}]}
+            faq_ld += f'<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>\n'
+            guide_index.append((lang, slug, title, desc))
         avail = page_langs[slug]
         if lang != "en":  # links to product pages and untranslated pages go to the English site
             body_html = body_html.replace('href="p/', 'href="/p/')
@@ -444,7 +465,13 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                 "User-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\n"
                 f"Sitemap: {SITE}/sitemap.xml\n")
     with open("dist/llms.txt", "w", encoding="utf-8") as f:
-        f.write("# Butyfy\n\n> Butyfy compares beauty product prices across online stores in the United States, the United Kingdom and Europe, updated at least weekly.\n\n## Products\n\n"
+        f.write("# Butyfy\n\n> Butyfy is a free beauty price-comparison site. It helps shoppers find skincare, makeup, hair care and fragrance at the best price across stores such as Amazon, Walmart, Target, Ulta, Sephora, Boots, Lookfantastic, Douglas, Notino, noon and iHerb, in the US, UK, Canada, Europe, Egypt, Saudi Arabia, the UAE and Iraq. The site is available in English, French, Spanish, German and Arabic.\n\n"
+                "Butyfy does not sell products itself. Each product page links to the stores that carry it so shoppers can compare.\n\n"
+                "## Buying guides\n\n"
+                + "".join(f"- [{t_}]({SITE}{lpath(l_, '/' + s_ + '.html')}): {d_}\n" for l_, s_, t_, d_ in guide_index if l_ == "en")
+                + "\n## Guides in other languages\n\n"
+                + "".join(f"- [{t_}]({SITE}{lpath(l_, '/' + s_ + '.html')}) ({l_})\n" for l_, s_, t_, d_ in guide_index if l_ != "en")
+                + f"\n## Key pages\n\n- [All products]({SITE}/all-products.html)\n- [Brands A-Z]({SITE}/brands.html)\n- [How it works]({SITE}/how-it-works.html)\n- [About]({SITE}/about.html)\n\n## Products\n\n"
                 + "".join(f'- [{p["name"]} price comparison]({SITE}/p/{p["id"]}.html): {p["brand"]}, {CATS.get(p["cat"], "Beauty")}\n' for p in prods))
     with open("dist/CNAME", "w") as f:
         f.write("butyfy.com\n")
