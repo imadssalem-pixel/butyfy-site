@@ -3,6 +3,11 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-body-lotions-dry-skin.html"><small>Body</small><strong>Best body lotions for dry skin</strong><span>Fast relief for rough, itchy skin</span></a>
+<a class="guide" href="guide-best-selling-perfumes.html"><small>Fragrance</small><strong>Best-selling perfumes for her and him</strong><span>Popular scents and where they cost less</span></a>
+<a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Affordable Korean skincare that works</strong><span>Cult picks to start a routine</span></a>
+<a class="guide" href="guide-hyaluronic-acid-serums.html"><small>Guide</small><strong>Best hyaluronic acid serums</strong><span>Plump, hydrated skin for less</span></a>
+<a class="guide" href="guide-drugstore-foundations.html"><small>Makeup</small><strong>Best drugstore foundations</strong><span>Matte, dewy and full coverage</span></a>
 <a class="guide" href="guide-sunscreen-hot-weather.html"><small>Hot weather</small><strong>Best sunscreens for heat and humidity</strong><span>Light, sweat-resistant SPF 50</span></a>
 <a class="guide" href="guide-frizzy-hair-humidity.html"><small>Hair</small><strong>How to stop frizz in humidity</strong><span>Serums, creams and the right shampoo</span></a>
 <a class="guide" href="guide-niacinamide-serums.html"><small>Guide</small><strong>Niacinamide serums: which to buy</strong><span>Pores, oil and dark spots</span></a>

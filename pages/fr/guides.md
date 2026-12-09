@@ -3,6 +3,11 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-body-lotions-dry-skin.html"><small>Corps</small><strong>Meilleurs laits corps pour peau sèche</strong><span>Soulagement rapide des peaux rêches</span></a>
+<a class="guide" href="guide-best-selling-perfumes.html"><small>Parfum</small><strong>Parfums les plus vendus pour elle et lui</strong><span>Les senteurs populaires au meilleur prix</span></a>
+<a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Soins coréens abordables et efficaces</strong><span>Les cultes pour commencer une routine</span></a>
+<a class="guide" href="guide-hyaluronic-acid-serums.html"><small>Guide</small><strong>Meilleurs sérums à l’acide hyaluronique</strong><span>Une peau repulpée pour moins cher</span></a>
+<a class="guide" href="guide-drugstore-foundations.html"><small>Maquillage</small><strong>Meilleurs fonds de teint pas chers</strong><span>Mat, lumineux et haute couvrance</span></a>
 <a class="guide" href="guide-sunscreen-hot-weather.html"><small>Chaleur</small><strong>Les meilleures crèmes solaires pour la chaleur</strong><span>SPF 50 léger et résistant à la transpiration</span></a>
 <a class="guide" href="guide-frizzy-hair-humidity.html"><small>Cheveux</small><strong>Stopper les frisottis à l’humidité</strong><span>Sérums, crèmes et le bon shampooing</span></a>
 <a class="guide" href="guide-niacinamide-serums.html"><small>Guide</small><strong>Sérums au niacinamide : lequel choisir</strong><span>Pores, sébum et taches</span></a>

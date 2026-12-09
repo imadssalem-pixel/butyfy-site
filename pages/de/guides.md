@@ -3,6 +3,11 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-body-lotions-dry-skin.html"><small>Körper</small><strong>Die besten Bodylotions für trockene Haut</strong><span>Schnelle Hilfe bei rauer Haut</span></a>
+<a class="guide" href="guide-best-selling-perfumes.html"><small>Duft</small><strong>Meistverkaufte Parfums für sie und ihn</strong><span>Beliebte Düfte günstiger kaufen</span></a>
+<a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Günstige koreanische Pflege, die wirkt</strong><span>Kultprodukte für den Einstieg</span></a>
+<a class="guide" href="guide-hyaluronic-acid-serums.html"><small>Ratgeber</small><strong>Die besten Hyaluron-Seren</strong><span>Pralle, durchfeuchtete Haut für weniger</span></a>
+<a class="guide" href="guide-drugstore-foundations.html"><small>Make-up</small><strong>Die besten Drogerie-Foundations</strong><span>Matt, strahlend und deckend</span></a>
 <a class="guide" href="guide-sunscreen-hot-weather.html"><small>Hitze</small><strong>Die besten Sonnenschutzmittel für Hitze</strong><span>Leichter, schweißfester LSF 50</span></a>
 <a class="guide" href="guide-frizzy-hair-humidity.html"><small>Haare</small><strong>Frizz bei Feuchtigkeit stoppen</strong><span>Seren, Cremes und das richtige Shampoo</span></a>
 <a class="guide" href="guide-niacinamide-serums.html"><small>Ratgeber</small><strong>Niacinamid-Seren: welches kaufen</strong><span>Poren, Talg und Pigmentflecken</span></a>

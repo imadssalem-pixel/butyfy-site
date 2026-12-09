@@ -3,6 +3,11 @@ description: أدلة Butyfy: كيف تختار واقي الشمس والمرط
 ---
 <p class="sub" style="margin-bottom:20px">أدلة قصيرة وصادقة لتختار المنتج المناسب، ثم تقارن سعره بين المتاجر.</p>
 <div class="glist">
+<a class="guide" href="guide-body-lotions-dry-skin.html"><small>الجسم</small><strong>أفضل لوشن للجسم للبشرة الجافة</strong><span>راحة سريعة للبشرة الخشنة</span></a>
+<a class="guide" href="guide-best-selling-perfumes.html"><small>عطور</small><strong>أكثر العطور مبيعًا له ولها</strong><span>عطور مشهورة وأين تكون أرخص</span></a>
+<a class="guide" href="guide-affordable-korean-skincare.html"><small>كوري</small><strong>عناية كورية بسعر معقول وفعالة</strong><span>منتجات مشهورة لبدء روتينك</span></a>
+<a class="guide" href="guide-hyaluronic-acid-serums.html"><small>دليل</small><strong>أفضل سيرومات حمض الهيالورونيك</strong><span>بشرة ممتلئة ورطبة بسعر أقل</span></a>
+<a class="guide" href="guide-drugstore-foundations.html"><small>مكياج</small><strong>أفضل كريمات أساس بسعر معقول</strong><span>مطفي، مشرق وتغطية كاملة</span></a>
 <a class="guide" href="guide-sunscreen-hot-weather.html"><small>الحر</small><strong>أفضل واقيات الشمس للجو الحار والرطب</strong><span>SPF 50 خفيف ومقاوم للعرق</span></a>
 <a class="guide" href="guide-frizzy-hair-humidity.html"><small>الشعر</small><strong>كيف توقف هيشان الشعر في الرطوبة</strong><span>سيرومات وكريمات والشامبو المناسب</span></a>
 <a class="guide" href="guide-niacinamide-serums.html"><small>دليل</small><strong>سيروم النياسيناميد: أيهما تشتري</strong><span>المسام والدهون والبقع الداكنة</span></a>

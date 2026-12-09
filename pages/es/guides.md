@@ -3,6 +3,11 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-body-lotions-dry-skin.html"><small>Cuerpo</small><strong>Mejores cremas corporales para piel seca</strong><span>Alivio rápido para piel áspera</span></a>
+<a class="guide" href="guide-best-selling-perfumes.html"><small>Perfume</small><strong>Perfumes más vendidos para ella y él</strong><span>Aromas populares al mejor precio</span></a>
+<a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Cosmética coreana asequible que funciona</strong><span>Favoritos para empezar una rutina</span></a>
+<a class="guide" href="guide-hyaluronic-acid-serums.html"><small>Guía</small><strong>Mejores sérums de ácido hialurónico</strong><span>Piel jugosa e hidratada por menos</span></a>
+<a class="guide" href="guide-drugstore-foundations.html"><small>Maquillaje</small><strong>Mejores bases de maquillaje económicas</strong><span>Mate, luminosa y de alta cobertura</span></a>
 <a class="guide" href="guide-sunscreen-hot-weather.html"><small>Calor</small><strong>Los mejores protectores solares para el calor</strong><span>SPF 50 ligero y resistente al sudor</span></a>
 <a class="guide" href="guide-frizzy-hair-humidity.html"><small>Cabello</small><strong>Cómo evitar el frizz con humedad</strong><span>Sérums, cremas y el champú adecuado</span></a>
 <a class="guide" href="guide-niacinamide-serums.html"><small>Guía</small><strong>Sérums de niacinamida: cuál comprar</strong><span>Poros, grasa y manchas</span></a>
