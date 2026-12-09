@@ -3,6 +3,11 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-lip-balms.html"><small>Lips</small><strong>Best lip balms for dry lips</strong><span>Overnight masks and daily balms</span></a>
+<a class="guide" href="guide-hair-loss-shampoos.html"><small>Hair</small><strong>Best products for thinning hair</strong><span>Caffeine, biotin and minoxidil</span></a>
+<a class="guide" href="guide-arabic-perfumes.html"><small>Fragrance</small><strong>Best Arabic perfumes</strong><span>Oud, amber and sweet scents</span></a>
+<a class="guide" href="guide-acne-treatments.html"><small>Skincare</small><strong>Best acne treatments</strong><span>Cleansers, gels and patches</span></a>
+<a class="guide" href="guide-hair-oils.html"><small>Hair</small><strong>Best hair oils for shine and frizz</strong><span>Argan, rosemary and more</span></a>
 <a class="guide" href="guide-body-lotions-dry-skin.html"><small>Body</small><strong>Best body lotions for dry skin</strong><span>Fast relief for rough, itchy skin</span></a>
 <a class="guide" href="guide-best-selling-perfumes.html"><small>Fragrance</small><strong>Best-selling perfumes for her and him</strong><span>Popular scents and where they cost less</span></a>
 <a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Affordable Korean skincare that works</strong><span>Cult picks to start a routine</span></a>

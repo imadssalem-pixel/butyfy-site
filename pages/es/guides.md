@@ -3,6 +3,11 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-lip-balms.html"><small>Labios</small><strong>Mejores bálsamos labiales</strong><span>Mascarillas de noche y bálsamos</span></a>
+<a class="guide" href="guide-hair-loss-shampoos.html"><small>Cabello</small><strong>Mejores productos contra la caída</strong><span>Cafeína, biotina y minoxidil</span></a>
+<a class="guide" href="guide-arabic-perfumes.html"><small>Fragancia</small><strong>Mejores perfumes árabes</strong><span>Oud, ámbar y notas dulces</span></a>
+<a class="guide" href="guide-acne-treatments.html"><small>Cuidado facial</small><strong>Mejores tratamientos para el acné</strong><span>Limpiadores, geles y parches</span></a>
+<a class="guide" href="guide-hair-oils.html"><small>Cabello</small><strong>Mejores aceites para el cabello</strong><span>Argán, romero y más</span></a>
 <a class="guide" href="guide-body-lotions-dry-skin.html"><small>Cuerpo</small><strong>Mejores cremas corporales para piel seca</strong><span>Alivio rápido para piel áspera</span></a>
 <a class="guide" href="guide-best-selling-perfumes.html"><small>Perfume</small><strong>Perfumes más vendidos para ella y él</strong><span>Aromas populares al mejor precio</span></a>
 <a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Cosmética coreana asequible que funciona</strong><span>Favoritos para empezar una rutina</span></a>

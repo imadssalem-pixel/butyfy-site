@@ -3,6 +3,11 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-lip-balms.html"><small>Lippen</small><strong>Die besten Lippenpflegen</strong><span>Nachtmasken und Balsame</span></a>
+<a class="guide" href="guide-hair-loss-shampoos.html"><small>Haare</small><strong>Die besten Mittel gegen Haarausfall</strong><span>Koffein, Biotin und Minoxidil</span></a>
+<a class="guide" href="guide-arabic-perfumes.html"><small>Duft</small><strong>Die besten arabischen Parfums</strong><span>Oud, Amber und süße Noten</span></a>
+<a class="guide" href="guide-acne-treatments.html"><small>Pflege</small><strong>Die besten Mittel gegen Pickel</strong><span>Reiniger, Gele und Patches</span></a>
+<a class="guide" href="guide-hair-oils.html"><small>Haare</small><strong>Die besten Haaröle</strong><span>Argan, Rosmarin und mehr</span></a>
 <a class="guide" href="guide-body-lotions-dry-skin.html"><small>Körper</small><strong>Die besten Bodylotions für trockene Haut</strong><span>Schnelle Hilfe bei rauer Haut</span></a>
 <a class="guide" href="guide-best-selling-perfumes.html"><small>Duft</small><strong>Meistverkaufte Parfums für sie und ihn</strong><span>Beliebte Düfte günstiger kaufen</span></a>
 <a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Günstige koreanische Pflege, die wirkt</strong><span>Kultprodukte für den Einstieg</span></a>

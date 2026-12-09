@@ -3,6 +3,11 @@ description: أدلة Butyfy: كيف تختار واقي الشمس والمرط
 ---
 <p class="sub" style="margin-bottom:20px">أدلة قصيرة وصادقة لتختار المنتج المناسب، ثم تقارن سعره بين المتاجر.</p>
 <div class="glist">
+<a class="guide" href="guide-lip-balms.html"><small>الشفاه</small><strong>أفضل مرطبات الشفاه</strong><span>ماسكات ليلية ومرطبات يومية</span></a>
+<a class="guide" href="guide-hair-loss-shampoos.html"><small>الشعر</small><strong>أفضل منتجات تساقط الشعر</strong><span>كافيين وبيوتين ومينوكسيديل</span></a>
+<a class="guide" href="guide-arabic-perfumes.html"><small>العطور</small><strong>أفضل العطور العربية</strong><span>عود وعنبر وروائح حلوة</span></a>
+<a class="guide" href="guide-acne-treatments.html"><small>العناية بالبشرة</small><strong>أفضل علاجات حب الشباب</strong><span>غسول وجل ولصقات</span></a>
+<a class="guide" href="guide-hair-oils.html"><small>الشعر</small><strong>أفضل زيوت الشعر</strong><span>أرغان وإكليل الجبل وغيرها</span></a>
 <a class="guide" href="guide-body-lotions-dry-skin.html"><small>الجسم</small><strong>أفضل لوشن للجسم للبشرة الجافة</strong><span>راحة سريعة للبشرة الخشنة</span></a>
 <a class="guide" href="guide-best-selling-perfumes.html"><small>عطور</small><strong>أكثر العطور مبيعًا له ولها</strong><span>عطور مشهورة وأين تكون أرخص</span></a>
 <a class="guide" href="guide-affordable-korean-skincare.html"><small>كوري</small><strong>عناية كورية بسعر معقول وفعالة</strong><span>منتجات مشهورة لبدء روتينك</span></a>

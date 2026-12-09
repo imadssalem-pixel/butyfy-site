@@ -3,6 +3,11 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-lip-balms.html"><small>Lèvres</small><strong>Meilleurs baumes à lèvres</strong><span>Masques de nuit et baumes</span></a>
+<a class="guide" href="guide-hair-loss-shampoos.html"><small>Cheveux</small><strong>Meilleurs produits contre la chute</strong><span>Caféine, biotine et minoxidil</span></a>
+<a class="guide" href="guide-arabic-perfumes.html"><small>Parfum</small><strong>Meilleurs parfums arabes</strong><span>Oud, ambre et notes gourmandes</span></a>
+<a class="guide" href="guide-acne-treatments.html"><small>Soins</small><strong>Meilleurs soins anti-acné</strong><span>Nettoyants, gels et patchs</span></a>
+<a class="guide" href="guide-hair-oils.html"><small>Cheveux</small><strong>Meilleures huiles pour cheveux</strong><span>Argan, romarin et plus</span></a>
 <a class="guide" href="guide-body-lotions-dry-skin.html"><small>Corps</small><strong>Meilleurs laits corps pour peau sèche</strong><span>Soulagement rapide des peaux rêches</span></a>
 <a class="guide" href="guide-best-selling-perfumes.html"><small>Parfum</small><strong>Parfums les plus vendus pour elle et lui</strong><span>Les senteurs populaires au meilleur prix</span></a>
 <a class="guide" href="guide-affordable-korean-skincare.html"><small>K-Beauty</small><strong>Soins coréens abordables et efficaces</strong><span>Les cultes pour commencer une routine</span></a>
