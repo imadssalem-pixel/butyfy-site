@@ -57,6 +57,7 @@ def head(title, desc, path, extra="", lang="en", alts=None):
 {ads}{extra}"""
 
 # Languages: English is the main site; French and Spanish live under /fr/ and /es/ (data/i18n.json + pages/<lang>/*.md).
+TOPBAR = '<div class="topbar" style="background:var(--accent,#C42563);color:#fff;text-align:center;font-size:14px;font-weight:600;line-height:1.35;padding:8px 12px;min-height:36px;box-sizing:border-box">We help you find your products at the best price across all platforms.</div>'
 I18N = json.load(open("data/i18n.json", encoding="utf-8")) if os.path.exists("data/i18n.json") else {}
 LANG_NAMES = {"en": "EN", "fr": "FR", "es": "ES", "de": "DE", "ar": "عربي"}
 
@@ -288,6 +289,7 @@ def main():
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
+{tr_html("en", TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="../?cat={p["cat"]}" style="color:inherit">{e(cat)}</a> › <a href="../?cat={p["cat"]}&amp;sub={urllib.parse.quote(p["sub"])}" style="color:inherit">{e(p["sub"])}</a> · <a href="../?brand={urllib.parse.quote(p["brand"])}" style="color:inherit">More from {e(p["brand"])}</a></p>
@@ -340,6 +342,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
             f.write(head(f"{title} | Butyfy", desc, lpath(lang, f"/{slug}.html"), fonts + "\n" + style + "\n" + faq_ld, lang=lang, alts=f"/{slug}.html" if len(avail) > 1 else None)
                     + f'''</head>
 <body>
+{tr_html(lang, TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav(lang, f"/{slug}.html", avail)}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:{1100 if slug == "guides" else 760}px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(title)}</h1>
@@ -370,6 +373,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         f.write(head("Beauty brands A-Z | Butyfy", f"Compare prices on {len(bc)} beauty brands, from CeraVe and The Ordinary to Dior and Charlotte Tilbury.", "/brands.html", fonts + "\n" + style + "\n")
                 + f'''</head>
 <body>
+{tr_html("en", TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:1100px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">Brands A–Z</h1>
@@ -394,6 +398,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                      "/all-products.html", fonts + "\n" + style + "\n")
                 + f'''</head>
 <body>
+{tr_html("en", TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:1100px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">All products</h1>
