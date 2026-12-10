@@ -219,7 +219,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="region">
         <label for="region">Prices shown for</label>
-        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="CA">Canada (CAD)</option><option value="EG">Egypt (EGP)</option><option value="SA">Saudi Arabia (SAR)</option><option value="AE">United Arab Emirates (AED)</option><option value="IQ">Iraq (IQD)</option></select>
+        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="CA">Canada (CAD)</option><!-- paused 2026-12-10 (Emad): <option value="EG">Egypt (EGP)</option><option value="SA">Saudi Arabia (SAR)</option><option value="AE">United Arab Emirates (AED)</option><option value="IQ">Iraq (IQD)</option> --></select>
       </div>
       <span>We help you find your products at the best price across all platforms.</span>
       <nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
@@ -238,9 +238,10 @@ footer a { color: var(--muted); }
   function inCat(p, c) { return c === 'all' || (COLS[c] ? (p.cols || []).indexOf(c) !== -1 : p.cat === c); }
   var CATORDER = ['skin', 'kbeauty', 'makeup', 'hair', 'frag', 'body', 'acc'];
   var CUR = { US: ['USD', 'en-US'], UK: ['GBP', 'en-GB'], EU: ['EUR', 'de-DE'], CA: ['CAD', 'en-CA'], EG: ['EGP', 'en-EG'], SA: ['SAR', 'en-SA'], AE: ['AED', 'en-AE'], IQ: ['IQD', 'en-IQ'] };
+  var PAUSED = { EG: 1, SA: 1, AE: 1, IQ: 1 }; // Middle East paused 2026-12-10 (Emad); remove to bring back
   function detectRegion() {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    var ME = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Baghdad': 'IQ' }; if (ME[tz]) return ME[tz];
+    var ME = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Baghdad': 'IQ' }; if (ME[tz] && !PAUSED[ME[tz]]) return ME[tz];
     if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'UK';
     if (tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores') return 'EU';
     if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz)) return 'CA';
@@ -250,7 +251,7 @@ footer a { color: var(--muted); }
   (function () { try { var u = new URLSearchParams(location.search); if (u.get('cat')) state.cat = u.get('cat'); if (u.get('sub')) state.sub = u.get('sub'); if (u.get('brand')) state.brand = u.get('brand'); if (u.get('q')) state.q = u.get('q'); } catch (e) {} })();
   function syncUrl() { try { var u = new URLSearchParams(); if (state.cat !== 'all') u.set('cat', state.cat); if (state.sub) u.set('sub', state.sub); if (state.brand) u.set('brand', state.brand); var qs = u.toString(); history.replaceState(null, '', qs ? '?' + qs : location.pathname); } catch (e) {} }
   function go(cat, sub, brand) { state.cat = cat || 'all'; state.sub = sub || ''; state.brand = brand || ''; closeMega(); chips(); grid(); var d = $('deals'); if (d) window.scrollTo({ top: Math.max(0, d.offsetTop - 70) }); }
-  try { var r = localStorage.getItem('butyfy-region'); if (r && CUR[r]) state.region = r; } catch (e) {}
+  try { var r = localStorage.getItem('butyfy-region'); if (r && CUR[r] && !PAUSED[r]) state.region = r; } catch (e) {}
   var data = null, $ = function (id) { return document.getElementById(id); };
 var STORE_RANK = ['Celixi','Amazon','Amazon.ae','Amazon.sa','Amazon.eg','eBay','Walmart','Walmart.ca','Target','Sephora','Ulta','Lookfantastic','Cult Beauty','Boots','Superdrug','Notino','Douglas','noon','Jumia','Miswag','iHerb'];
 function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }

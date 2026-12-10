@@ -15,6 +15,9 @@ GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€"), "CA": ("Canada", "CAD", "C$"),
            "EG": ("Egypt", "EGP", "EGP "), "SA": ("Saudi Arabia", "SAR", "SAR "), "AE": ("United Arab Emirates", "AED", "AED "), "IQ": ("Iraq", "IQD", "IQD ")}
+PAUSED = {r for r in os.environ.get("PAUSED_REGIONS", "EG,SA,AE,IQ").split(",") if r}
+REGIONS_ALL = dict(REGIONS)
+REGIONS = {k: v for k, v in REGIONS.items() if k not in PAUSED}
 
 # Shop-by collections like Cult Beauty's menu (Korean Beauty, Men, Gifts & Sets, Trending). A product keeps its main category.
 KBEAUTY = set("COSRX|Beauty of Joseon|Anua|Round Lab|Skin1004|Torriden|Innisfree|Some By Mi|Medicube|Laneige|Dr. Jart+|Sulwhasoo|Biodance|Etude|Missha|Klairs|Banila Co|Purito|Mixsoon|Isntree|Neogen|Peripera|rom&nd|Holika Holika|TonyMoly|Mediheal|I'm From|Abib|Goodal|Aestura|Illiyoon|Hanyul|Pyunkang Yul|Benton|Heimish|Ma:nyo|Numbuzin|Axis-Y|Haruharu Wonder|Tirtir|Clio|Amuse|Hince|Krave Beauty|Then I Met You".split("|"))
@@ -193,6 +196,11 @@ def main():
     fonts = re.search(r'<link rel="stylesheet"[^>]+>', tpl).group(0)
     body = tpl[tpl.index('<div id="app">'):]
     data = json.load(open("data/products.json", encoding="utf-8"))
+    # Emad 2026-12-10: Middle East regions paused (US, Canada, UK, Europe only). Their offers stay in
+    # data/; set PAUSED_REGIONS="" to bring them back.
+    for p in data["products"]:
+        for rg in PAUSED:
+            (p.get("offers") or {}).pop(rg, None)
     prods = data["products"]
     # Openly licensed photos (Open Beauty Facts, CC BY-SA) found by scripts/find_photos.py
     # Open Beauty Facts photos switched off 2026-12-06 (owner's choice). Set USE_OBF_PHOTOS=1 to bring them back.
@@ -326,7 +334,7 @@ def main():
 <footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
-var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Baghdad":"IQ"}};var r=ME[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
+var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{}};var r=ME[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
 var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
 </script>
 </body>
