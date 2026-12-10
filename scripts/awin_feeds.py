@@ -13,6 +13,8 @@ Product text from feeds (names, brands, categories) is used as-is; descriptions 
 import csv, gzip, io, json, os, re, sys, urllib.request
 
 KEY = os.environ.get("AWIN_FEED_KEY", "").strip()
+_m = re.search(r"[0-9a-fA-F]{32}", KEY)  # accept the bare key or the whole feed-list link
+KEY = _m.group(0) if _m else KEY
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
 MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "6000"))
 MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "4000"))
@@ -44,6 +46,17 @@ def cat_of(*texts):
             return c
     return None
 
+def google_to_awin(r):
+    """Awin serves some feeds in Google Shopping format; map those columns to Awin's names."""
+    if "title" not in r and "link" not in r:
+        return r
+    price = (r.get("sale_price") or r.get("price") or "").split()
+    return {"product_name": r.get("title"), "brand_name": r.get("brand"), "aw_deep_link": r.get("link"),
+            "search_price": price[0] if price else "", "currency": price[1] if len(price) > 1 else "",
+            "merchant_image_url": r.get("image_link"), "category_name": r.get("google_product_category") or "",
+            "merchant_category": r.get("product_type") or "", "merchant_name": r.get("merchant_name") or "",
+            "in_stock": "0" if (r.get("availability") or "").lower().startswith("out") else "1", "ean": r.get("gtin")}
+
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "butyfy-feeds/1.0"}), timeout=120) as r:
         data = r.read()
@@ -52,6 +65,7 @@ def get(url):
 def main():
     if not KEY:
         print("No AWIN_FEED_KEY set, skipping Awin feeds"); return
+    print(f"Awin key: {len(KEY)} characters, looks {'ok' if _m else 'WRONG (expected a 32-character code)'}")
     feeds = None
     for lu in (f"https://ui.awin.com/productdata-darwin-download/publisher/{PUB}/{KEY}/1/feedList",
                f"https://productdata.awin.com/datafeed/list/apikey/{KEY}"):
@@ -77,15 +91,17 @@ def main():
         url = (f.get("URL") or f.get("Url") or "").strip()
         if "/columns/" in url:  # ask for the columns we use
             url = re.sub(r"/columns/[^/]*/", f"/columns/{COLS}/", url)
-        if not url:
+        if not url.startswith("http"):  # sftp links (ShareASale-hosted feeds): use Awin's own download
             url = (f"https://productdata.awin.com/datafeed/download/apikey/{KEY}/fid/{f['Feed ID']}"
                    f"/format/csv/delimiter/%2C/compression/gzip/columns/{COLS}/")
         try:
-            rows = csv.DictReader(io.StringIO(get(url).decode("utf-8", "replace")))
+            txt = get(url).decode("utf-8-sig", "replace")
+            first = txt.split("\n", 1)[0]
+            rows = csv.DictReader(io.StringIO(txt), delimiter="\t" if first.count("\t") > first.count(",") else ",")
         except Exception as ex:
             print("feed failed:", f.get("Advertiser Name"), ex); continue
         n = 0
-        for r in rows:
+        for r in map(google_to_awin, rows):
             if n >= MAX_PER_FEED:
                 break
             if (r.get("currency") or r.get("search_price_currency") or CUR[rg]).upper() != CUR[rg] or r.get("in_stock") in ("0", "no", "false"):
