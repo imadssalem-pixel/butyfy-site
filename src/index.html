@@ -386,6 +386,14 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       if (state.sort === 'stores') return b.offers.length - a.offers.length;
       return a.priced ? a.low - b.low : 0;
     });
+    // Emad 2026-12-10: variety first. Each brand's best seller comes before any brand repeats:
+    // round 1 = one product per brand (in best-selling order), then round 2, and so on.
+    function spread(list) {
+      var seen = {}, rounds = [];
+      list.forEach(function (r) { var b = (r.p.brand || '').toLowerCase(), n = seen[b] = (seen[b] || 0) + 1; (rounds[n - 1] = rounds[n - 1] || []).push(r); });
+      return [].concat.apply([], rounds);
+    }
+    var base = rows; if (state.sort === 'pop' && !state.brand && !q) rows = spread(rows);
     var PAGE = 15; // 3 rows of 5
     function section(title, list, catKey) {
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
@@ -410,7 +418,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     if (state.cat === 'all' && !q && !state.brand && state.sort === 'pop') {
       // Home: one best-selling section per category, 3 rows each, with an ad between sections.
       CATORDER.forEach(function (k, i) {
-        var list = rows.filter(function (r) { return inCat(r.p, k); }); if (!list.length) return;
+        var list = spread(base.filter(function (r) { return inCat(r.p, k); })); if (!list.length) return;
         g.appendChild(section(F('Best-selling {v}', CATS[k]), list, k));
       });
     } else {
