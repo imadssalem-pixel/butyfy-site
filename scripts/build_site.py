@@ -262,11 +262,14 @@ def main():
                     + "</head>\n<body>\n" + static + script + "\n</body>\n</html>\n")
         extra_urls.append(f"{SITE}/{lang}/")
 
+    STORE_RANK = ["Celixi", "Amazon", "Amazon.ae", "Amazon.sa", "Amazon.eg", "eBay", "Walmart", "Walmart.ca", "Target", "Sephora", "Ulta", "Lookfantastic", "Cult Beauty",
+                  "Boots", "Superdrug", "Notino", "Douglas", "noon", "Jumia", "Miswag", "iHerb"]
+    store_rank = lambda s: STORE_RANK.index(s) if s in STORE_RANK else 99
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
         sections, offers_ld = [], []
         for rg, (rname, cur, _) in REGIONS.items():
-            offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0))
+            offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0, store_rank(o["source"])))[:5]  # Emad: 5 cheapest only
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]

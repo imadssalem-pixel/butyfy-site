@@ -252,7 +252,9 @@ footer a { color: var(--muted); }
   function go(cat, sub, brand) { state.cat = cat || 'all'; state.sub = sub || ''; state.brand = brand || ''; closeMega(); chips(); grid(); var d = $('deals'); if (d) window.scrollTo({ top: Math.max(0, d.offsetTop - 70) }); }
   try { var r = localStorage.getItem('butyfy-region'); if (r && CUR[r]) state.region = r; } catch (e) {}
   var data = null, $ = function (id) { return document.getElementById(id); };
-  function money(n) { var c = CUR[state.region]; try { return new Intl.NumberFormat(c[1], { style: 'currency', currency: c[0] }).format(n); } catch (e) { return c[0] + ' ' + n; } }
+var STORE_RANK = ['Celixi','Amazon','Amazon.ae','Amazon.sa','Amazon.eg','eBay','Walmart','Walmart.ca','Target','Sephora','Ulta','Lookfantastic','Cult Beauty','Boots','Superdrug','Notino','Douglas','noon','Jumia','Miswag','iHerb'];
+function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }
+function money(n) { var c = CUR[state.region]; try { return new Intl.NumberFormat(c[1], { style: 'currency', currency: c[0] }).format(n); } catch (e) { return c[0] + ' ' + n; } }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var BOTTLE = '<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="5" rx="1"></rect><path d="M7 7h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"></path></svg>';
 
@@ -364,7 +366,9 @@ footer a { color: var(--muted); }
     var q = state.q.trim().toLowerCase();
     var rows = data.products.map(function (p) {
       var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
-      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
+      // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
+      // without a price follow in STORE_RANK order (bigger and earning stores first).
+      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
       var priced = offers.filter(function (x) { return x.price != null; });
       var low = priced.length ? priced[0].price : 0;
       return { p: p, offers: offers, priced: priced.length > 0, low: low, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0 };
