@@ -97,6 +97,9 @@ h1 em { font-style: normal; color: var(--accent); }
 .pic.has-img { background: #FFFFFF; }
 .pic img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
 .pic span { font-size: 12px; color: var(--muted); }
+.pic.logo { font-size: 42px; font-weight: 800; }
+.pic.logo img { width: 72px; height: 72px; padding: 0; border-radius: 14px; }
+.grid.list .pic.logo img { width: 100%; height: 100%; }
 .spon { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--tint); color: var(--accent); }
 .stars { font-size: 12px; color: var(--accent); font-weight: 600; }
 .brand { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -331,7 +334,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var mb = $('mbrands'); mb.innerHTML = ''; topBrands(cat, 8).forEach(function (b) { mb.appendChild(brandTile(b[0], function () { go(cat, '', b[0]); })); });
   }
   // List view until real product photos exist; switches back to photo cards automatically once any product has an image.
-  var LIST = true;
+  var LIST = false;
   // Sizes in both units: "16 oz" -> "16 oz (473 ml)", "200 ml" -> "200 ml (6.8 oz)"
   function sizes(n) {
     return n.replace(/(?<![\d.,(])(\d+(?:[.,]\d+)?)\s*(fl\.?\s*oz|oz|ml)\b(?!\s*\()/gi, function (m, v, u) {
@@ -343,8 +346,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
     if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.src = r.p.image; if (r.p.image_large) img.srcset = r.p.image + ' 1x, ' + r.p.image_large + ' 2x'; img.alt = r.p.name; img.loading = 'lazy'; pic.appendChild(img); }
-    else if (LIST) { var L = (data && data.logos) || {}; if (L[r.p.brand]) { pic.className += ' has-img'; var li0 = el('img'); li0.src = L[r.p.brand]; li0.alt = ''; li0.loading = 'lazy'; li0.onerror = function () { this.replaceWith(document.createTextNode(r.p.brand.charAt(0).toUpperCase())); }; pic.appendChild(li0); } else pic.textContent = r.p.brand.charAt(0).toUpperCase(); }
-    else { pic.innerHTML = BOTTLE; pic.appendChild(el('span', null, T('Photo coming soon'))); }
+    else { pic.className += ' logo'; var L = (data && data.logos) || {}; if (L[r.p.brand]) { pic.className += ' has-img'; var li0 = el('img'); li0.src = L[r.p.brand]; li0.alt = ''; li0.loading = 'lazy'; li0.onerror = function () { this.replaceWith(document.createTextNode(r.p.brand.charAt(0).toUpperCase())); }; pic.appendChild(li0); } else pic.textContent = r.p.brand.charAt(0).toUpperCase(); }
     c.appendChild(pic); var info = el('div', 'info'); c.appendChild(info);
     if (r.p.sponsored) info.appendChild(el('span', 'spon', r.p.sponsored));
     var bl = el('div', 'brand', r.p.brand); bl.appendChild(el('span', 'cat-tag', ' · ' + (CATS[r.p.cat] || ''))); info.appendChild(bl);
@@ -470,7 +472,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     });
   }
   fetch('/data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { expand(d); data = d; LIST = d.products.filter(function (p) { return p.image; }).length < d.products.length / 2; /* list rows until most products have photos */ SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
+    .then(function (d) { expand(d); data = d; LIST = false; /* Emad 2026-12-10: photo cards; products without a photo show their brand logo */ SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
     .catch(function () { $('empty').textContent = T('Could not load the product list. Refresh the page to try again.'); $('empty').hidden = false; });
 })();
 </script>

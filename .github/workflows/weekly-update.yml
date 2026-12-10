@@ -28,7 +28,13 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID || '5339273047' }}
-        run: python scripts/ebay_enrich.py
+          EBAY_MODE: ${{ github.event_name == 'push' && 'cache' || 'live' }}
+        run: |
+          python scripts/ebay_enrich.py
+          if [ "$EBAY_MODE" = live ] && [ -f data/ebay.json ]; then
+            git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ebay.json && git commit -m "eBay results [skip ci]" && git pull --rebase -X theirs origin main && git push || true
+          fi
       - name: Add Awin store prices, photos and products (joined stores only)
         env:
           AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}

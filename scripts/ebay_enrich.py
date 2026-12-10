@@ -31,7 +31,32 @@ def search(tok, q, campaign):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("itemSummaries", [])
 
+CACHE = "data/ebay.json"  # product id -> {"price", "url", "image", "image_large"}; saved by live runs
+
+def apply(data, cache):
+    added = photos = 0
+    for p in data["products"]:
+        c = cache.get(p["id"])
+        if not c:
+            continue
+        us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
+        us.append({"source": "eBay", "price": c["price"], "url": c["url"]})
+        p["offers"]["US"] = us; added += 1
+        if c.get("image_large"):
+            p["image_large"] = c["image_large"]
+        if c.get("image") and not p.get("image"):
+            p["image"] = c["image"]; photos += 1
+    return added, photos
+
 def main():
+    # Push builds reuse the last live run's results, so eBay's daily search quota is only
+    # spent by the scheduled (every 2 days) and manual runs.
+    if os.environ.get("EBAY_MODE") == "cache":
+        cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+        data = json.load(open("data/products.json", encoding="utf-8"))
+        a, ph = apply(data, cache)
+        json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"eBay (cached): {a} offers, {ph} photos"); return
     cid, secret = os.environ.get("EBAY_CLIENT_ID"), os.environ.get("EBAY_CLIENT_SECRET")
     if not (cid and secret):
         print("No eBay keys set, skipping"); return
@@ -42,9 +67,12 @@ def main():
     except Exception as ex:  # bad or disabled keys must not stop the site build
         print("eBay token failed (keys wrong, or keyset disabled until eBay approves the "
               "account-deletion exemption):", ex); return
-    limit = int(os.environ.get("EBAY_MAX_CALLS", "4500"))  # Browse API default quota: 5,000 calls/day
+    limit = int(os.environ.get("EBAY_MAX_CALLS", "4500"))
+    cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+    # search the products we have not checked yet first, then refresh the oldest
+    todo = sorted(data["products"], key=lambda p: p["id"] in cache)
     added = photos = calls = fails = 0
-    for p in data["products"]:
+    for p in todo:
         if calls >= limit:
             print(f"Stopped at {limit} searches (daily quota)"); break
         calls += 1
@@ -61,20 +89,17 @@ def main():
         if not good:
             continue
         best = min(good, key=lambda i: float(i["price"]["value"]))
-        url = best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")
-        us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
-        us.append({"source": "eBay", "price": round(float(best["price"]["value"]), 2), "url": url})
-        p["offers"]["US"] = us
-        added += 1
+        c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")}
         img = (best.get("image") or {}).get("imageUrl")
         if img:
-            img = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
-            p["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
-        if img and not p.get("image"):
-            p["image"] = img; photos += 1
+            c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
+            c["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
+        cache[p["id"]] = c
         time.sleep(0.2)
+    json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    added, photos = apply(data, cache)
     json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"eBay: {added} offers, {photos} photos")
+    print(f"eBay: {added} offers, {photos} photos ({calls} searches)")
 
 if __name__ == "__main__":
     main()
