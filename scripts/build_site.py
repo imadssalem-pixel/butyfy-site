@@ -214,8 +214,8 @@ def main():
             (p.get("offers") or {}).pop(rg, None)
     prods = data["products"]
     # Openly licensed photos (Open Beauty Facts, CC BY-SA) found by scripts/find_photos.py
-    # Open Beauty Facts photos switched off 2026-12-06 (owner's choice). Set USE_OBF_PHOTOS=1 to bring them back.
-    photos = (json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") and os.environ.get("USE_OBF_PHOTOS") == "1" else {})
+    # Open Beauty Facts photos: off 2026-12-06, back ON 2026-12-10 (Emad). Store photos (eBay/Awin) win; set USE_OBF_PHOTOS=0 to switch off.
+    photos = (json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") and os.environ.get("USE_OBF_PHOTOS", "1") == "1" else {})
     for p in prods:
         if not p.get("image") and p["id"] in photos:
             p["image"] = photos[p["id"]]["image"]; p["image_credit"] = photos[p["id"]]["source"]
