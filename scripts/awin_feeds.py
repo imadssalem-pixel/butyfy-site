@@ -16,8 +16,8 @@ KEY = os.environ.get("AWIN_FEED_KEY", "").strip()
 _m = re.search(r"[0-9a-fA-F]{32}", KEY)  # accept the bare key or the whole feed-list link
 KEY = _m.group(0) if _m else KEY
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
-MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "6000"))
-MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "4000"))
+MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "40000"))
+MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "20000"))
 COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock"
 # Awin primary region -> Butyfy region, and the currency the region shows
 REGION = {"GB": "UK", "UK": "UK", "US": "US", "CA": "CA", "DE": "DE", "FR": "FR", "ES": "ES", "IT": "IT", "NL": "NL", "IE": "IE",
