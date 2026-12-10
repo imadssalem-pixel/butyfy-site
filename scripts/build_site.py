@@ -75,6 +75,11 @@ def head(title, desc, path, extra="", lang="en", alts=None):
 # Languages: English is the main site; French and Spanish live under /fr/ and /es/ (data/i18n.json + pages/<lang>/*.md).
 TOPBAR = '<div class="topbar" style="background:var(--accent,#C42563);color:#fff;text-align:center;font-size:14px;font-weight:600;line-height:1.35;padding:8px 12px;min-height:36px;box-sizing:border-box">We help you find your products at the best price across all platforms.</div>'
 I18N = json.load(open("data/i18n.json", encoding="utf-8")) if os.path.exists("data/i18n.json") else {}
+# Emad 2026-12-10: Arabic site paused (files kept in pages/ar and data/i18n.json). Old /ar/ URLs redirect
+# to English. Set PAUSED_LANGS="" to bring it back.
+PAUSED_LANGS = {l for l in os.environ.get("PAUSED_LANGS", "ar").split(",") if l}
+for _l in PAUSED_LANGS:
+    I18N.pop(_l, None)
 LANG_NAMES = {"en": "EN", "fr": "FR", "es": "ES", "de": "DE", "ar": "عربي"}
 
 def lpath(lang, path):
@@ -249,7 +254,7 @@ def main():
     body_out = body_out.replace('<script>', '<script>window.BUTYFY_ADS=' + json.dumps({"client": ADSENSE_CLIENT, "feed": (ADS.get("feed") or ADS.get("default") or "").strip()}) + ';</script>\n<script>', 1)
     org = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE + "/#website", "name": "Butyfy", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"},
-         "inLanguage": ["en", "fr", "es", "de", "ar"]},
+         "inLanguage": ["en"] + list(I18N)},
         {"@type": "Organization", "@id": SITE + "/#org", "name": "Butyfy", "url": SITE + "/", "logo": SITE + "/icon-512.png",
          "description": "Butyfy compares beauty product prices across online stores so shoppers find the best price.",
          "sameAs": ["https://www.pinterest.com/butyfyeg/"]}]}
@@ -489,6 +494,16 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
     if ADSENSE_CLIENT:
         with open("dist/ads.txt", "w") as f:
             f.write(f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+    for l in PAUSED_LANGS:  # redirect stubs so indexed /ar/ pages send people to the English page
+        d = f"pages/{l}"
+        slugs = [""] + ([f[:-3] for f in os.listdir(d) if f.endswith(".md")] if os.path.isdir(d) else [])
+        os.makedirs(f"dist/{l}", exist_ok=True)
+        for sl in slugs:
+            to = "/" if not sl else f"/{sl}.html"
+            with open(f"dist/{l}/{sl or 'index'}.html", "w", encoding="utf-8") as f:
+                f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Butyfy</title>'
+                        f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to}">'
+                        f'<meta http-equiv="refresh" content="0; url={to}"></head><body><a href="{to}">Butyfy</a></body></html>')
     print(f"Built {len(prods)} product pages into dist/")
 
 if __name__ == "__main__":
