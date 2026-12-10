@@ -95,7 +95,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pic { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 10px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: var(--accent); }
 .pic.has-img { background: #FFFFFF; }
-.pic img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
+.pic img { width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; }
 .pic span { font-size: 12px; color: var(--muted); }
 .pic.logo { font-size: 42px; font-weight: 800; }
 .pic.logo img { width: 72px; height: 72px; padding: 0; border-radius: 14px; }
@@ -107,7 +107,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .card h2 a { color: var(--ink); text-decoration: none; }
 .card h2 a:hover { text-decoration: underline; }
 .from { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.from strong { font-size: 17px; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+.from strong { font-size: 17px; font-variant-numeric: tabular-nums; font-family: var(--font-display); color: var(--best); }
 .from span { color: var(--muted); font-size: 12px; }
 .save { font-size: 11px; font-weight: 700; color: var(--best); }
 .offers { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -357,9 +357,9 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     if (r.saving > 0.005) info.appendChild(el('div', 'save', F('Save {v} vs. other stores', money(r.saving))));
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
-      var li = el('li'); if (i === 0 && r.priced && r.offers.length > 1 && o.price != null) li.className = 'best';
+      var li = el('li'); if (i === 0 && r.priced && o.price != null) li.className = 'best';
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? T('Buy ') : T('See price of ')) + r.p.name + T(' at ') + o.source);
-      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.className === 'best' ? T(' · Cheapest') : '') : T('See price')));
+      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.className === 'best' && r.offers.filter(function (x) { return x.price != null; }).length > 1 ? T(' · Cheapest') : '') : T('See price')));
       li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul);
@@ -393,10 +393,10 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     function spread(list) {
       var seen = {}, rounds = [];
       list.forEach(function (r) { var b = (r.p.brand || '').toLowerCase(), n = seen[b] = (seen[b] || 0) + 1; (rounds[n - 1] = rounds[n - 1] || []).push(r); });
-      var out = [].concat.apply([], rounds), ci = -1;
-      // Emad rule: Celixi's best product sits 5th in every list it belongs to.
-      for (var i = 0; i < out.length; i++) if ((out[i].p.brand || '') === 'Celixi') { ci = i; break; }
-      if (ci > 4 || (ci >= 0 && ci < 4 && out.length > 4)) { var c = out.splice(ci, 1)[0]; out.splice(4, 0, c); }
+      var out = [].concat.apply([], rounds);
+      // Emad rule: every Celixi product in a list sits together from the 3rd place on (3rd, 4th, 5th...).
+      var cx = out.filter(function (r) { return r.p.brand === 'Celixi'; });
+      if (cx.length && out.length > 2) { out = out.filter(function (r) { return r.p.brand !== 'Celixi'; }); Array.prototype.splice.apply(out, [2, 0].concat(cx)); }
       return out;
     }
     var base = rows; if (state.sort === 'pop' && !state.brand && !q) rows = spread(rows);
