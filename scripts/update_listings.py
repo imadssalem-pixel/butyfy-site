@@ -35,7 +35,7 @@ def merged_rows(sources):
             rows[key] = row
     return list(rows.values())
 
-REGIONS = ("US", "UK", "EU", "CA", "EG", "SA", "AE", "IQ")
+REGIONS = ("US", "UK", "DE", "FR", "ES", "IT", "NL", "IE", "EU", "CA", "EG", "SA", "AE", "IQ")
 
 def main():
     sources = sys.argv[1:] or [os.environ.get("SHEET_CSV_URL")]

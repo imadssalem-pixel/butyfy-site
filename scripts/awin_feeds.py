@@ -1,0 +1,116 @@
+"""Add prices, links and photos from Awin product feeds to data/products.json.
+
+Needs AWIN_FEED_KEY: the API key from Awin › Toolbox › Create-a-Feed (a GitHub secret).
+Only stores Butyfy has JOINED on Awin have feeds; others are skipped until they approve.
+
+For each joined feed in a region we show (UK, EU, US, CA):
+  * a product we already list (same brand + same name words) gets a priced offer from that store
+    with the store's tracked Awin link, and the feed photo if it has none;
+  * other beauty products become new products (up to AWIN_MAX_NEW in total), so the
+    site grows with every store that approves us.
+Product text from feeds (names, brands, categories) is used as-is; descriptions are not copied.
+"""
+import csv, gzip, io, json, os, re, sys, urllib.request
+
+KEY = os.environ.get("AWIN_FEED_KEY", "").strip()
+MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "6000"))
+MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "4000"))
+COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock"
+# Awin primary region -> Butyfy region, and the currency the region shows
+REGION = {"GB": "UK", "UK": "UK", "US": "US", "CA": "CA", "DE": "DE", "FR": "FR", "ES": "ES", "IT": "IT", "NL": "NL", "IE": "IE",
+          **{c: "EU" for c in "AT BE PT FI LU GR SK SI LV LT EE MT CY".split()}}
+CUR = {"UK": "GBP", "US": "USD", "CA": "CAD", **{r: "EUR" for r in ("DE", "FR", "ES", "IT", "NL", "IE", "EU")}}
+CATS = [("frag", r"fragrance|perfume|parfum|eau de|cologne|aftershave"),
+        ("hair", r"hair|shampoo|conditioner|styling"),
+        ("makeup", r"make-?up|mascara|lipstick|lip gloss|foundation|concealer|eyeshadow|eyeliner|blush|bronzer|primer|brow|nail"),
+        ("body", r"body|bath|shower|deodorant|hand cream|sun ?care|suncream|spf|tanning"),
+        ("skin", r"skin|face|serum|moistur|cleanser|toner|mask|eye cream|retinol|cream"),
+        ("acc", r"brush|sponge|tool|accessor|mirror|tweezer")]
+SKIP = re.compile(r"supplement|vitamin|protein|gift card|voucher|cbd|condom|lubric", re.I)
+
+def norm(s):
+    return " ".join(re.findall(r"[a-z0-9]+", (s or "").lower()))
+
+def store_name(m):
+    m = re.sub(r"\s*[\(\[].*?[\)\]]", "", m or "")
+    m = re.sub(r"\s+(UK|US|USA|CA|FR|DE|DACH|NL|IE|IT|ES|PL|PT|EU|EUROPE.*|International|Global|Rest of Europe)$", "", m.strip(), flags=re.I)
+    return m.title() if m.isupper() else m
+
+def cat_of(*texts):
+    t = " ".join(texts).lower()
+    for c, rx in CATS:
+        if re.search(rx, t):
+            return c
+    return None
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "butyfy-feeds/1.0"}), timeout=120) as r:
+        data = r.read()
+    return gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
+
+def main():
+    if not KEY:
+        print("No AWIN_FEED_KEY set, skipping Awin feeds"); return
+    try:
+        feeds = list(csv.DictReader(io.StringIO(get(f"https://productdata.awin.com/datafeed/list/apikey/{KEY}").decode("utf-8", "replace"))))
+    except Exception as ex:
+        print("Awin feed list failed:", ex); return
+    joined = [f for f in feeds if (f.get("Membership Status") or "").lower() in ("active", "joined")
+              and REGION.get((f.get("Primary Region") or "").upper())]
+    print(f"Awin: {len(feeds)} feeds listed, {len(joined)} joined in our regions")
+    data = json.load(open("data/products.json", encoding="utf-8"))
+    by_key = {}
+    for p in data["products"]:
+        by_key.setdefault(norm(p["brand"]) + "|" + norm(p["name"]), p)
+    new, matched, added_new, photos = {}, 0, 0, 0
+    for f in joined:
+        rg = REGION[(f["Primary Region"] or "").upper()]
+        url = (f"https://productdata.awin.com/datafeed/download/apikey/{KEY}/fid/{f['Feed ID']}"
+               f"/format/csv/delimiter/%2C/compression/gzip/columns/{COLS}/")
+        try:
+            rows = csv.DictReader(io.StringIO(get(url).decode("utf-8", "replace")))
+        except Exception as ex:
+            print("feed failed:", f.get("Advertiser Name"), ex); continue
+        n = 0
+        for r in rows:
+            if n >= MAX_PER_FEED:
+                break
+            if (r.get("currency") or "").upper() != CUR[rg] or r.get("in_stock") in ("0", "no", "false"):
+                continue
+            name, brand = (r.get("product_name") or "").strip(), (r.get("brand_name") or "").strip()
+            try:
+                price = round(float(r.get("search_price") or 0), 2)
+            except ValueError:
+                continue
+            if not (name and brand and price > 0 and r.get("aw_deep_link")) or SKIP.search(name + " " + (r.get("category_name") or "")):
+                continue
+            n += 1
+            src = store_name(r.get("merchant_name") or f.get("Advertiser Name"))
+            offer = {"source": src, "price": price, "url": r["aw_deep_link"]}
+            img = r.get("merchant_image_url") or r.get("aw_image_url") or None
+            nm = re.sub(r"^" + re.escape(brand) + r"\s*[-:]?\s*", "", name, flags=re.I) or name
+            k = norm(brand) + "|" + norm(nm)
+            p = by_key.get(k)
+            if p is None:
+                if added_new >= MAX_NEW:
+                    continue
+                c = cat_of(r.get("category_name") or "", r.get("merchant_category") or "", name)
+                if not c:
+                    continue
+                pid = re.sub(r"[^a-z0-9]+", "-", f"{brand} {nm}".lower()).strip("-")[:90]
+                p = {"id": pid, "cat": c, "brand": brand, "name": nm, "image": None, "offers": {}, "rank": 9999}
+                by_key[k] = p; new[pid] = p; added_new += 1
+            else:
+                matched += 1
+            lst = [o for o in p["offers"].setdefault(rg, []) if o.get("source") != src]
+            lst.append(offer)
+            p["offers"][rg] = lst
+            if img and not p.get("image"):
+                p["image"] = img; photos += 1
+    ids = {p["id"] for p in data["products"]}
+    data["products"].extend(p for pid, p in new.items() if pid not in ids)
+    json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"Awin: {matched} offers on existing products, {added_new} new products, {photos} photos")
+
+if __name__ == "__main__":
+    main()

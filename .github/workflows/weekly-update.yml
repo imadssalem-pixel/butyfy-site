@@ -29,6 +29,10 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID || '5339273047' }}
         run: python scripts/ebay_enrich.py
+      - name: Add Awin store prices, photos and products (joined stores only)
+        env:
+          AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
+        run: python scripts/awin_feeds.py
       - name: Approved reviews from the review form
         run: python scripts/reviews.py
       - name: Build pages, sitemap and robots.txt

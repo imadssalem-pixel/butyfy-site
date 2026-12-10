@@ -13,7 +13,10 @@ SITE = "https://butyfy.com"
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
-REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"), "EU": ("Europe", "EUR", "€"), "CA": ("Canada", "CAD", "C$"),
+REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"),
+           "DE": ("Germany", "EUR", "€"), "FR": ("France", "EUR", "€"), "ES": ("Spain", "EUR", "€"), "IT": ("Italy", "EUR", "€"),
+           "NL": ("Netherlands", "EUR", "€"), "IE": ("Ireland", "EUR", "€"),
+           "EU": ("Other Europe", "EUR", "€"), "CA": ("Canada", "CAD", "C$"),
            "EG": ("Egypt", "EGP", "EGP "), "SA": ("Saudi Arabia", "SAR", "SAR "), "AE": ("United Arab Emirates", "AED", "AED "), "IQ": ("Iraq", "IQD", "IQD ")}
 PAUSED = {r for r in os.environ.get("PAUSED_REGIONS", "EG,SA,AE,IQ").split(",") if r}
 REGIONS_ALL = dict(REGIONS)
@@ -276,7 +279,7 @@ def main():
         extra_urls.append(f"{SITE}/{lang}/")
 
     STORE_RANK = ["Celixi", "Amazon", "Amazon.ae", "Amazon.sa", "Amazon.eg", "eBay", "Walmart", "Walmart.ca", "Target", "Sephora", "Ulta", "Lookfantastic", "Cult Beauty",
-                  "Boots", "Superdrug", "Notino", "Douglas", "noon", "Jumia", "Miswag", "iHerb"]
+                  "Boots", "Superdrug", "Notino", "Douglas", "Flaconi", "bol", "noon", "Jumia", "Miswag", "iHerb"]
     store_rank = lambda s: STORE_RANK.index(s) if s in STORE_RANK else 99
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
@@ -339,7 +342,7 @@ def main():
 <footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
-var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{}};var r=ME[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
+var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{}};var EUC={{"Europe/Berlin":"DE","Europe/Busingen":"DE","Europe/Paris":"FR","Europe/Madrid":"ES","Atlantic/Canary":"ES","Africa/Ceuta":"ES","Europe/Rome":"IT","Europe/Amsterdam":"NL","Europe/Dublin":"IE"}};var r=ME[tz]||EUC[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
 var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
 </script>
 </body>

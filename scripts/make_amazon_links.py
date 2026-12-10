@@ -43,6 +43,30 @@ EU = [
     ("Douglas", "https://www.douglas.de/de/search?q=", lambda r: r["brand"] not in US_ONLY and r["cat"] != "acc"),
     ("Lookfantastic", "https://www.lookfantastic.com/search?q=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))),
 ]
+# Europe country by country (Emad 2026-12-10). "EU" stays as "Other Europe" with the links above.
+# Lookfantastic, Notino, Douglas and Flaconi each run a separate shop per country.
+NOT_US = lambda r: r["brand"] not in US_ONLY
+LF = lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))
+EU_COUNTRIES = {
+    "DE": [("Notino", "https://www.notino.de/search.asp?exps=", NOT_US),
+           ("Douglas", "https://www.douglas.de/de/search?q=", lambda r: NOT_US(r) and r["cat"] != "acc"),
+           ("Flaconi", "https://www.flaconi.de/search/?q=", lambda r: NOT_US(r) and r["cat"] in ("frag", "skin", "makeup", "hair")),
+           ("Lookfantastic", "https://www.lookfantastic.de/search?q=", LF)],
+    "FR": [("Notino", "https://www.notino.fr/search.asp?exps=", NOT_US),
+           ("Lookfantastic", "https://www.lookfantastic.fr/search?q=", LF)],
+    "ES": [("Notino", "https://www.notino.es/search.asp?exps=", NOT_US),
+           ("Douglas", "https://www.douglas.es/es/search?q=", lambda r: NOT_US(r) and r["cat"] != "acc"),
+           ("Lookfantastic", "https://www.lookfantastic.es/search?q=", LF)],
+    "IT": [("Notino", "https://www.notino.it/search.asp?exps=", NOT_US),
+           ("Douglas", "https://www.douglas.it/it/search?q=", lambda r: NOT_US(r) and r["cat"] != "acc"),
+           ("Lookfantastic", "https://www.lookfantastic.it/search?q=", LF)],
+    "NL": [("Notino", "https://www.notino.nl/search.asp?exps=", NOT_US),
+           ("Douglas", "https://www.douglas.nl/nl/search?q=", lambda r: NOT_US(r) and r["cat"] != "acc"),
+           ("bol", "https://www.bol.com/nl/nl/s/?searchtext=", NOT_US),
+           ("Lookfantastic", "https://www.lookfantastic.nl/search?q=", LF)],
+    "IE": [("Boots", "https://www.boots.ie/sitesearch?searchTerm=", lambda r: NOT_US(r) and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] in ("frag", "acc"))),
+           ("Lookfantastic", "https://www.lookfantastic.ie/search?q=", LF)],
+}
 # Middle East: Amazon's local stores (own Associates programmes, sign-up needed per country), noon, Jumia (Egypt),
 # Miswag (Iraq) and iHerb, which ships to all four. Plain search links until each programme approves Butyfy.
 ME = {
@@ -89,10 +113,10 @@ def main(src, out):
                     n += 1
             # Amazon "Global Earning": the US tag (butyfy-20) also pays when shoppers in the UK, Canada and EU
             # countries click an amazon.com link; Amazon sends them to their local store.
-            for country in ("UK", "EU", "CA"):
+            for country in ("UK", "EU", "CA") + tuple(EU_COUNTRIES):
                 w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,
                             "source": "Amazon", "price": "", "url": f"https://www.amazon.com/s?k={q}&tag={TAG}", "image": "", "rank": r.get("rank", "")})
-            for country, stores in (("EU", EU), ("CA", CA)) + tuple(ME.items()):
+            for country, stores in (("EU", EU), ("CA", CA)) + tuple(EU_COUNTRIES.items()) + tuple(ME.items()):
                 for source, prefix, ok in stores:
                     if ok(r):
                         w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,

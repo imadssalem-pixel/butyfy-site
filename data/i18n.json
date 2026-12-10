@@ -182,10 +182,6 @@
     ">Royaume-Uni (GBP)<"
    ],
    [
-    ">Europe (EUR)<",
-    ">Europe (EUR)<"
-   ],
-   [
     ">Canada (CAD)<",
     ">Canada (CAD)<"
    ],
@@ -224,6 +220,34 @@
    [
     "We help you find your products at the best price across all platforms.",
     "Nous vous aidons à trouver vos produits au meilleur prix sur toutes les plateformes."
+   ],
+   [
+    ">Germany (EUR)<",
+    ">Allemagne (EUR)<"
+   ],
+   [
+    ">France (EUR)<",
+    ">France (EUR)<"
+   ],
+   [
+    ">Spain (EUR)<",
+    ">Espagne (EUR)<"
+   ],
+   [
+    ">Italy (EUR)<",
+    ">Italie (EUR)<"
+   ],
+   [
+    ">Netherlands (EUR)<",
+    ">Pays-Bas (EUR)<"
+   ],
+   [
+    ">Ireland (EUR)<",
+    ">Irlande (EUR)<"
+   ],
+   [
+    ">Other Europe (EUR)<",
+    ">Autres pays d'Europe (EUR)<"
    ]
   ]
  },
@@ -410,10 +434,6 @@
     ">Reino Unido (GBP)<"
    ],
    [
-    ">Europe (EUR)<",
-    ">Europa (EUR)<"
-   ],
-   [
     ">Canada (CAD)<",
     ">Canadá (CAD)<"
    ],
@@ -452,6 +472,34 @@
    [
     "We help you find your products at the best price across all platforms.",
     "Te ayudamos a encontrar tus productos al mejor precio en todas las plataformas."
+   ],
+   [
+    ">Germany (EUR)<",
+    ">Alemania (EUR)<"
+   ],
+   [
+    ">France (EUR)<",
+    ">Francia (EUR)<"
+   ],
+   [
+    ">Spain (EUR)<",
+    ">España (EUR)<"
+   ],
+   [
+    ">Italy (EUR)<",
+    ">Italia (EUR)<"
+   ],
+   [
+    ">Netherlands (EUR)<",
+    ">Países Bajos (EUR)<"
+   ],
+   [
+    ">Ireland (EUR)<",
+    ">Irlanda (EUR)<"
+   ],
+   [
+    ">Other Europe (EUR)<",
+    ">Resto de Europa (EUR)<"
    ]
   ]
  },
@@ -638,10 +686,6 @@
     ">Vereinigtes Königreich (GBP)<"
    ],
    [
-    ">Europe (EUR)<",
-    ">Europa (EUR)<"
-   ],
-   [
     ">Canada (CAD)<",
     ">Kanada (CAD)<"
    ],
@@ -680,6 +724,34 @@
    [
     "We help you find your products at the best price across all platforms.",
     "Wir helfen dir, deine Produkte zum besten Preis auf allen Plattformen zu finden."
+   ],
+   [
+    ">Germany (EUR)<",
+    ">Deutschland (EUR)<"
+   ],
+   [
+    ">France (EUR)<",
+    ">Frankreich (EUR)<"
+   ],
+   [
+    ">Spain (EUR)<",
+    ">Spanien (EUR)<"
+   ],
+   [
+    ">Italy (EUR)<",
+    ">Italien (EUR)<"
+   ],
+   [
+    ">Netherlands (EUR)<",
+    ">Niederlande (EUR)<"
+   ],
+   [
+    ">Ireland (EUR)<",
+    ">Irland (EUR)<"
+   ],
+   [
+    ">Other Europe (EUR)<",
+    ">Übriges Europa (EUR)<"
    ]
   ]
  },
@@ -867,10 +939,6 @@
     ">المملكة المتحدة (GBP)<"
    ],
    [
-    ">Europe (EUR)<",
-    ">أوروبا (EUR)<"
-   ],
-   [
     ">Canada (CAD)<",
     ">كندا (CAD)<"
    ],
@@ -909,6 +977,34 @@
    [
     "We help you find your products at the best price across all platforms.",
     "نساعدك في العثور على منتجاتك بأفضل سعر عبر جميع المنصات."
+   ],
+   [
+    ">Germany (EUR)<",
+    ">ألمانيا (EUR)<"
+   ],
+   [
+    ">France (EUR)<",
+    ">فرنسا (EUR)<"
+   ],
+   [
+    ">Spain (EUR)<",
+    ">إسبانيا (EUR)<"
+   ],
+   [
+    ">Italy (EUR)<",
+    ">إيطاليا (EUR)<"
+   ],
+   [
+    ">Netherlands (EUR)<",
+    ">هولندا (EUR)<"
+   ],
+   [
+    ">Ireland (EUR)<",
+    ">أيرلندا (EUR)<"
+   ],
+   [
+    ">Other Europe (EUR)<",
+    ">باقي أوروبا (EUR)<"
    ]
   ]
  }

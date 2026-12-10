@@ -219,7 +219,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="region">
         <label for="region">Prices shown for</label>
-        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="CA">Canada (CAD)</option><!-- paused 2026-12-10 (Emad): <option value="EG">Egypt (EGP)</option><option value="SA">Saudi Arabia (SAR)</option><option value="AE">United Arab Emirates (AED)</option><option value="IQ">Iraq (IQD)</option> --></select>
+        <select id="region"><option value="US">United States (USD)</option><option value="UK">United Kingdom (GBP)</option><option value="DE">Germany (EUR)</option><option value="FR">France (EUR)</option><option value="ES">Spain (EUR)</option><option value="IT">Italy (EUR)</option><option value="NL">Netherlands (EUR)</option><option value="IE">Ireland (EUR)</option><option value="EU">Other Europe (EUR)</option><option value="CA">Canada (CAD)</option><!-- paused 2026-12-10 (Emad): <option value="EG">Egypt (EGP)</option><option value="SA">Saudi Arabia (SAR)</option><option value="AE">United Arab Emirates (AED)</option><option value="IQ">Iraq (IQD)</option> --></select>
       </div>
       <span>We help you find your products at the best price across all platforms.</span>
       <nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="guides.html">Guides</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="privacy.html">Privacy &amp; cookies</a></nav>
@@ -237,11 +237,12 @@ footer a { color: var(--muted); }
   var COLS = { trending: 1, kbeauty: 1, men: 1, gifts: 1 };
   function inCat(p, c) { return c === 'all' || (COLS[c] ? (p.cols || []).indexOf(c) !== -1 : p.cat === c); }
   var CATORDER = ['skin', 'kbeauty', 'makeup', 'hair', 'frag', 'body', 'acc'];
-  var CUR = { US: ['USD', 'en-US'], UK: ['GBP', 'en-GB'], EU: ['EUR', 'de-DE'], CA: ['CAD', 'en-CA'], EG: ['EGP', 'en-EG'], SA: ['SAR', 'en-SA'], AE: ['AED', 'en-AE'], IQ: ['IQD', 'en-IQ'] };
+  var CUR = { US: ['USD', 'en-US'], UK: ['GBP', 'en-GB'], DE: ['EUR', 'de-DE'], FR: ['EUR', 'fr-FR'], ES: ['EUR', 'es-ES'], IT: ['EUR', 'it-IT'], NL: ['EUR', 'nl-NL'], IE: ['EUR', 'en-IE'], EU: ['EUR', 'de-DE'], CA: ['CAD', 'en-CA'], EG: ['EGP', 'en-EG'], SA: ['SAR', 'en-SA'], AE: ['AED', 'en-AE'], IQ: ['IQD', 'en-IQ'] };
   var PAUSED = { EG: 1, SA: 1, AE: 1, IQ: 1 }; // Middle East paused 2026-12-10 (Emad); remove to bring back
   function detectRegion() {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var ME = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Baghdad': 'IQ' }; if (ME[tz] && !PAUSED[ME[tz]]) return ME[tz];
+    var EUC = { 'Europe/Berlin': 'DE', 'Europe/Busingen': 'DE', 'Europe/Paris': 'FR', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/Rome': 'IT', 'Europe/Amsterdam': 'NL', 'Europe/Dublin': 'IE' }; if (EUC[tz]) return EUC[tz];
     if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'UK';
     if (tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores') return 'EU';
     if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz)) return 'CA';
@@ -253,7 +254,7 @@ footer a { color: var(--muted); }
   function go(cat, sub, brand) { state.cat = cat || 'all'; state.sub = sub || ''; state.brand = brand || ''; closeMega(); chips(); grid(); var d = $('deals'); if (d) window.scrollTo({ top: Math.max(0, d.offsetTop - 70) }); }
   try { var r = localStorage.getItem('butyfy-region'); if (r && CUR[r] && !PAUSED[r]) state.region = r; } catch (e) {}
   var data = null, $ = function (id) { return document.getElementById(id); };
-var STORE_RANK = ['Celixi','Amazon','Amazon.ae','Amazon.sa','Amazon.eg','eBay','Walmart','Walmart.ca','Target','Sephora','Ulta','Lookfantastic','Cult Beauty','Boots','Superdrug','Notino','Douglas','noon','Jumia','Miswag','iHerb'];
+var STORE_RANK = ['Celixi','Amazon','Amazon.ae','Amazon.sa','Amazon.eg','eBay','Walmart','Walmart.ca','Target','Sephora','Ulta','Lookfantastic','Cult Beauty','Boots','Superdrug','Notino','Douglas','Flaconi','bol','noon','Jumia','Miswag','iHerb'];
 function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }
 function money(n) { var c = CUR[state.region]; try { return new Intl.NumberFormat(c[1], { style: 'currency', currency: c[0] }).format(n); } catch (e) { return c[0] + ' ' + n; } }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
