@@ -37,13 +37,24 @@ def main():
         print("No eBay keys set, skipping"); return
     campaign = os.environ.get("EPN_CAMPAIGN_ID", "").strip()
     data = json.load(open("data/products.json", encoding="utf-8"))
-    tok = token(cid, secret)
-    added = photos = 0
+    try:
+        tok = token(cid, secret)
+    except Exception as ex:  # bad or disabled keys must not stop the site build
+        print("eBay token failed (keys wrong, or keyset disabled until eBay approves the "
+              "account-deletion exemption):", ex); return
+    limit = int(os.environ.get("EBAY_MAX_CALLS", "4500"))  # Browse API default quota: 5,000 calls/day
+    added = photos = calls = fails = 0
     for p in data["products"]:
+        if calls >= limit:
+            print(f"Stopped at {limit} searches (daily quota)"); break
+        calls += 1
         try:
             items = search(tok, f'{p["brand"]} {p["name"]}', campaign)
         except Exception as ex:  # one failed search should not stop the weekly run
-            print("search failed:", p["id"], ex); continue
+            print("search failed:", p["id"], ex); fails += 1
+            if "429" in str(ex) or fails >= 50:
+                print("Too many failures, stopping eBay step"); break
+            continue
         brand = p["brand"].lower().replace("'", "")
         good = [i for i in items if brand in i.get("title", "").lower().replace("'", "")
                 and i.get("price", {}).get("currency") == "USD"]
