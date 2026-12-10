@@ -82,6 +82,12 @@ h1 em { font-style: normal; color: var(--accent); }
 .promo span { color: var(--muted); font-size: 14px; }
 .sect { display: grid; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .sect + .sect, .ad + .sect { padding-top: 6px; }
+/* Emad 2026-12-10: category bands alternate white, then grey (10% black) */
+.sect { background: #FFFFFF; padding: 18px; border-radius: 16px; border-bottom: 0; }
+.sect.alt { background: #E6E6E6; }
+.sect.alt .card { background: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sect { background: var(--surface); } :root:not([data-theme="light"]) .sect.alt { background: #2A2940; } :root:not([data-theme="light"]) .sect.alt .card { background: var(--surface); } }
+:root[data-theme="dark"] .sect { background: var(--surface); } :root[data-theme="dark"] .sect.alt { background: #2A2940; } :root[data-theme="dark"] .sect.alt .card { background: var(--surface); }
 .sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sect-head h2 { margin: 0; font-size: 24px; }
 .sect-head button, .more { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -425,7 +431,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       // Home: one best-selling section per category, 3 rows each, with an ad between sections.
       CATORDER.forEach(function (k, i) {
         var list = spread(base.filter(function (r) { return inCat(r.p, k); })); if (!list.length) return;
-        g.appendChild(section(F('Best-selling {v}', CATS[k]), list, k));
+        var sec = section(F('Best-selling {v}', CATS[k]), list, k); if (g.querySelectorAll('section.sect').length % 2) sec.className += ' alt'; g.appendChild(sec);
       });
     } else {
       var title = q ? F('Results for “{v}”', state.q.trim()) : (state.brand ? state.brand + (state.cat !== 'all' ? ' ' + CATS[state.cat] : '') : (state.cat === 'all' ? T('All products') : (state.sort === 'pop' ? F('Best-selling {v}', T(state.sub) || CATS[state.cat]) : (T(state.sub) || CATS[state.cat]))));
