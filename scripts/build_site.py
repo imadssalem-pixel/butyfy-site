@@ -281,6 +281,49 @@ def main():
     STORE_RANK = ["Celixi", "Amazon", "Amazon.ae", "Amazon.sa", "Amazon.eg", "eBay", "Walmart", "Walmart.ca", "Target", "Sephora", "Ulta", "Lookfantastic", "Cult Beauty",
                   "Boots", "Superdrug", "Notino", "Douglas", "Flaconi", "bol", "noon", "Jumia", "Miswag", "iHerb"]
     store_rank = lambda s: STORE_RANK.index(s) if s in STORE_RANK else 99
+    # Related products (Emad 2026-12-10): other sizes of the same product, then 10 competitors
+    # (same type, other brands, best sellers first, one per brand), then more from the same brand.
+    SIZE_STRIP = re.compile(r"[,(\-–]?\s*\d+(?:[.,]\d+)?\s*(?:fl\.?\s*oz|oz|ml|g|gr|grams?|l|ct|count|pack|pcs)\b\.?\)?", re.I)
+    def base_name(n):
+        return re.sub(r"\s+", " ", SIZE_STRIP.sub(" ", n.lower())).strip(" ,-–")
+    rank_key = lambda q: (q.get("rank") or 9999, q["name"])
+    groups, by_type, by_brand = {}, {}, {}
+    for q in sorted(prods, key=rank_key):
+        groups.setdefault((q["brand"].lower(), base_name(q["name"])), []).append(q)
+        by_type.setdefault((q["cat"], q.get("sub") or ""), []).append(q)
+        by_brand.setdefault(q["brand"].lower(), []).append(q)
+    def low_price(q):
+        pr = [o["price"] for o in q["offers"].get("US", []) if o.get("price") is not None]
+        return f'<span style="color:var(--best);font-weight:700">{money(min(pr), "US")}</span>' if pr else '<span style="color:var(--muted)">See prices</span>'
+    def mini(q):
+        pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if q.get("image")
+               else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
+        return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
+                f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
+                f'<span style="font-size:12px;color:var(--muted)">{e(q["brand"])}</span><span style="font-size:13px;font-weight:600;line-height:1.25">{e(sizes(q["name"]))}</span>{low_price(q)}</a>')
+    def strip_html(title, items):
+        if not items:
+            return ""
+        return (f'<section style="margin-top:28px"><h2 class="display" style="font-size:22px;margin:0 0 12px">{e(title)}</h2>'
+                f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(mini(q) for q in items)}</div></section>')
+    def related(p):
+        same = [q for q in groups.get((p["brand"].lower(), base_name(p["name"])), []) if q["id"] != p["id"]][:8]
+        seen, comp = {p["brand"].lower()}, []
+        for q in by_type.get((p["cat"], p.get("sub") or ""), []) + by_type.get((p["cat"], ""), []):
+            if q["brand"].lower() not in seen:
+                seen.add(q["brand"].lower()); comp.append(q)
+            if len(comp) >= 10:
+                break
+        if len(comp) < 10:  # fill from the whole category
+            for q in sorted((x for x in prods if x["cat"] == p["cat"]), key=rank_key):
+                if q["brand"].lower() not in seen:
+                    seen.add(q["brand"].lower()); comp.append(q)
+                if len(comp) >= 10:
+                    break
+        skip = {q["id"] for q in same} | {p["id"]}
+        brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
+        return (strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
+                + strip_html(f"More from {p['brand']}", brand))
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
         sections, offers_ld = [], []
@@ -336,6 +379,7 @@ def main():
 {f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
+{related(p)}
 {reviews_html(p, reviews.get(p["id"]) or [])}
 
 </main>
@@ -343,7 +387,7 @@ def main():
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
 var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{}};var EUC={{"Europe/Berlin":"DE","Europe/Busingen":"DE","Europe/Paris":"FR","Europe/Madrid":"ES","Atlantic/Canary":"ES","Africa/Ceuta":"ES","Europe/Rome":"IT","Europe/Amsterdam":"NL","Europe/Dublin":"IE"}};var r=ME[tz]||EUC[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
-var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]');if(s)box.insertBefore(s,box.firstChild);}})();
+var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]')||box.querySelector('[data-region="US"]')||box.firstElementChild;if(s){{[].forEach.call(box.children,function(x){{if(x!==s)x.style.display="none"}});}}}})();
 </script>
 </body>
 </html>
