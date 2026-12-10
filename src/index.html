@@ -433,7 +433,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     function pushAd() { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
     function feedAd() {
       var A = window.BUTYFY_ADS || {};
-      if (!(A.client && A.feed)) return null;
+      if (!(A.client && A.feed)) { var pb = el('div', 'pb'); pb.setAttribute('data-slot', 'wide'); setTimeout(function () { if (window.ButyfyPB) ButyfyPB.fill(pb.parentNode || document); }, 0); return pb; }
       var ad = el('div', 'ad'), ins = el('ins', 'adsbygoogle'); ins.style.display = 'block';
       ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
       ad.appendChild(ins); return ad;
@@ -458,7 +458,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var b = PBAN[state.region], ar = document.documentElement.lang === 'ar';
     ['pbtop', 'pbrail'].forEach(function (id) {
       var box = $(id); if (!box) return; box.innerHTML = '';
-      if (!b) return;
+      if (!b) { var pb = el('div', 'pb'); pb.setAttribute('data-slot', id === 'pbtop' ? 'wide' : 'tall'); box.appendChild(pb); if (window.ButyfyPB) ButyfyPB.reset(); return; }
       var a = el('a', 'pban'); a.href = ar ? b.urlAr : b.url; a.target = '_blank'; a.rel = 'sponsored noopener';
       var img = el('img'); img.src = ar ? b.ar : b.en; img.alt = b.store; img.loading = 'lazy'; img.width = 1080; img.height = 1350;
       a.appendChild(img); a.appendChild(el('small', null, T('Sponsored') + ' · ' + b.store)); box.appendChild(a);

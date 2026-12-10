@@ -1,7 +1,7 @@
 name: Build and publish
 on:
   schedule:
-    - cron: "0 6 */2 * *"   # every 2 days, 06:00 UTC (8 AM Cairo)
+    - cron: "0 9 */2 * *"   # every 2 days, 09:00 UTC (11 AM Cairo), just after eBay's daily quota resets at midnight Pacific
   push:
     branches: [main]
   workflow_dispatch: {}

@@ -73,7 +73,8 @@ def head(title, desc, path, extra="", lang="en", alts=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#D6336C">
 <meta name="impact-site-verification" value="c83f2884-45de-430f-b487-4d1881c400c5">
 <meta name="fo-verify" content="09a6cde8-1001-4456-8e5d-9a7844f705cb" />
-{ads}{extra}"""
+{ads}<script src="/pb.js" defer></script>
+{extra}"""
 
 # Languages: English is the main site; French and Spanish live under /fr/ and /es/ (data/i18n.json + pages/<lang>/*.md).
 TOPBAR = '<div class="topbar" style="background:var(--accent,#C42563);color:#fff;text-align:center;font-size:14px;font-weight:600;line-height:1.35;padding:8px 12px;min-height:36px;box-sizing:border-box">We help you find your products at the best price across all platforms.</div>'
@@ -150,7 +151,9 @@ def ad(name):
     """A real AdSense unit when its slot ID is set in data/ads.json, otherwise nothing (Auto ads fill the page)."""
     slot = (ADS.get(name) or ADS.get("default") or "").strip()  # one "default" unit can fill every slot
     if not (ADSENSE_CLIENT and slot):
-        return ""
+        # Until AdSense units exist: partner banners (static/pb.js) for the shopper's country.
+        pb = {"product": "wide", "bottom": "wide", "feed": "wide", "rail1": "tall", "rail2": "box"}.get(name)
+        return f'<div class="pb" data-slot="{pb}"></div>' if pb else ""
     return (f'<div class="ad" style="margin-block:12px"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" '
             f'data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
             '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
