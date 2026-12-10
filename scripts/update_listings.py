@@ -60,6 +60,8 @@ def main():
             "image": (row.get("image") or "").strip() or None,
             "offers": {r: [] for r in REGIONS},
         })
+        if not p.get("image") and (row.get("image") or "").strip():
+            p["image"] = row["image"].strip()
         if not p.get("rank") and (row.get("rank") or "").strip().isdigit():
             p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)
         p["offers"][country].append({"source": row.get("source", "").strip(),
