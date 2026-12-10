@@ -399,10 +399,21 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     function spread(list) {
       var seen = {}, rounds = [];
       list.forEach(function (r) { var b = (r.p.brand || '').toLowerCase(), n = seen[b] = (seen[b] || 0) + 1; (rounds[n - 1] = rounds[n - 1] || []).push(r); });
-      var out = [].concat.apply([], rounds);
-      // Emad rule: every Celixi product in a list sits together from the 3rd place on (3rd, 4th, 5th...).
-      var cx = out.filter(function (r) { return r.p.brand === 'Celixi'; });
-      if (cx.length && out.length > 2) { out = out.filter(function (r) { return r.p.brand !== 'Celixi'; }); Array.prototype.splice.apply(out, [2, 0].concat(cx)); }
+      var queue = [].concat.apply([], rounds);
+      // Emad rule: Celixi products go 3rd, 7th, 11th, 15th... (3 other brands between each).
+      var cx = queue.filter(function (r) { return r.p.brand === 'Celixi'; });
+      queue = queue.filter(function (r) { return r.p.brand !== 'Celixi'; });
+      // Emad rule: never two products of the same brand next to each other; keep at least
+      // 3 other brands between them (take the next product whose brand is not in the last 3).
+      var out = [], GAP = 3;
+      while (queue.length || cx.length) {
+        if (cx.length && (out.length === 2 || (out.length > 2 && (out.length - 2) % (GAP + 1) === 0))) { out.push(cx.shift()); continue; }
+        if (!queue.length) { if (out.length < 2) { out.push(cx.shift()); continue; } out = out.concat(cx); break; }
+        var recent = out.slice(-GAP).map(function (r) { return (r.p.brand || '').toLowerCase(); }), k = 0;
+        while (k < queue.length && k < 60 && recent.indexOf((queue[k].p.brand || '').toLowerCase()) !== -1) k++;
+        if (k >= queue.length || k >= 60) k = 0;
+        out.push(queue.splice(k, 1)[0]);
+      }
       return out;
     }
     var base = rows; if (state.sort === 'pop' && !state.brand && !q) rows = spread(rows);
