@@ -13,6 +13,7 @@ Product text from feeds (names, brands, categories) is used as-is; descriptions 
 import csv, gzip, io, json, os, re, sys, urllib.request
 
 KEY = os.environ.get("AWIN_FEED_KEY", "").strip()
+PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
 MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "6000"))
 MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "4000"))
 COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock"
@@ -51,10 +52,18 @@ def get(url):
 def main():
     if not KEY:
         print("No AWIN_FEED_KEY set, skipping Awin feeds"); return
-    try:
-        feeds = list(csv.DictReader(io.StringIO(get(f"https://productdata.awin.com/datafeed/list/apikey/{KEY}").decode("utf-8", "replace"))))
-    except Exception as ex:
-        print("Awin feed list failed:", ex); return
+    feeds = None
+    for lu in (f"https://ui.awin.com/productdata-darwin-download/publisher/{PUB}/{KEY}/1/feedList",
+               f"https://productdata.awin.com/datafeed/list/apikey/{KEY}"):
+        try:
+            feeds = list(csv.DictReader(io.StringIO(get(lu).decode("utf-8-sig", "replace"))))
+            break
+        except Exception as ex:
+            print("Awin feed list failed:", lu.split(KEY)[0], ex)
+    if feeds is None:
+        return
+    if feeds:
+        print("Feed list columns:", list(feeds[0]))
     joined = [f for f in feeds if (f.get("Membership Status") or "").lower() in ("active", "joined")
               and REGION.get((f.get("Primary Region") or "").upper())]
     print(f"Awin: {len(feeds)} feeds listed, {len(joined)} joined in our regions")
@@ -65,8 +74,12 @@ def main():
     new, matched, added_new, photos = {}, 0, 0, 0
     for f in joined:
         rg = REGION[(f["Primary Region"] or "").upper()]
-        url = (f"https://productdata.awin.com/datafeed/download/apikey/{KEY}/fid/{f['Feed ID']}"
-               f"/format/csv/delimiter/%2C/compression/gzip/columns/{COLS}/")
+        url = (f.get("URL") or f.get("Url") or "").strip()
+        if "/columns/" in url:  # ask for the columns we use
+            url = re.sub(r"/columns/[^/]*/", f"/columns/{COLS}/", url)
+        if not url:
+            url = (f"https://productdata.awin.com/datafeed/download/apikey/{KEY}/fid/{f['Feed ID']}"
+                   f"/format/csv/delimiter/%2C/compression/gzip/columns/{COLS}/")
         try:
             rows = csv.DictReader(io.StringIO(get(url).decode("utf-8", "replace")))
         except Exception as ex:
@@ -75,7 +88,7 @@ def main():
         for r in rows:
             if n >= MAX_PER_FEED:
                 break
-            if (r.get("currency") or "").upper() != CUR[rg] or r.get("in_stock") in ("0", "no", "false"):
+            if (r.get("currency") or r.get("search_price_currency") or CUR[rg]).upper() != CUR[rg] or r.get("in_stock") in ("0", "no", "false"):
                 continue
             name, brand = (r.get("product_name") or "").strip(), (r.get("brand_name") or "").strip()
             try:
