@@ -10,6 +10,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# One publish at a time: a new run waits for the one in progress instead of failing with
+# "in progress deployment" (that is what broke run 48535646654).
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
