@@ -81,11 +81,11 @@
     }
     a.appendChild(tag); box.appendChild(a);
   }
-  var css = '.pb{margin:12px auto;text-align:center;max-width:100%}.pb:empty{display:none}.pb-a{position:relative;display:inline-block;max-width:100%;text-decoration:none;border-radius:12px;overflow:hidden;vertical-align:top}'
+  var css = '.pb{margin:12px auto;text-align:center;max-width:100%;min-width:0;overflow:hidden}.pb:empty{display:none}.pb-a{position:relative;display:inline-block;max-width:100%;text-decoration:none;border-radius:12px;overflow:hidden;vertical-align:top}'
     + '.pb-a img{display:block;width:100%;height:auto}.pb-tag{position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;line-height:1.4;padding:1px 8px;border-radius:999px}'
     + '.pb-house{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:26px 22px 16px;text-align:start;color:#fff;box-sizing:border-box}'
     + '.pb-house strong{font-size:20px;line-height:1.2}.pb-house span{font-size:14px;opacity:.92}.pb-house em{font-style:normal;font-weight:700;align-self:flex-start;background:#fff;border-radius:999px;padding:6px 14px;margin-top:6px;font-size:14px}'
-    + '.pb-wide{width:728px;max-width:100%;min-height:110px}.pb-box{width:300px;min-height:250px}.pb-tall{width:300px;min-height:600px}'
+    + '.pb-wide{width:728px;max-width:100%;min-height:110px}@media(max-width:760px){.pb-wide{width:100%;min-height:100px}.pb-a{display:block}}.pb-box{width:300px;min-height:250px}.pb-tall{width:300px;min-height:600px}'
     + '.pb-ebay{background:linear-gradient(135deg,#0064D2,#3665F3)}.pb-ebay em{color:#0064D2}.pb-amz{background:linear-gradient(135deg,#232F3E,#37475A)}.pb-amz em{color:#232F3E;background:#FF9900}';
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
   var spots = [], lastKey = '';
