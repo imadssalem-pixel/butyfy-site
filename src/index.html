@@ -133,6 +133,13 @@ span.best { margin-inline-start: 6px; }
 .offers a:hover { border-color: var(--accent); }
 .offers a small { font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .offers li.best a { border-color: var(--best); }
+/* Amazon button stands out when Amazon is the main place to buy (no other store has a known price) */
+.offers li.amz a { background: #FFF3DC; border-color: #F0A12B; color: #17162B; }
+.offers li.amz a small { color: #8A5300; font-weight: 600; }
+.amz-sub { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
+.amz-sub a { color: var(--accent); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .offers li.amz a { background: #3A2A12; border-color: #F0A12B; color: #F1F0FA; } :root:not([data-theme="light"]) .offers li.amz a small { color: #F7C66B; } }
+:root[data-theme="dark"] .offers li.amz a { background: #3A2A12; border-color: #F0A12B; color: #F1F0FA; } :root[data-theme="dark"] .offers li.amz a small { color: #F7C66B; }
 .offers li.best a small { color: var(--best); font-weight: 700; }
 .info { display: contents; }
 .cat-tag { color: var(--muted); font-size: 12px; }
@@ -366,7 +373,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var o = Math.round(x / 29.5735 * 10) / 10; return v + ' ml (' + o + ' oz)';
     });
   }
-  function card(r) {
+  function card(r, amz) {
     var c = el('article', 'card'), pic = el('div', 'pic');
     if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.src = r.p.image; if (r.p.image_large) img.srcset = r.p.image + ' 1x, ' + r.p.image_large + ' 2x'; img.alt = r.p.name; img.loading = 'lazy'; pic.appendChild(img); }
     else { pic.className += ' logo'; var L = (data && data.logos) || {}; if (L[r.p.brand]) { pic.className += ' has-img'; var li0 = el('img'); li0.src = L[r.p.brand]; li0.alt = ''; li0.loading = 'lazy'; li0.onerror = function () { this.replaceWith(document.createTextNode(r.p.brand.charAt(0).toUpperCase())); }; pic.appendChild(li0); } else pic.textContent = r.p.brand.charAt(0).toUpperCase(); }
@@ -384,6 +391,8 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
       var li = el('li'); if (i === 0 && r.priced && o.price != null) li.className = 'best';
+      // Amazon first sales push: highlight Amazon when no other store shows a price, or in the Amazon picks section.
+      var isAmz = o.source === 'Amazon' && o.price == null && (amz || !r.priced); if (isAmz) li.className = 'amz';
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? T('Buy ') : T('See price of ')) + r.p.name + T(' at ') + o.source);
       go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.className === 'best' && r.offers.filter(function (x) { return x.price != null; }).length > 1 ? T(' · Cheapest') : '') : T('See price')));
       li.appendChild(go); ul.appendChild(li);
@@ -440,12 +449,13 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     }
     var base = rows; if (state.sort === 'pop' && !state.brand && !q) rows = spread(rows);
     var PAGE = 15; // 3 rows of 5
-    function section(title, list, catKey) {
+    function section(title, list, catKey, amz, sub) {
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
       head.appendChild(h); sec.appendChild(head);
+      if (sub) sec.appendChild(sub);
       var box = el('div', LIST ? 'grid list' : 'grid'), shown = 0, more = el('button', 'more', T('See more')); more.type = 'button';
       function fill() { if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
-        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = F('See more ({v} left)', list.length - shown); }
+        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r, amz)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = F('See more ({v} left)', list.length - shown); }
       more.addEventListener('click', fill); fill();
       if (catKey) { var all = el('button', null, F('View all {v}', list.length)); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
       sec.appendChild(box); sec.appendChild(more);
@@ -462,6 +472,15 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     }
     if (state.cat === 'all' && !q && !state.brand && state.sort === 'pop') {
       // Home: one best-selling section per category, 3 rows each, with an ad between sections.
+      // Amazon picks first: the top 100 best-sellers of each category that Amazon carries, one per brand before repeats
+      // (spread), category by category in turn. Brands without an official Amazon store (and Celixi) are left out.
+      var NOAMZ = ['Celixi', 'Chanel', 'Dior', 'Rare Beauty', 'Fenty Beauty', 'Drunk Elephant', 'Glow Recipe', 'Charlotte Tilbury', 'Sephora Collection'];
+      var amzList = spread(base.filter(function (r) { return NOAMZ.indexOf(r.p.brand) < 0 && r.p.rank && r.p.rank <= 100 && r.offers.some(function (o) { return o.source === 'Amazon'; }); }));
+      if (amzList.length) {
+        var asub = el('p', 'amz-sub', T('Best-selling beauty you can order on Amazon. Tap Amazon to see today’s price.') + ' ');
+        var ag = el('a', null, T('Best buys under $15 on Amazon') + ' ›'); ag.href = 'guide-amazon-under-15.html'; asub.appendChild(ag);
+        g.appendChild(section(T('Popular on Amazon'), amzList, null, true, asub));
+      }
       CATORDER.forEach(function (k, i) {
         var list = spread(base.filter(function (r) { return inCat(r.p, k); })); if (!list.length) return;
         var sec = section(F('Best-selling {v}', CATS[k]), list, k); if (g.querySelectorAll('section.sect').length % 2) sec.className += ' alt'; g.appendChild(sec);
