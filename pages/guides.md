@@ -3,6 +3,9 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-amazon-under-15.html"><small>Amazon</small><strong>Best beauty buys under $15 on Amazon</strong><span>Cult products that cost little</span></a>
+<a class="guide" href="guide-amazon-beauty-best-sellers.html"><small>Amazon</small><strong>Amazon beauty best-sellers worth it</strong><span>CeraVe, COSRX, Olaplex and more</span></a>
+<a class="guide" href="guide-amazon-beauty-gifts.html"><small>Gifts</small><strong>Beauty gift ideas on Amazon</strong><span>Easy to love, easy to order</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Lips</small><strong>Best lip balms for dry lips</strong><span>Overnight masks and daily balms</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Hair</small><strong>Best products for thinning hair</strong><span>Caffeine, biotin and minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Fragrance</small><strong>Best Arabic perfumes</strong><span>Oud, amber and sweet scents</span></a>

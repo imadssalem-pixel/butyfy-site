@@ -3,6 +3,9 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-amazon-under-15.html"><small>Amazon</small><strong>Belleza barata en Amazon</strong><span>Productos de culto a buen precio</span></a>
+<a class="guide" href="guide-amazon-beauty-best-sellers.html"><small>Amazon</small><strong>Lo más vendido de belleza en Amazon</strong><span>CeraVe, COSRX, Olaplex y más</span></a>
+<a class="guide" href="guide-amazon-beauty-gifts.html"><small>Regalos</small><strong>Regalos de belleza en Amazon</strong><span>Fáciles de regalar y de pedir</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Labios</small><strong>Mejores bálsamos labiales</strong><span>Mascarillas de noche y bálsamos</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Cabello</small><strong>Mejores productos contra la caída</strong><span>Cafeína, biotina y minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Fragancia</small><strong>Mejores perfumes árabes</strong><span>Oud, ámbar y notas dulces</span></a>
