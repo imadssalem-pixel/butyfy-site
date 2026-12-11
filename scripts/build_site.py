@@ -73,6 +73,7 @@ def head(title, desc, path, extra="", lang="en", alts=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#D6336C">
 <meta name="impact-site-verification" value="c83f2884-45de-430f-b487-4d1881c400c5">
 <meta name="fo-verify" content="09a6cde8-1001-4456-8e5d-9a7844f705cb" />
+<meta name="p:domain_verify" content="027d13fda8b4b40795140b8fdf8afa59"/>
 {ads}<script src="/pb.js" defer></script>
 {extra}"""
 
