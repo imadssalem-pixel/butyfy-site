@@ -21,7 +21,7 @@ import re
 from PIL import Image, ImageDraw, ImageFont
 
 SITE = "https://butyfy.com"
-START = dt.date(2026, 12, 12)   # first day of the feed: Pinterest only pins items it has not seen
+START = dt.date(2026, 12, 11)   # first day of the feed: Pinterest only pins items it has not seen
 PER_DAY = 4
 KEEP_DAYS = 30                  # items kept in the feed
 W, H = 1000, 1500
