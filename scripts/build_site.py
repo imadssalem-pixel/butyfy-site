@@ -7,6 +7,7 @@ Run: python scripts/build_site.py   (reads src/index.html and data/products.json
 import html, json, os, re, shutil, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from taxonomy import sub_for, sub_order
+import product_info as PI
 from datetime import date
 
 SITE = "https://butyfy.com"
@@ -433,11 +434,11 @@ def main():
             return ""
         return (f'<section style="margin-top:28px"><h2 class="display" style="font-size:22px;margin:0 0 12px">{e(title)}</h2>'
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(mini(q) for q in items)}</div></section>')
-    def related(p):
+    def related(p, shown=frozenset()):
         same = [q for q in groups.get((p["brand"].lower(), base_name(p["name"])), []) if q["id"] != p["id"]][:8]
         seen, comp = {p["brand"].lower()}, []
         for q in by_type.get((p["cat"], p.get("sub") or ""), []) + by_type.get((p["cat"], ""), []):
-            if q["brand"].lower() not in seen:
+            if q["brand"].lower() not in seen and q["id"] not in shown:
                 seen.add(q["brand"].lower()); comp.append(q)
             if len(comp) >= 10:
                 break
@@ -449,8 +450,124 @@ def main():
                     break
         skip = {q["id"] for q in same} | {p["id"]}
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
-        return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
-                + strip_html(f"More from {p['brand']}", brand))
+        return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"More similar {(p.get('sub') or CATS.get(p['cat'], 'beauty')).lower()}", comp),
+                strip_html(f"More from {p['brand']}", brand))
+    # Product details, side-by-side comparison and FAQ (Emad 2026-12-11), from allowed data only (see scripts/product_info.py).
+    DET = json.load(open("data/obf-details.json", encoding="utf-8")) if os.path.exists("data/obf-details.json") else {}
+    INFO = {q["id"]: PI.info(q, DET) for q in prods}
+    BOX = 'style="margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px"'
+    H2 = 'class="display" style="font-size:22px;margin:0 0 10px"'
+    def lows(q):
+        """Lowest price per region: {rg: (price, unit_value or None)}."""
+        out = {}
+        for rg in REGIONS:
+            pr = [o["price"] for o in q["offers"].get(rg, []) if o.get("price") is not None]
+            if pr:
+                out[rg] = (min(pr), min(pr) / q["size"]["v"] if q.get("size") else None)
+        return out
+    def details_html(p, inf, size_s):
+        rows = [("Brand", f'<a href="../?brand={urllib.parse.quote(p["brand"])}">{e(p["brand"])}</a>'),
+                ("Type", e(inf["type"][:1].upper() + inf["type"][1:])), ("Category", f'{e(CATS.get(p["cat"], "Beauty"))} › {e(p.get("sub") or "Other")}')]
+        if size_s:
+            rows.append(("Size", e(size_s)))
+        if inf["spf"]:
+            rows.append(("Sun protection", f'SPF {e(inf["spf"])}'))
+        if inf["needs"]:
+            rows.append(("Made for", e(", ".join(inf["needs"]))))
+        if inf["actives"]:
+            rows.append(("Key ingredients", e(", ".join(inf["actives"][:6]))))
+        if inf["fragrance"] is not None:
+            rows.append(("Fragrance", "Listed in the ingredients" if inf["fragrance"] else "None listed in the ingredients"))
+        dl = "".join(f'<div style="display:grid;grid-template-columns:140px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)"><dt style="color:var(--muted);font-size:14px">{k}</dt><dd style="margin:0;font-size:14px">{v}</dd></div>' for k, v in rows)
+        out = (f'<section {BOX} id="details"><h2 {H2}>Product details</h2>'
+               f'<p style="margin:0 0 12px;line-height:1.55">{e(PI.about(p, inf, size_s, CATS.get(p["cat"], "Beauty")))}</p><dl style="margin:0">{dl}</dl></section>')
+        notes = [(a, PI.NOTES[a]) for a in inf["actives"] if a in PI.NOTES][:6]
+        if notes:
+            out += (f'<section {BOX} id="ingredients"><h2 {H2}>Key ingredients explained</h2><ul style="margin:0;padding-left:20px;line-height:1.55">'
+                    + "".join(f'<li><strong>{e(a[:1].upper() + a[1:])}</strong>: {e(n)}.</li>' for a, n in notes)
+                    + '</ul><p class="sub" style="font-size:12px;margin:10px 0 0">General notes on what these ingredients are commonly used for, not claims about this product. '
+                    'An ingredient list shows what is in a product, not how much.</p></section>')
+        if inf["how"]:
+            out += (f'<section {BOX} id="how-to-use"><h2 {H2}>How to use</h2><ol style="margin:0;padding-left:20px;line-height:1.55">'
+                    + "".join(f"<li>{e(t)}</li>" for t in inf["how"])
+                    + f'</ol><p class="sub" style="font-size:12px;margin:10px 0 0">General tips for this type of product. Always follow the directions and warnings on the {e(p["brand"])} pack, and patch test new skincare.</p></section>')
+        if inf["ings"]:
+            out += (f'<details {BOX.replace("margin-top:28px", "margin-top:16px")}><summary style="cursor:pointer;font-weight:600">Full ingredient list ({len(inf["ings"])})</summary>'
+                    f'<p style="margin:10px 0 0;font-size:14px;line-height:1.6">{e(", ".join(PI.pretty_ing(i) for i in inf["ings"]))}</p>'
+                    f'<p class="sub" style="font-size:12px;margin:8px 0 0">Source: <a href="https://world.openbeautyfacts.org/" rel="nofollow">Open Beauty Facts</a> (ODbL). Formulas change: check the pack before you buy if you avoid an ingredient.</p></details>')
+        return out
+    def compare_html(p):
+        """This product next to up to 5 similar ones (same type, other brands, one each): size, lowest price and price per unit per region."""
+        inf, seen, cands = INFO[p["id"]], {p["brand"].lower()}, []
+        pool = by_type.get((p["cat"], p.get("sub") or ""), [])
+        for q in pool:
+            if q["brand"].lower() in seen:
+                continue
+            qi = INFO[q["id"]]
+            sc = 3 * len(set(qi["actives"]) & set(inf["actives"])) + 2 * len(set(qi["needs"]) & set(inf["needs"])) + (2 if lows(q) else 0) + (1 if q.get("size") else 0) + (1 if q.get("image") else 0)
+            cands.append((-sc, rank_key(q), q))
+            seen.add(q["brand"].lower())
+        cands.sort(key=lambda c: (c[0], c[1]))
+        rows = [p] + [c[2] for c in cands[:5]]
+        if len(rows) < 3:
+            return "", set()
+        L = {q["id"]: lows(q) for q in rows}
+        best = {}  # region -> id with the lowest price per unit (same unit as this product)
+        for rg in REGIONS:
+            vals = [(L[q["id"]][rg][1], q["id"]) for q in rows if rg in L[q["id"]] and L[q["id"]][rg][1] and (not p.get("size") or q["size"]["u"] == p["size"]["u"])]
+            if len(vals) > 1:
+                best[rg] = min(vals)[1]
+        def cell(q, kind):
+            spans, has = [], set()
+            for rg, (pr, per) in L[q["id"]].items():
+                if kind == "price":
+                    has.add(rg); spans.append((rg, f'font-weight:700;color:var(--best)', money(pr, rg)))
+                elif per:
+                    has.add(rg); spans.append((rg, "", unit_price(pr, q["size"], rg) + (' <span class="flag">Best value</span>' if best.get(rg) == q["id"] else "")))
+            spans.append(("-", "color:var(--muted)", "See prices" if kind == "price" else "–"))
+            show = "US" if "US" in has else "-"  # before the region script runs (and without JS): US
+            return "".join(f'<span data-r="{rg}" style="{st}{"" if rg == show else ";display:none"}">{txt}</span>' for rg, st, txt in spans)
+        td = 'style="padding:9px 8px;border-top:1px solid var(--line);vertical-align:top"'
+        body = ""
+        for q in rows:
+            qi, me = INFO[q["id"]], q["id"] == p["id"]
+            name = (f'<strong>{e(q["brand"])}</strong><br>' + (f'{e(sizes(q["name"]))} <span class="flag">This product</span>' if me else f'<a href="{e(q["id"])}.html">{e(sizes(q["name"]))}</a>'))
+            notes = ", ".join((qi["needs"][:2] + qi["actives"][:3])) or "–"
+            hl = ' style="background:var(--tint)"' if me else ""
+            body += (f'<tr{hl}><td {td}>{name}</td><td {td}>{e(PI.size_text(q.get("size")) or "–")}</td>'
+                     f'<td {td} class="rp">{cell(q, "price")}</td><td {td} class="rp">{cell(q, "unit")}</td><td {td}>{e(notes)}</td></tr>')
+        th = 'style="text-align:left;padding:8px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap"'
+        sub = (p.get("sub") or CATS.get(p["cat"], "beauty")).lower()
+        html_ = (f'<section style="margin-top:28px" id="compare"><h2 {H2.replace("0 0 10px", "0 0 4px")}>Compare side by side: similar {e(sub)}</h2>'
+                 f'<p class="sub" style="margin:0 0 12px;font-size:13px">Same type of product from other brands, picked for shared key ingredients and skin or hair needs. Lowest price we found today in your region; per-unit price shows the better deal when sizes differ.</p>'
+                 f'<div style="overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px"><table class="cmp" style="width:100%;border-collapse:collapse;font-size:14px;min-width:620px">'
+                 f'<thead><tr><th {th}>Product</th><th {th}>Size</th><th {th}>Lowest price</th><th {th}>Price per unit</th><th {th}>Made for / key ingredients</th></tr></thead><tbody>{body}</tbody></table></div></section>')
+        return html_, {q["id"] for q in rows}
+    def faq(p, inf, size_s):
+        qa = []
+        us = lows(p).get("US")
+        stores = []
+        for rg in ("US", "UK", "CA", "DE", "FR"):
+            for o in p["offers"].get(rg, []):
+                if o["source"] not in stores:
+                    stores.append(o["source"])
+        if us:
+            qa.append((f'What is the lowest price for {p["brand"]} {p["name"]}?', f'The lowest US price we found today is {money(us[0], "US")}. Prices change often, so check the store before you buy. Butyfy shows prices for your own country on this page.'))
+        if stores:
+            qa.append((f'Where can I buy {p["brand"]} {p["name"]}?', f'Butyfy compares it at {", ".join(stores[:6])}. Pick your country on the page to see the stores that ship to you.'))
+        if size_s:
+            qa.append((f'What size is {p["brand"]} {p["name"]}?', f'It is {size_s}. When sizes differ, compare the price per unit to find the better deal.'))
+        if inf["actives"]:
+            qa.append((f'What are the key ingredients in {p["brand"]} {p["name"]}?', f'Its ingredient list includes {", ".join(inf["actives"][:5])}. See the full ingredient list on this page.'))
+        if inf["needs"]:
+            qa.append((f'Who is {p["brand"]} {p["name"]} for?', f'{p["brand"]} names it for {", ".join(inf["needs"])}.'))
+        if len(qa) < 2:
+            return "", None
+        html_ = (f'<section {BOX} id="faq"><h2 {H2}>Questions</h2>'
+                 + "".join(f'<details style="border-top:1px solid var(--line);padding:9px 0"><summary style="cursor:pointer;font-weight:600">{e(q)}</summary><p style="margin:8px 0 0;line-height:1.55">{e(a)}</p></details>' for q, a in qa)
+                 + "</section>")
+        ld_ = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+        return html_, ld_
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
         sections, offers_ld = [], []
@@ -473,8 +590,14 @@ def main():
                 offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
                                   "highPrice": priced[-1]["price"], "offerCount": len(priced), "areaServed": rname})
         cat = CATS.get(p["cat"], "Beauty")
+        inf, size_s = INFO[p["id"]], PI.size_text(p.get("size"))
+        cmp_html, shown = compare_html(p)
+        rel_html, brand_html = related(p, shown)
+        faq_html, faq_ld = faq(p, inf, size_s)
         ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["brand"]},
-              "category": cat, "url": f'{SITE}/p/{p["id"]}.html'}
+              "category": cat, "url": f'{SITE}/p/{p["id"]}.html', "description": PI.about(p, inf, size_s, cat)}
+        if size_s:
+            ld["size"] = size_s
         if offers_ld:
             ld["offers"] = offers_ld
         prv = (reviews.get(p["id"]) or [])[:5]
@@ -497,9 +620,12 @@ def main():
                 {"@type": "ListItem", "position": 1, "name": "Butyfy", "item": f"{SITE}/"},
                 {"@type": "ListItem", "position": 2, "name": cat, "item": f"{SITE}/all-products.html"},
                 {"@type": "ListItem", "position": 3, "name": f'{p["brand"]} {p["name"]}'}]}]}
+        if faq_ld:  # FAQ next to the Product / breadcrumb, in one @graph
+            ld = {"@context": "https://schema.org", "@graph": (ld["@graph"] if "@graph" in ld else [{k: v for k, v in ld.items() if k != "@context"}]) + [faq_ld]}
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
+        d += (f' Size {size_s}.' if size_s else "") + (f' Key ingredients: {", ".join(inf["actives"][:3])}.' if inf["actives"] else "")
         page = (head(f'{p["brand"]} {p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
@@ -514,15 +640,20 @@ def main():
 {f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
-{related(p)}
+{details_html(p, inf, size_s)}
+{cmp_html}
+{rel_html}
 {reviews_html(p, reviews.get(p["id"]) or [])}
+{faq_html}
+{brand_html}
 
 </main>
 <footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>
 (function(){{var tz="";try{{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}}catch(e){{}}
 var CA=/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Fort_Nelson|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Creston|Dawson)$/.test(tz);var ME={{}};var EUC={{"Europe/Berlin":"DE","Europe/Busingen":"DE","Europe/Paris":"FR","Europe/Madrid":"ES","Atlantic/Canary":"ES","Africa/Ceuta":"ES","Europe/Rome":"IT","Europe/Amsterdam":"NL","Europe/Dublin":"IE"}};var r=ME[tz]||EUC[tz]||(tz==="Europe/London"?"UK":tz.indexOf("Europe/")===0?"EU":CA?"CA":"US");try{{r=localStorage.getItem("butyfy-region")||r}}catch(e){{}}
-var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]')||box.querySelector('[data-region="US"]')||box.firstElementChild;if(s){{[].forEach.call(box.children,function(x){{if(x!==s)x.style.display="none"}});}}}})();
+var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+r+'"]')||box.querySelector('[data-region="US"]')||box.firstElementChild;if(s){{[].forEach.call(box.children,function(x){{if(x!==s)x.style.display="none"}});}}
+var rr=s?s.getAttribute("data-region"):r;[].forEach.call(document.querySelectorAll(".rp"),function(c){{var k=c.querySelector('[data-r="'+rr+'"]')?rr:"-";[].forEach.call(c.querySelectorAll("[data-r]"),function(x){{if(x.parentNode===c)x.style.display=x.getAttribute("data-r")===k?"":"none"}})}});}})();
 </script>
 </body>
 </html>
