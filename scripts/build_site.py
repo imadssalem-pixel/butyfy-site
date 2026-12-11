@@ -384,7 +384,7 @@ def main():
         pr = [o["price"] for o in q["offers"].get("US", []) if o.get("price") is not None]
         return f'<span style="color:var(--best);font-weight:700">{money(min(pr), "US")}</span>' if pr else '<span style="color:var(--muted)">See prices</span>'
     def mini(q):
-        pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if q.get("image")
+        pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:7%;box-sizing:border-box;background:#fff;mix-blend-mode:multiply">' if q.get("image")
                else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
         return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
                 f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
@@ -417,7 +417,7 @@ def main():
         cards.sort(key=lambda c: (c[0], -c[2]["score"]))
         shared = ", ".join(items[0][1]["shared"][:4])
         def card(q, d, save):
-            pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if q.get("image")
+            pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:7%;box-sizing:border-box;background:#fff;mix-blend-mode:multiply">' if q.get("image")
                    else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
             return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
                     f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
@@ -511,7 +511,7 @@ def main():
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(sizes(p["name"]))}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Stores set their own prices, which can change.</p>
-{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
+{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 {related(p)}
