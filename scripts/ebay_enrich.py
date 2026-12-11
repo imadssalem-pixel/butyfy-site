@@ -40,7 +40,12 @@ def apply(data, cache):
         if not c or "price" not in c:
             continue
         us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
-        us.append({"source": "eBay", "price": c["price"], "url": c["url"]})
+        o = {"source": "eBay", "price": c["price"], "url": c["url"]}
+        if c.get("seller"):
+            o["seller"] = c["seller"]  # feedback % and count, for the seller trust signal
+        if c.get("was"):
+            o["was"] = c["was"]  # eBay's "was" price, checked by the fake-discount detector
+        us.append(o)
         p["offers"]["US"] = us; added += 1
         if c.get("image_large"):
             p["image_large"] = c["image_large"]
@@ -97,6 +102,12 @@ def main():
             continue
         best = min(good, key=lambda i: float(i["price"]["value"]))
         c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")}
+        sl = best.get("seller") or {}
+        if sl.get("feedbackPercentage") is not None:
+            c["seller"] = {"p": float(sl["feedbackPercentage"]), "n": int(sl.get("feedbackScore") or 0)}
+        orig = ((best.get("marketingPrice") or {}).get("originalPrice") or {}).get("value")
+        if orig:
+            c["was"] = round(float(orig), 2)
         img = (best.get("image") or {}).get("imageUrl")
         if img:
             c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail

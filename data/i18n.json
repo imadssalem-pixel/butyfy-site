@@ -86,7 +86,10 @@
    "Oral care": "Hygiène bucco-dentaire",
    "Fragrance mists": "Brumes parfumées",
    "Sponsored": "Sponsorisé",
-   "Featured": "En vedette"
+   "Featured": "En vedette",
+   "Fake sale?": "Fausse promo ?",
+   "Lowest in 90 days": "Prix le plus bas sur 90 jours",
+   "{v}% below usual": "{v} % sous le prix habituel"
   },
   "html": [
    [
@@ -248,6 +251,10 @@
    [
     ">Other Europe (EUR)<",
     ">Autres pays d'Europe (EUR)<"
+   ],
+   [
+    ">Best value (per ml/g)<",
+    ">Meilleur rapport (par ml/g)<"
    ]
   ]
  },
@@ -338,7 +345,10 @@
    "Oral care": "Higiene bucal",
    "Fragrance mists": "Brumas perfumadas",
    "Sponsored": "Patrocinado",
-   "Featured": "Destacado"
+   "Featured": "Destacado",
+   "Fake sale?": "¿Oferta falsa?",
+   "Lowest in 90 days": "Precio más bajo en 90 días",
+   "{v}% below usual": "{v} % por debajo de lo habitual"
   },
   "html": [
    [
@@ -500,6 +510,10 @@
    [
     ">Other Europe (EUR)<",
     ">Resto de Europa (EUR)<"
+   ],
+   [
+    ">Best value (per ml/g)<",
+    ">Mejor valor (por ml/g)<"
    ]
   ]
  },
@@ -590,7 +604,10 @@
    "Oral care": "Mundpflege",
    "Fragrance mists": "Duftsprays",
    "Sponsored": "Gesponsert",
-   "Featured": "Empfohlen"
+   "Featured": "Empfohlen",
+   "Fake sale?": "Fake-Rabatt?",
+   "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
+   "{v}% below usual": "{v} % unter dem üblichen Preis"
   },
   "html": [
    [
@@ -752,6 +769,10 @@
    [
     ">Other Europe (EUR)<",
     ">Übriges Europa (EUR)<"
+   ],
+   [
+    ">Best value (per ml/g)<",
+    ">Bestes Preis-Leistungs-Verhältnis (pro ml/g)<"
    ]
   ]
  },
@@ -843,7 +864,10 @@
    "Oral care": "العناية بالفم",
    "Fragrance mists": "رذاذ العطر",
    "Sponsored": "إعلان",
-   "Featured": "مميز"
+   "Featured": "مميز",
+   "Fake sale?": "تخفيض وهمي؟",
+   "Lowest in 90 days": "أقل سعر في 90 يومًا",
+   "{v}% below usual": "أقل من المعتاد بنسبة {v}%"
   },
   "html": [
    [
@@ -1005,6 +1029,10 @@
    [
     ">Other Europe (EUR)<",
     ">باقي أوروبا (EUR)<"
+   ],
+   [
+    ">Best value (per ml/g)<",
+    ">أفضل قيمة (لكل مل/جم)<"
    ]
   ]
  }

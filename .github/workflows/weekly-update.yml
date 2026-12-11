@@ -45,6 +45,13 @@ jobs:
         env:
           AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
         run: python scripts/awin_feeds.py
+      - name: Smart prices (price per unit, price history, fake-discount check, buy now or wait, seller trust)
+        run: |
+          python scripts/smart_prices.py
+          if [ "${{ github.event_name }}" != push ]; then
+            git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/price-history.json && git commit -m "Price history [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push || true
+          fi
       - name: Approved reviews from the review form
         run: python scripts/reviews.py
       - name: Build pages, sitemap and robots.txt

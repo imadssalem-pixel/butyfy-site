@@ -1,0 +1,16 @@
+{
+  "_about": "Big beauty sales, by when they USUALLY happen. Used for 'Buy now or wait'. start = MM-DD it usually starts, days = how long it usually runs. rule 'black-friday' = the Friday after the 4th Thursday of November. regions = where it applies; stores = stores that run it (empty = most stores). Dates move every year: update start/days once a store announces the real dates (exact: YYYY-MM-DD beats start).",
+  "events": [
+    {"name": "Ulta Love Your Skin event", "regions": ["US"], "stores": ["Ulta"], "start": "12-28", "days": 21},
+    {"name": "Boxing Day sales", "regions": ["UK", "IE", "CA"], "stores": [], "start": "12-26", "days": 7},
+    {"name": "January sales", "regions": ["UK", "IE", "DE", "FR", "ES", "IT", "NL", "EU"], "stores": [], "start": "01-02", "days": 21},
+    {"name": "Ulta 21 Days of Beauty (spring)", "regions": ["US"], "stores": ["Ulta"], "start": "03-15", "days": 21},
+    {"name": "Amazon Big Spring Sale", "regions": ["US", "CA"], "stores": ["Amazon"], "start": "03-25", "days": 7},
+    {"name": "Sephora Spring Savings Event", "regions": ["US", "CA"], "stores": ["Sephora"], "start": "04-04", "days": 11},
+    {"name": "Amazon Prime Day", "regions": ["US", "UK", "CA", "DE", "FR", "ES", "IT", "NL", "IE"], "stores": ["Amazon"], "start": "07-08", "days": 4},
+    {"name": "Ulta 21 Days of Beauty (fall)", "regions": ["US"], "stores": ["Ulta"], "start": "09-14", "days": 21},
+    {"name": "Amazon Prime Big Deal Days", "regions": ["US", "UK", "CA", "DE", "FR", "ES", "IT", "NL", "IE"], "stores": ["Amazon"], "start": "10-07", "days": 2},
+    {"name": "Sephora Holiday Savings Event", "regions": ["US", "CA"], "stores": ["Sephora"], "start": "10-31", "days": 11},
+    {"name": "Black Friday and Cyber Monday", "regions": ["US", "UK", "CA", "DE", "FR", "ES", "IT", "NL", "IE", "EU"], "stores": [], "rule": "black-friday", "days": 4}
+  ]
+}

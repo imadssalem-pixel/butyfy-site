@@ -18,7 +18,7 @@ KEY = _m.group(0) if _m else KEY
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
 MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "40000"))
 MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "20000"))
-COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock"
+COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock,rrp_price"
 # Awin primary region -> Butyfy region, and the currency the region shows
 REGION = {"GB": "UK", "UK": "UK", "US": "US", "CA": "CA", "DE": "DE", "FR": "FR", "ES": "ES", "IT": "IT", "NL": "NL", "IE": "IE",
           **{c: "EU" for c in "AT BE PT FI LU GR SK SI LV LT EE MT CY".split()}}
@@ -51,11 +51,13 @@ def google_to_awin(r):
     if "title" not in r and "link" not in r:
         return r
     price = (r.get("sale_price") or r.get("price") or "").split()
+    was = (r.get("price") or "").split() if r.get("sale_price") else []
     return {"product_name": r.get("title"), "brand_name": r.get("brand"), "aw_deep_link": r.get("link"),
             "search_price": price[0] if price else "", "currency": price[1] if len(price) > 1 else "",
             "merchant_image_url": r.get("image_link"), "category_name": r.get("google_product_category") or "",
             "merchant_category": r.get("product_type") or "", "merchant_name": r.get("merchant_name") or "",
-            "in_stock": "0" if (r.get("availability") or "").lower().startswith("out") else "1", "ean": r.get("gtin")}
+            "in_stock": "0" if (r.get("availability") or "").lower().startswith("out") else "1", "ean": r.get("gtin"),
+            "rrp_price": was[0] if was else ""}
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "butyfy-feeds/1.0"}), timeout=120) as r:
@@ -116,6 +118,12 @@ def main():
             n += 1
             src = store_name(r.get("merchant_name") or f.get("Advertiser Name"))
             offer = {"source": src, "price": price, "url": r["aw_deep_link"]}
+            try:  # the store's "was"/RRP price, checked later by the fake-discount detector
+                was = round(float(r.get("rrp_price") or 0), 2)
+                if was > price:
+                    offer["was"] = was
+            except ValueError:
+                pass
             img = r.get("merchant_image_url") or r.get("aw_image_url") or None
             nm = re.sub(r"^" + re.escape(brand) + r"\s*[-:]?\s*", "", name, flags=re.I) or name
             k = norm(brand) + "|" + norm(nm)

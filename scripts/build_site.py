@@ -126,8 +126,83 @@ def sizes(n):
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
 
+def unit_price(price, size, region):
+    """Price per fl oz / oz in the US and Canada, per 100 ml / 100 g elsewhere."""
+    if price is None or not size or not size.get("v"):
+        return ""
+    if region in ("US", "CA"):
+        oz = size["v"] / (28.3495 if size["u"] == "g" else 29.5735)
+        return f'{money(price / oz, region)} / {"oz" if size["u"] == "g" else "fl oz"}'
+    return f'{money(price / size["v"] * 100, region)} / 100 {size["u"]}'
+
+def deal_flag(o, rg):
+    """Badge from the price history: fake discount, lowest in 90 days, % under or over the usual price."""
+    d = o.get("deal") or {}
+    if d.get("fake"):
+        return (f'<span class="flag bad" title="Butyfy price history">Fake sale? The store says it was {money(d["fake"]["was"], rg)}, '
+                f'but it cost at most {money(d["fake"]["max90"], rg)} here in the last 90 days</span>')
+    if d.get("low90"):
+        return f'<span class="flag">Lowest price in 90 days</span>'
+    if d.get("drop"):
+        return f'<span class="flag">{d["drop"]}% below its usual {money(d["usual"], rg)}</span>'
+    if d.get("high"):
+        return f'<span class="flag info">{d["high"]}% above its usual {money(d["usual"], rg)}</span>'
+    return ""
+
+def trust_note(o):
+    """Seller trust: eBay seller rating, and a warning when a marketplace price is far below other stores."""
+    t = o.get("trust") or {}
+    s = t.get("seller")
+    chk = t.get("check")
+    if chk == "low-rating":
+        return f'<span class="sig" style="color:#B03A2E">Check the seller first: {s["p"]:g}% positive ratings</span>'
+    if chk == "new-seller":
+        return f'<span class="sig" style="color:#B03A2E">Check the seller first: only {s["n"]} ratings</span>'
+    if chk == "too-cheap":
+        return '<span class="sig" style="color:#B03A2E">Much cheaper than other stores: check the seller and reviews before buying</span>'
+    if s:
+        return f'<span class="sig">Seller: {s["p"]:g}% positive, {s["n"]:,} ratings</span>'
+    return ""
+
+def door_price(o, rg):
+    """Short shipping line from data/stores.json: free shipping or not, the real total when the fee is known,
+    plus sales tax (US, Canada; UK and Europe prices include VAT)."""
+    if o.get("price") is None:
+        return ""
+    sh = o.get("ship") or {}
+    tax = " · + sales tax" if rg in ("US", "CA") else ""
+    ff, fee = sh.get("free_from"), sh.get("fee")
+    if ff == 0:
+        t = f'Free shipping ({sh["note"]})' if sh.get("note") else "Free shipping"
+    elif ff is not None and o["price"] >= ff:
+        t = "Free shipping"
+    elif ff is not None and fee is not None:
+        t = f'At your door: {money(o["price"] + fee, rg)} ({money(fee, rg)} shipping, free from {money(ff, rg)})'
+    elif ff is not None:
+        t = f'+ shipping (free from {money(ff, rg)})'
+    else:
+        return f'<span class="sig">{"+ shipping and tax at checkout" if tax else "VAT included, + shipping"}</span>'
+    return f'<span class="sig">{e(t + tax)}</span>'
+
+def wait_html(w):
+    """'Buy now or wait?' box for one region."""
+    if not w:
+        return ""
+    if w.get("why") == "low":
+        return '<p class="advice"><strong>Buy now or wait?</strong> Good time to buy: this is one of its lowest prices in the last 90 days.</p>'
+    if w.get("why") == "high":
+        return f'<p class="advice"><strong>Buy now or wait?</strong> It costs about {w["pct"]}% more than usual right now. If you can wait, the price often comes back down.</p>'
+    if w.get("event"):
+        ly = f' Last year this product was about {w["ly"]}% cheaper during it.' if w.get("ly") else ""
+        if w.get("now"):
+            return f'<p class="advice"><strong>Sale on now?</strong> {e(w["event"])}: usually on around this time, for about {w["ends"]} more days. Check the stores below for sale prices.{ly}</p>'
+        d = w["days"]
+        return f'<p class="advice"><strong>Buy now or wait?</strong> Next big sale: {e(w["event"])}, usually in about {d} {"day" if d == 1 else "days"}. If you are not in a hurry, it may be worth waiting.{ly}</p>'
+    return ""
+
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
+DUPES = json.load(open("data/dupes.json", encoding="utf-8")) if os.path.exists("data/dupes.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><!--LANGS--></nav>'
 FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
 
@@ -178,6 +253,15 @@ def compact(data):
     import urllib.parse
     stores, idx, out = [], {}, []
     for p in data["products"]:
+        dl = {}
+        for rg, offers in (p.get("offers") or {}).items():
+            pr = [o for o in offers if o.get("price") is not None]
+            d = (min(pr, key=lambda o: o["price"]).get("deal") or {}) if pr else {}
+            if d.get("fake"): dl[rg] = "fake"
+            elif d.get("low90"): dl[rg] = "low90"
+            elif d.get("drop"): dl[rg] = f'drop:{d["drop"]}'
+        if dl:
+            p = {**p, "dl": dl}
         q = urllib.parse.quote_plus(f'{p["brand"]} {p["name"]}')
         o2 = {}
         for rg, offers in (p.get("offers") or {}).items():
@@ -191,10 +275,10 @@ def compact(data):
                         idx[key] = len(stores); stores.append([o["source"], tpl])
                     lst.append(idx[key] if o.get("price") is None else [idx[key], o["price"]])
                 else:
-                    lst.append({k: v for k, v in o.items() if v is not None})
+                    lst.append({k: v for k, v in o.items() if v is not None and k in ("source", "price", "url")})
             if lst:
                 o2[rg] = lst
-        q2 = {k: v for k, v in p.items() if k != "offers" and v not in (None, "", [])}
+        q2 = {k: v for k, v in p.items() if k not in ("offers", "wait") and v not in (None, "", [])}
         q2["o"] = o2
         out.append(q2)
     d = {k: v for k, v in data.items() if k != "products"}
@@ -290,6 +374,7 @@ def main():
     def base_name(n):
         return re.sub(r"\s+", " ", SIZE_STRIP.sub(" ", n.lower())).strip(" ,-–")
     rank_key = lambda q: (q.get("rank") or 9999, q["name"])
+    by_id = {q["id"]: q for q in prods}
     groups, by_type, by_brand = {}, {}, {}
     for q in sorted(prods, key=rank_key):
         groups.setdefault((q["brand"].lower(), base_name(q["name"])), []).append(q)
@@ -303,7 +388,46 @@ def main():
                else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
         return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
                 f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
-                f'<span style="font-size:12px;color:var(--muted)">{e(q["brand"])}</span><span style="font-size:13px;font-weight:600;line-height:1.25">{e(sizes(q["name"]))}</span>{low_price(q)}</a>')
+                f'<span style="font-size:12px;color:var(--muted)">{e(q["brand"])}</span><span style="font-size:13px;font-weight:600;line-height:1.25">{e(sizes(q["name"]))}</span>{low_price(q)}'
+                + (f'<span style="font-size:11px;color:var(--muted)">{unit_price(min(o["price"] for o in q["offers"]["US"] if o.get("price") is not None), q["size"], "US")}</span>' if unit_of(q) else "") + '</a>')
+    def unit_of(q):
+        pr = [o["price"] for o in q["offers"].get("US", []) if o.get("price") is not None]
+        return min(pr) / q["size"]["v"] if pr and q.get("size") else None
+    def dupes_html(p):
+        """Smart alternatives: other brands with similar key ingredients (data/dupes.json), cheapest first."""
+        items = []
+        for d in DUPES.get(p["id"], []):
+            q = by_id.get(d["id"])
+            if q:
+                items.append((q, d))
+        if not items:
+            return ""
+        mine = [o["price"] for o in p["offers"].get("US", []) if o.get("price") is not None]
+        mu = unit_of(p)
+        cards = []
+        for q, d in items:
+            qp = [o["price"] for o in q["offers"].get("US", []) if o.get("price") is not None]
+            qu = unit_of(q)
+            save = ""
+            if mu and qu and qu < mu * 0.95 and p["size"]["u"] == q["size"]["u"]:
+                save = f'{round((1 - qu / mu) * 100)}% cheaper per {"fl oz" if q["size"]["u"] == "ml" else "oz"}'
+            elif mine and qp and min(qp) < min(mine) * 0.95:
+                save = f'{round((1 - min(qp) / min(mine)) * 100)}% cheaper'
+            cards.append((0 if save else 1, q, d, save))
+        cards.sort(key=lambda c: (c[0], -c[2]["score"]))
+        shared = ", ".join(items[0][1]["shared"][:4])
+        def card(q, d, save):
+            pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if q.get("image")
+                   else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
+            return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
+                    f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
+                    f'<span style="font-size:12px;color:var(--muted)">{e(q["brand"])}</span><span style="font-size:13px;font-weight:600;line-height:1.25">{e(sizes(q["name"]))}</span>'
+                    + (f'<span class="flag">{save}</span>' if save else "") + low_price(q)
+                    + f'<span style="font-size:11px;color:var(--muted)">Shares: {e(", ".join(d["shared"][:3]))}</span></a>')
+        return (f'<section style="margin-top:28px" id="dupes"><h2 class="display" style="font-size:22px;margin:0 0 4px">Smart alternatives: similar key ingredients</h2>'
+                f'<p class="sub" style="margin:0 0 12px;font-size:13px">Other brands whose ingredient lists share the key ingredients of this one (like {e(shared)}). '
+                'Matched from published ingredient lists: the same ingredients don&rsquo;t always mean the same amounts or results.</p>'
+                f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(card(q, d, sv) for _, q, d, sv in cards)}</div></section>')
     def strip_html(title, items):
         if not items:
             return ""
@@ -325,7 +449,7 @@ def main():
                     break
         skip = {q["id"] for q in same} | {p["id"]}
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
-        return (strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
+        return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
                 + strip_html(f"More from {p['brand']}", brand))
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
@@ -335,13 +459,15 @@ def main():
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]
-            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}</div>'
+            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
+                           + (f'<span class="sig">{unit_price(o["price"], p.get("size"), rg)}</span>' if o.get("price") is not None and p.get("size") else "")
+                           + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + '</div>'
                            f'<div style="display:flex;align-items:center;gap:10px">'
                            + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
                            + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a></div></li>' for i, o in enumerate(offs))
             summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>{"lowest of " + str(len(priced)) + " stores, at " if len(priced) > 1 else "at "}{e(priced[0]["source"])}</span></p>'
                        if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
-            sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}'
+            sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}{wait_html((p.get("wait") or {}).get(rg))}'
                             f'<ul class="offers">{rows}</ul></section>')
             if priced:
                 offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],

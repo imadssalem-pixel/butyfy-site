@@ -36,3 +36,12 @@ DNS changes can take up to a few hours. Check GitHub's current values in its Pag
 4. The workflow runs every Friday 08:00 Cairo time (or from the Actions tab with "Run workflow").
 
 Prices in the sheet are entered by hand from each store's page, with affiliate links once the Amazon and Noon affiliate accounts are approved. Automatic Amazon prices come later, through Amazon's Creators API, once the Associates account has qualifying sales.
+
+## Smart price features (added 2026-12-11)
+
+- **Price per unit**: `scripts/smart_prices.py` reads each product's size from its name or from Open Beauty Facts and the site shows price per fl oz (US, Canada) or per 100 ml / 100 g. Home page sort: "Best value".
+- **Price history and fake-sale check**: every scheduled build saves prices to `data/price-history.json`. After 30 days a store's price gets flags: lowest in 90 days, % below or above its usual price, or "Fake sale?" when the store's "was" price (Awin RRP, eBay original price) was never charged in 90 days.
+- **At your door**: shipping rules per store in `data/stores.json` (free-shipping minimum, fee), plus sales tax (US, Canada) or VAT included.
+- **Buy now or wait**: `data/sale-calendar.json` lists the big sales and when they usually start. Update the dates when stores announce them.
+- **Dupe finder**: `scripts/dupes.py` (workflow "Find dupes", monthly) fetches ingredient lists from Open Beauty Facts and matches other brands with the same key ingredients into `data/dupes.json`.
+- **Seller trust**: eBay seller rating, and a warning on marketplace prices far below every other store.
