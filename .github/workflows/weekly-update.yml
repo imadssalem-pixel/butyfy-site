@@ -36,6 +36,9 @@ jobs:
           EPN_CAMPAIGN_ID: ${{ vars.EPN_CAMPAIGN_ID || '5339273047' }}
           EBAY_MODE: ${{ github.event_name == 'push' && 'cache' || 'live' }}
         run: |
+          # A queued run checks out an old commit: load the newest saved eBay results first, so this
+          # run adds to them instead of overwriting them (that wiped 4,000 results on 2026-12-11).
+          if [ "$EBAY_MODE" = live ]; then git fetch -q origin main && git checkout origin/main -- data/ebay.json || true; fi
           python scripts/ebay_enrich.py
           if [ "$EBAY_MODE" = live ] && [ -f data/ebay.json ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
