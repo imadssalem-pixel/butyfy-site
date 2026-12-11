@@ -37,7 +37,7 @@ def apply(data, cache):
     added = photos = 0
     for p in data["products"]:
         c = cache.get(p["id"])
-        if not c:
+        if not c or "price" not in c:
             continue
         us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
         us.append({"source": "eBay", "price": c["price"], "url": c["url"]})
@@ -69,8 +69,14 @@ def main():
               "account-deletion exemption):", ex); return
     limit = int(os.environ.get("EBAY_MAX_CALLS", "4500"))
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
-    # search the products we have not checked yet first, then refresh the oldest
-    todo = sorted(data["products"], key=lambda p: p["id"] in cache)
+    # Order: never-checked products first; within those, products with no photo from any other
+    # source (Open Beauty Facts / store feeds) first, then the most popular. Then refresh the rest.
+    obf = json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") else {}
+    def rank(p):
+        try: return int(p.get("rank") or 99999)
+        except (TypeError, ValueError): return 99999
+    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, bool(p.get("image")) or p["id"] in obf, rank(p)))
+    today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     for p in todo:
         if calls >= limit:
@@ -87,6 +93,7 @@ def main():
         good = [i for i in items if brand in i.get("title", "").lower().replace("'", "")
                 and i.get("price", {}).get("currency") == "USD"]
         if not good:
+            cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
         best = min(good, key=lambda i: float(i["price"]["value"]))
         c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")}
