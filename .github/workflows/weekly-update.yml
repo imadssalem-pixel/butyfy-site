@@ -61,6 +61,11 @@ jobs:
         env:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
         run: python scripts/build_site.py
+      - name: Daily Pinterest pins from real prices (dist/pins/feed.xml, auto-published by Pinterest)
+        continue-on-error: true
+        run: |
+          pip install -q pillow
+          python scripts/make_pins.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
