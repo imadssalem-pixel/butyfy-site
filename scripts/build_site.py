@@ -491,6 +491,12 @@ def main():
                 {"@type": "ListItem", "position": 1, "name": "Butyfy", "item": f"{SITE}/"},
                 {"@type": "ListItem", "position": 2, "name": cat, "item": f"{SITE}/all-products.html"},
                 {"@type": "ListItem", "position": 3, "name": f'{p["brand"]} {p["name"]}'}]}
+        else:
+            # Priced or reviewed pages get the breadcrumb too, next to the Product (rich result trail in Google).
+            ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Butyfy", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": cat, "item": f"{SITE}/all-products.html"},
+                {"@type": "ListItem", "position": 3, "name": f'{p["brand"]} {p["name"]}'}]}]}
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
@@ -657,7 +663,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                 "User-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\n"
                 f"Sitemap: {SITE}/sitemap.xml\n")
     with open("dist/llms.txt", "w", encoding="utf-8") as f:
-        f.write("# Butyfy\n\n> Butyfy is a free beauty price-comparison site. It helps shoppers find skincare, makeup, hair care and fragrance at the best price across stores such as Amazon, Walmart, Target, Ulta, Sephora, Boots, Lookfantastic, Douglas, Notino, noon and iHerb, in the US, UK, Canada, Europe, Egypt, Saudi Arabia, the UAE and Iraq. The site is available in English, French, Spanish, German and Arabic.\n\n"
+        f.write("# Butyfy\n\n> Butyfy is a free beauty price-comparison site. It helps shoppers find skincare, makeup, hair care and fragrance at the best price across stores such as Amazon, Walmart, Target, Ulta, Sephora, Boots, Lookfantastic, Douglas, Notino, eBay and iHerb, in the United States, the United Kingdom, Canada and Europe (Germany, France, Spain, Italy, the Netherlands, Ireland and more). The site is available in English, French, Spanish and German.\n\n"
                 "Butyfy does not sell products itself. Each product page links to the stores that carry it so shoppers can compare.\n\n"
                 "## Buying guides\n\n"
                 + "".join(f"- [{t_}]({SITE}{lpath(l_, '/' + s_ + '.html')}): {d_}\n" for l_, s_, t_, d_ in guide_index if l_ == "en")
