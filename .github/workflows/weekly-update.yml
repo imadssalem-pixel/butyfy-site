@@ -61,6 +61,9 @@ jobs:
         env:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
         run: python scripts/build_site.py
+      - name: Extra pages (comparisons, price drops, price history, routine quiz, ingredient badges, saved list, seasonal pages)
+        continue-on-error: true
+        run: python scripts/build_extras.py
       - name: Daily Pinterest pins from real prices (dist/pins/feed.xml, auto-published by Pinterest)
         continue-on-error: true
         run: |
