@@ -66,6 +66,8 @@ jobs:
         run: |
           pip install -q pillow
           python scripts/make_pins.py
+          # Copy of the scheduled-pins CSV in the log, so the daily task can read it for Pinterest's CSV import
+          echo "=====PINS-CSV-BEGIN====="; cat dist/pins/upcoming.csv || true; echo "=====PINS-CSV-END====="
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
