@@ -24,6 +24,9 @@ SITE = "https://butyfy.com"
 START = dt.date(2026, 12, 11)   # first day of the feed: Pinterest only pins items it has not seen
 PER_DAY = 4
 KEEP_DAYS = 30                  # items kept in the feed
+AHEAD = 35                      # days of future pins made now, for Pinterest's scheduled CSV upload
+BOARD = "Beauty Buying Guides"  # Pinterest board the CSV pins go to
+POST_HOURS = (13, 15, 17, 19)   # UTC publish times (US morning to afternoon)
 W, H = 1000, 1500
 FONT_DIR = os.path.join(os.path.dirname(__file__), "fonts")
 
@@ -365,7 +368,8 @@ def main():
     first = max(START, today - dt.timedelta(days=KEEP_DAYS - 1))
     items = []
     day = first
-    while day <= today and pool:
+    last = today + dt.timedelta(days=AHEAD)
+    while day <= last and pool:
         for i, (kind, key, obj, extra) in enumerate(pick_for_day(pool, day)):
             h = int(hashlib.md5(f"{day}{key}".encode()).hexdigest(), 16)
             pal = PALETTES[h % len(PALETTES)]
@@ -381,9 +385,21 @@ def main():
             items.append({"title": title[:100], "link": link + "?utm_source=pinterest&utm_medium=rss",
                           "desc": describe(kind, obj, extra)[:500], "img": f"{SITE}/pins/{fn}",
                           "guid": f"{SITE}/pins/{fn}",
-                          "date": dt.datetime.combine(day, dt.time(7, i * 5), dt.timezone.utc)})
+                          "date": dt.datetime.combine(day, dt.time(POST_HOURS[i % len(POST_HOURS)], 0), dt.timezone.utc),
+                          "kw": "budget beauty, beauty deals, skincare, price comparison"})
         day += dt.timedelta(days=1)
     items.sort(key=lambda it: it["date"], reverse=True)
+    # Pinterest no longer offers RSS auto-publish (Dec 2026), so future pins go in a CSV for
+    # Settings > Import content > Upload .csv: "Publish date" in the future schedules each pin.
+    import csv
+    with open("dist/pins/upcoming.csv", "w", newline="", encoding="utf-8") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"])
+        for it in sorted(items, key=lambda it: it["date"]):
+            if it["date"].date() > today:
+                wr.writerow([it["title"], it["img"], BOARD, "", it["desc"], it["link"].replace("utm_medium=rss", "utm_medium=csv"),
+                             it["date"].strftime("%Y-%m-%dT%H:%M:%S"), it["kw"]])
+    items = [it for it in items if it["date"].date() <= today]  # the RSS feed only lists pins up to today
     e = lambda s: html.escape(s, quote=True)
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">', "<channel>",
@@ -399,7 +415,7 @@ def main():
                 "</item>"]
     rss += ["</channel>", "</rss>"]
     open("dist/pins/feed.xml", "w", encoding="utf-8").write("\n".join(rss))
-    print(f"make_pins: {len(items)} pins in feed ({first} to {today})")
+    print(f"make_pins: {len(items)} pins in feed ({first} to {today}), upcoming.csv to {last}")
 
 
 if __name__ == "__main__":
