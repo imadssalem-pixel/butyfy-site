@@ -1,0 +1,53 @@
+/* Butyfy extras: badges, price history, tiles, comparison tables, quiz, hearts */
+.xrow { display: flex; gap: 8px; margin: 4px 0 8px; }
+.xheart { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.xheart[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); }
+.xheart.xcard { position: absolute; top: 6px; right: 6px; min-height: 34px; width: 34px; padding: 0; font-size: 18px; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.12); z-index: 1; }
+.xtile .xheart { justify-self: start; min-height: 34px; padding: 0 10px; font-size: 13px; }
+.xbadges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.xb { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.xb.ok { color: var(--best); }
+.xb.act { color: var(--accent); background: var(--tint); border-color: transparent; }
+.xb.suit { color: var(--ink); }
+.xnote { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+.xhist h2 { margin: 0; }
+.xchart { width: 100%; height: auto; margin-top: 8px; }
+.xchart polyline { stroke: var(--accent); stroke-width: 2.5; }
+.xchart circle { fill: var(--accent); }
+.xchart .ax { stroke: var(--line); }
+.xchart text { font-size: 12px; fill: var(--muted); font-family: var(--font-body); }
+.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+.xtile { display: grid; gap: 4px; align-content: start; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.xtile[hidden] { display: none; }
+.xpic { aspect-ratio: 1; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.xpic img { width: 100%; height: 100%; object-fit: contain; padding: 7%; box-sizing: border-box; mix-blend-mode: multiply; }
+.xpic .ini { font: 800 34px var(--font-display); color: var(--accent); }
+.xbrand { font-size: 12px; color: var(--muted); }
+.xname { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.bp { font-size: 13px; color: var(--muted); }
+.bp strong { color: var(--best); font-size: 16px; }
+.xstrip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; }
+.xstrip a { flex: 0 0 auto; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+.xvs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+.xvs-p { display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.xvs-p .xlink { color: var(--accent); font-weight: 600; font-size: 14px; }
+.xvs-mid { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 800 16px var(--font-display); }
+.xtable { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; font-size: 15px; margin: 12px 0; }
+.xtable th, .xtable td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.xtable thead th { border-top: 0; font-size: 14px; }
+.xtable th[scope="row"] { color: var(--muted); font-weight: 600; width: 26%; }
+.xlist { columns: 2 300px; padding-inline-start: 20px; }
+.xlist li { margin-bottom: 6px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.xquiz fieldset { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin: 0 0 14px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.xquiz legend { font-weight: 700; padding: 0 6px; }
+.xquiz label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.xquiz label:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+.xbtn { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+.xstep { margin-top: 22px; }
+.xstep h2 { font-size: 20px; margin: 0 0 4px; }
+.xtotal { font-size: 18px; font-weight: 700; margin-top: 18px; }
+@media (max-width: 520px) { .xvs { grid-template-columns: 1fr 1fr; gap: 8px; } .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 700px) { header nav a[href="/price-drops.html"], #xsavednav { display: none; } }
+.xvs .xpic { max-height: 240px; aspect-ratio: auto; height: 200px; }
