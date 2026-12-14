@@ -1,16 +1,418 @@
 [
-{"slug":"tip-sheet-mask","guide":"guide-affordable-korean-skincare","art":"mask","color":"#C42563","tag":"Skincare tip","title":"How to use a sheet mask the right way","steps":["Cleanse and use toner first","Unfold the mask and line up the eyes","Press out air bubbles, leave 15–20 min","Pat the leftover essence into skin","Seal with moisturizer"]},
-{"slug":"tip-skincare-order","guide":"guide-drugstore-moisturizers","art":"face","color":"#1F1B2E","tag":"Skincare tip","title":"The right order to apply skincare","steps":["Cleanser","Toner or essence","Serum (thinnest first)","Moisturizer","Sunscreen in the morning"]},
-{"slug":"tip-hyaluronic-damp-skin","guide":"guide-hyaluronic-acid-serums","art":"drop","color":"#0F6E5C","tag":"Skincare trick","title":"Make hyaluronic acid actually hydrate","steps":["Apply on damp skin, not dry","Use 2–3 drops only","Press in, don’t rub","Seal with moisturizer right away"]},
-{"slug":"tip-sunscreen-amount","guide":"guide-face-sunscreens","art":"sun","color":"#D9822B","tag":"Sun tip","title":"Are you using enough sunscreen?","steps":["Two finger-lengths for face and neck","Apply as the last skincare step","Reapply every 2 hours outdoors","Reapply after swimming or sweating"]},
-{"slug":"tip-double-cleansing","guide":"guide-micellar-water","art":"face","color":"#7A2E8E","tag":"Skincare trick","title":"Double cleansing in 2 easy steps","steps":["Step 1: oil cleanser or micellar water melts makeup and SPF","Step 2: gentle gel or cream cleanser","Do it at night only","Pat dry, then serum"]},
-{"slug":"tip-retinol-sandwich","guide":"guide-retinol-beginners","art":"drop","color":"#1F1B2E","tag":"Retinol trick","title":"The retinol sandwich for sensitive skin","steps":["Thin layer of moisturizer","Pea-size retinol on top","Another layer of moisturizer","Start 2 nights a week","Always wear SPF the next day"]},
-{"slug":"tip-perfume-last-longer","guide":"guide-best-selling-perfumes","art":"perfume","color":"#C42563","tag":"Fragrance trick","title":"Make your perfume last all day","steps":["Spray on moisturized skin","Pulse points: wrists, neck, behind ears","Don’t rub your wrists together","Mist your hair from a distance","Keep the bottle away from heat and light"]},
-{"slug":"tip-foundation-heat","guide":"guide-drugstore-foundations","art":"face","color":"#D9822B","tag":"Makeup trick","title":"Keep foundation on in hot weather","steps":["Use a mattifying primer","Thin layers, built up where needed","Set with powder on the T-zone","Finish with setting spray","Blot, don’t add more powder"]},
-{"slug":"tip-frizz-free-blowdry","guide":"guide-frizzy-hair-humidity","art":"hair","color":"#7A2E8E","tag":"Hair trick","title":"Frizz-free blow-dry in humid weather","steps":["Squeeze water with a microfiber towel","Leave-in conditioner on damp hair","Heat protectant every time","Dry with the nozzle pointing down","Finish with a drop of hair oil"]},
-{"slug":"tip-hair-mask-routine","guide":"guide-damaged-hair","art":"hair","color":"#0F6E5C","tag":"Hair tip","title":"Hair mask routine for damaged hair","steps":["Shampoo, then squeeze out water","Mask from mid-lengths to ends","Leave 5–10 minutes (or under a warm towel)","Rinse with cool water","Use once or twice a week"]},
-{"slug":"tip-body-lotion-3-minutes","guide":"guide-body-lotions-dry-skin","art":"drop","color":"#C42563","tag":"Body tip","title":"The 3-minute rule for dry skin","steps":["Short, lukewarm showers","Pat skin, don’t rub dry","Lotion within 3 minutes","Thicker cream on elbows, knees and heels"]},
-{"slug":"tip-mascara-no-clumps","guide":"guide-drugstore-mascaras","art":"eye","color":"#1F1B2E","tag":"Makeup trick","title":"Mascara without clumps","steps":["Curl lashes first","Wipe extra off the wand","Wiggle at the root, then pull up","Second coat before the first dries","Comb through with a clean spoolie"]},
-{"slug":"tip-vitamin-c-storage","guide":"guide-vitamin-c-serums","art":"drop","color":"#D9822B","tag":"Skincare tip","title":"Keep vitamin C serum working longer","steps":["Choose dark or airless bottles","Close the cap right away","Store cool, away from sunlight","Turned dark orange? Replace it","Use in the morning under SPF"]},
-{"slug":"tip-dandruff-shampoo","guide":"guide-dandruff-shampoos","art":"hair","color":"#0F6E5C","tag":"Hair tip","title":"Use dandruff shampoo the right way","steps":["Massage into the scalp, not the lengths","Leave on for 3–5 minutes","Rinse well","Use 2–3 times a week","Switch actives if it stops working"]}
+ {
+  "slug": "tip-sheet-mask",
+  "guide": "guide-affordable-korean-skincare",
+  "art": "mask",
+  "color": "#C42563",
+  "tag": "Skincare tip",
+  "title": "How to use a sheet mask the right way",
+  "steps": [
+   "Cleanse and use toner first",
+   "Unfold the mask and line up the eyes",
+   "Press out air bubbles, leave 15–20 min",
+   "Pat the leftover essence into skin",
+   "Seal with moisturizer"
+  ]
+ },
+ {
+  "slug": "tip-skincare-order",
+  "guide": "guide-drugstore-moisturizers",
+  "art": "face",
+  "color": "#1F1B2E",
+  "tag": "Skincare tip",
+  "title": "The right order to apply skincare",
+  "steps": [
+   "Cleanser",
+   "Toner or essence",
+   "Serum (thinnest first)",
+   "Moisturizer",
+   "Sunscreen in the morning"
+  ]
+ },
+ {
+  "slug": "tip-hyaluronic-damp-skin",
+  "guide": "guide-hyaluronic-acid-serums",
+  "art": "drop",
+  "color": "#0F6E5C",
+  "tag": "Skincare trick",
+  "title": "Make hyaluronic acid actually hydrate",
+  "steps": [
+   "Apply on damp skin, not dry",
+   "Use 2–3 drops only",
+   "Press in, don’t rub",
+   "Seal with moisturizer right away"
+  ]
+ },
+ {
+  "slug": "tip-sunscreen-amount",
+  "guide": "guide-face-sunscreens",
+  "art": "sun",
+  "color": "#D9822B",
+  "tag": "Sun tip",
+  "title": "Are you using enough sunscreen?",
+  "steps": [
+   "Two finger-lengths for face and neck",
+   "Apply as the last skincare step",
+   "Reapply every 2 hours outdoors",
+   "Reapply after swimming or sweating"
+  ]
+ },
+ {
+  "slug": "tip-double-cleansing",
+  "guide": "guide-micellar-water",
+  "art": "face",
+  "color": "#7A2E8E",
+  "tag": "Skincare trick",
+  "title": "Double cleansing in 2 easy steps",
+  "steps": [
+   "Step 1: oil cleanser or micellar water melts makeup and SPF",
+   "Step 2: gentle gel or cream cleanser",
+   "Do it at night only",
+   "Pat dry, then serum"
+  ]
+ },
+ {
+  "slug": "tip-retinol-sandwich",
+  "guide": "guide-retinol-beginners",
+  "art": "drop",
+  "color": "#1F1B2E",
+  "tag": "Retinol trick",
+  "title": "The retinol sandwich for sensitive skin",
+  "steps": [
+   "Thin layer of moisturizer",
+   "Pea-size retinol on top",
+   "Another layer of moisturizer",
+   "Start 2 nights a week",
+   "Always wear SPF the next day"
+  ]
+ },
+ {
+  "slug": "tip-perfume-last-longer",
+  "guide": "guide-best-selling-perfumes",
+  "art": "perfume",
+  "color": "#C42563",
+  "tag": "Fragrance trick",
+  "title": "Make your perfume last all day",
+  "steps": [
+   "Spray on moisturized skin",
+   "Pulse points: wrists, neck, behind ears",
+   "Don’t rub your wrists together",
+   "Mist your hair from a distance",
+   "Keep the bottle away from heat and light"
+  ]
+ },
+ {
+  "slug": "tip-foundation-heat",
+  "guide": "guide-drugstore-foundations",
+  "art": "face",
+  "color": "#D9822B",
+  "tag": "Makeup trick",
+  "title": "Keep foundation on in hot weather",
+  "steps": [
+   "Use a mattifying primer",
+   "Thin layers, built up where needed",
+   "Set with powder on the T-zone",
+   "Finish with setting spray",
+   "Blot, don’t add more powder"
+  ]
+ },
+ {
+  "slug": "tip-frizz-free-blowdry",
+  "guide": "guide-frizzy-hair-humidity",
+  "art": "hair",
+  "color": "#7A2E8E",
+  "tag": "Hair trick",
+  "title": "Frizz-free blow-dry in humid weather",
+  "steps": [
+   "Squeeze water with a microfiber towel",
+   "Leave-in conditioner on damp hair",
+   "Heat protectant every time",
+   "Dry with the nozzle pointing down",
+   "Finish with a drop of hair oil"
+  ]
+ },
+ {
+  "slug": "tip-hair-mask-routine",
+  "guide": "guide-damaged-hair",
+  "art": "hair",
+  "color": "#0F6E5C",
+  "tag": "Hair tip",
+  "title": "Hair mask routine for damaged hair",
+  "steps": [
+   "Shampoo, then squeeze out water",
+   "Mask from mid-lengths to ends",
+   "Leave 5–10 minutes (or under a warm towel)",
+   "Rinse with cool water",
+   "Use once or twice a week"
+  ]
+ },
+ {
+  "slug": "tip-body-lotion-3-minutes",
+  "guide": "guide-body-lotions-dry-skin",
+  "art": "drop",
+  "color": "#C42563",
+  "tag": "Body tip",
+  "title": "The 3-minute rule for dry skin",
+  "steps": [
+   "Short, lukewarm showers",
+   "Pat skin, don’t rub dry",
+   "Lotion within 3 minutes",
+   "Thicker cream on elbows, knees and heels"
+  ]
+ },
+ {
+  "slug": "tip-mascara-no-clumps",
+  "guide": "guide-drugstore-mascaras",
+  "art": "eye",
+  "color": "#1F1B2E",
+  "tag": "Makeup trick",
+  "title": "Mascara without clumps",
+  "steps": [
+   "Curl lashes first",
+   "Wipe extra off the wand",
+   "Wiggle at the root, then pull up",
+   "Second coat before the first dries",
+   "Comb through with a clean spoolie"
+  ]
+ },
+ {
+  "slug": "tip-vitamin-c-storage",
+  "guide": "guide-vitamin-c-serums",
+  "art": "drop",
+  "color": "#D9822B",
+  "tag": "Skincare tip",
+  "title": "Keep vitamin C serum working longer",
+  "steps": [
+   "Choose dark or airless bottles",
+   "Close the cap right away",
+   "Store cool, away from sunlight",
+   "Turned dark orange? Replace it",
+   "Use in the morning under SPF"
+  ]
+ },
+ {
+  "slug": "tip-dandruff-shampoo",
+  "guide": "guide-dandruff-shampoos",
+  "art": "hair",
+  "color": "#0F6E5C",
+  "tag": "Hair tip",
+  "title": "Use dandruff shampoo the right way",
+  "steps": [
+   "Massage into the scalp, not the lengths",
+   "Leave on for 3–5 minutes",
+   "Rinse well",
+   "Use 2–3 times a week",
+   "Switch actives if it stops working"
+  ]
+ },
+ {
+  "slug": "tip-lip-scrub",
+  "guide": "guide-lip-balms",
+  "art": "face",
+  "color": "#C42563",
+  "tag": "Lip tip",
+  "title": "Soft lips in 2 minutes",
+  "steps": [
+   "Wet lips with warm water for 30 sec",
+   "Rub gently with a soft toothbrush or sugar scrub",
+   "Rinse and pat dry",
+   "Apply a thick balm right away",
+   "Repeat 2 times a week, not daily"
+  ]
+ },
+ {
+  "slug": "tip-niacinamide-layering",
+  "guide": "guide-niacinamide-serums",
+  "art": "drop",
+  "color": "#0F6E5C",
+  "tag": "Skincare trick",
+  "title": "How to layer niacinamide",
+  "steps": [
+   "Apply on clean, dry skin",
+   "Use 2–3 drops, after toner",
+   "Pairs well with hyaluronic acid",
+   "Use vitamin C in the morning, niacinamide at night if you sting",
+   "Finish with moisturizer"
+  ]
+ },
+ {
+  "slug": "tip-spot-treatment",
+  "guide": "guide-acne-treatments",
+  "art": "face",
+  "color": "#7A2E8E",
+  "tag": "Acne tip",
+  "title": "Use spot treatment the smart way",
+  "steps": [
+   "Cleanse and dry the area fully",
+   "Dab a thin layer only on the spot",
+   "Let it dry for 2 minutes",
+   "Moisturize around it, not over it",
+   "Don't pick, it scars and spreads"
+  ]
+ },
+ {
+  "slug": "tip-dry-shampoo",
+  "guide": "guide-damaged-hair",
+  "art": "hair",
+  "color": "#D9822B",
+  "tag": "Hair trick",
+  "title": "Dry shampoo that actually works",
+  "steps": [
+   "Spray at night, not in the morning",
+   "Hold the can 20 cm from roots",
+   "Lift hair in sections",
+   "Leave 5 minutes, then massage in",
+   "Brush out the white cast"
+  ]
+ },
+ {
+  "slug": "tip-hair-oil-amount",
+  "guide": "guide-hair-oils",
+  "art": "hair",
+  "color": "#1F1B2E",
+  "tag": "Hair tip",
+  "title": "How much hair oil to use",
+  "steps": [
+   "Short hair: 1–2 drops",
+   "Shoulder length: 3–4 drops",
+   "Long hair: 5–6 drops",
+   "Warm it between your palms",
+   "Apply mid-lengths to ends only"
+  ]
+ },
+ {
+  "slug": "tip-deodorant-night",
+  "guide": "guide-deodorants",
+  "art": "drop",
+  "color": "#0F6E5C",
+  "tag": "Body trick",
+  "title": "Why to put antiperspirant on at night",
+  "steps": [
+   "Apply to clean, fully dry skin",
+   "Do it before bed",
+   "It blocks sweat ducts overnight",
+   "Still works after a morning shower",
+   "Skip right after shaving to avoid sting"
+  ]
+ },
+ {
+  "slug": "tip-reapply-sunscreen-makeup",
+  "guide": "guide-sunscreen-hot-weather",
+  "art": "sun",
+  "color": "#D9822B",
+  "tag": "Sun tip",
+  "title": "Reapply sunscreen over makeup",
+  "steps": [
+   "Blot oil with a tissue first",
+   "Use an SPF mist or powder",
+   "Hold mist 20 cm away, 3 passes",
+   "Or press SPF cushion with a sponge",
+   "Reapply every 2 hours outdoors"
+  ]
+ },
+ {
+  "slug": "tip-foundation-shade",
+  "guide": "guide-drugstore-foundations",
+  "art": "face",
+  "color": "#C42563",
+  "tag": "Makeup trick",
+  "title": "Find your foundation shade",
+  "steps": [
+   "Test on your jawline, not your hand",
+   "Swatch 3 close shades side by side",
+   "Check in daylight by a window",
+   "Wait 10 minutes, it can darken",
+   "The one that disappears is yours"
+  ]
+ },
+ {
+  "slug": "tip-mascara-3-months",
+  "guide": "guide-drugstore-mascaras",
+  "art": "eye",
+  "color": "#7A2E8E",
+  "tag": "Makeup tip",
+  "title": "Replace mascara every 3 months",
+  "steps": [
+   "Write the open date on the tube",
+   "Don't pump the wand, it adds air",
+   "Smells odd or clumps? Toss it",
+   "Never share mascara",
+   "New tube after an eye infection"
+  ]
+ },
+ {
+  "slug": "tip-perfume-storage",
+  "guide": "guide-arabic-perfumes",
+  "art": "perfume",
+  "color": "#1F1B2E",
+  "tag": "Fragrance tip",
+  "title": "Store perfume so it lasts years",
+  "steps": [
+   "Keep it away from sunlight",
+   "Not in the bathroom: heat and steam",
+   "Keep the cap on",
+   "Store in its box in a drawer",
+   "Cool, dark and steady is best"
+  ]
+ },
+ {
+  "slug": "tip-60-second-cleanse",
+  "guide": "guide-cerave-vs-cetaphil",
+  "art": "face",
+  "color": "#0F6E5C",
+  "tag": "Skincare trick",
+  "title": "The 60-second cleansing rule",
+  "steps": [
+   "Wet face with lukewarm water",
+   "Massage cleanser for a full 60 seconds",
+   "Include hairline and jaw",
+   "Rinse well, pat dry",
+   "Apply serum while skin is damp"
+  ]
+ },
+ {
+  "slug": "tip-scalp-massage",
+  "guide": "guide-hair-loss-shampoos",
+  "art": "hair",
+  "color": "#C42563",
+  "tag": "Hair tip",
+  "title": "A 4-minute scalp massage routine",
+  "steps": [
+   "Use fingertips, not nails",
+   "Small circles from front to back",
+   "Press, hold, release",
+   "4 minutes a day",
+   "Pair with a gentle shampoo"
+  ]
+ },
+ {
+  "slug": "tip-vitamin-c-morning",
+  "guide": "guide-vitamin-c-serums",
+  "art": "sun",
+  "color": "#7A2E8E",
+  "tag": "Skincare tip",
+  "title": "Why vitamin C goes on in the morning",
+  "steps": [
+   "Cleanse, then pat dry",
+   "Apply 3–4 drops of vitamin C",
+   "Wait 1 minute",
+   "Moisturizer next",
+   "Sunscreen last: they work better together"
+  ]
+ },
+ {
+  "slug": "tip-find-a-dupe",
+  "guide": "guide-serum-dupes",
+  "art": "drop",
+  "color": "#D9822B",
+  "tag": "Money trick",
+  "title": "Find a cheaper dupe in 3 steps",
+  "steps": [
+   "Read the first 5 ingredients",
+   "Note the key active and its %",
+   "Search another brand with the same active",
+   "Compare price per ml",
+   "Patch test before switching"
+  ]
+ }
 ]

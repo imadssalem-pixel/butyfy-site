@@ -45,6 +45,10 @@
   {
    "slug": "tip-foundation-heat",
    "title": "Keep foundation on in hot weather"
+  },
+  {
+   "slug": "tip-foundation-shade",
+   "title": "Find your foundation shade"
   }
  ],
  "guide-frizzy-hair-humidity": [
@@ -57,6 +61,10 @@
   {
    "slug": "tip-hair-mask-routine",
    "title": "Hair mask routine for damaged hair"
+  },
+  {
+   "slug": "tip-dry-shampoo",
+   "title": "Dry shampoo that actually works"
   }
  ],
  "guide-body-lotions-dry-skin": [
@@ -69,18 +77,86 @@
   {
    "slug": "tip-mascara-no-clumps",
    "title": "Mascara without clumps"
+  },
+  {
+   "slug": "tip-mascara-3-months",
+   "title": "Replace mascara every 3 months"
   }
  ],
  "guide-vitamin-c-serums": [
   {
    "slug": "tip-vitamin-c-storage",
    "title": "Keep vitamin C serum working longer"
+  },
+  {
+   "slug": "tip-vitamin-c-morning",
+   "title": "Why vitamin C goes on in the morning"
   }
  ],
  "guide-dandruff-shampoos": [
   {
    "slug": "tip-dandruff-shampoo",
    "title": "Use dandruff shampoo the right way"
+  }
+ ],
+ "guide-lip-balms": [
+  {
+   "slug": "tip-lip-scrub",
+   "title": "Soft lips in 2 minutes"
+  }
+ ],
+ "guide-niacinamide-serums": [
+  {
+   "slug": "tip-niacinamide-layering",
+   "title": "How to layer niacinamide"
+  }
+ ],
+ "guide-acne-treatments": [
+  {
+   "slug": "tip-spot-treatment",
+   "title": "Use spot treatment the smart way"
+  }
+ ],
+ "guide-hair-oils": [
+  {
+   "slug": "tip-hair-oil-amount",
+   "title": "How much hair oil to use"
+  }
+ ],
+ "guide-deodorants": [
+  {
+   "slug": "tip-deodorant-night",
+   "title": "Why to put antiperspirant on at night"
+  }
+ ],
+ "guide-sunscreen-hot-weather": [
+  {
+   "slug": "tip-reapply-sunscreen-makeup",
+   "title": "Reapply sunscreen over makeup"
+  }
+ ],
+ "guide-arabic-perfumes": [
+  {
+   "slug": "tip-perfume-storage",
+   "title": "Store perfume so it lasts years"
+  }
+ ],
+ "guide-cerave-vs-cetaphil": [
+  {
+   "slug": "tip-60-second-cleanse",
+   "title": "The 60-second cleansing rule"
+  }
+ ],
+ "guide-hair-loss-shampoos": [
+  {
+   "slug": "tip-scalp-massage",
+   "title": "A 4-minute scalp massage routine"
+  }
+ ],
+ "guide-serum-dupes": [
+  {
+   "slug": "tip-find-a-dupe",
+   "title": "Find a cheaper dupe in 3 steps"
   }
  ]
 }
