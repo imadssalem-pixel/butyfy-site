@@ -659,10 +659,14 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     with open("dist/robots.txt", "w") as f:
-        f.write("# Open to search engines and AI assistants\nUser-agent: *\nAllow: /\n\n"
-                "User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\n"
-                "User-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\n"
-                f"Sitemap: {SITE}/sitemap.xml\n")
+        # Filter URLs (?brand=, ?cat=, ?sub=, ?q=) are views of the home page with a canonical to it. Google
+        # reported 539 "alternate page" and 8 "soft 404" (empty brand views) on 2026-12-14 and they use crawl
+        # budget that the 6,000+ product pages need, so crawlers skip them. Product and guide pages stay open.
+        nofilter = "Disallow: /*?brand=\nDisallow: /*?cat=\nDisallow: /*?sub=\nDisallow: /*?q=\n"
+        f.write("# Open to search engines and AI assistants\n"
+                + "".join(f"User-agent: {ua}\nAllow: /\n{nofilter}\n" for ua in
+                          ["*", "GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"])
+                + f"Sitemap: {SITE}/sitemap.xml\n")
     with open("dist/llms.txt", "w", encoding="utf-8") as f:
         f.write("# Butyfy\n\n> Butyfy is a free beauty price-comparison site. It helps shoppers find skincare, makeup, hair care and fragrance at the best price across stores such as Amazon, Walmart, Target, Ulta, Sephora, Boots, Lookfantastic, Douglas, Notino, eBay and iHerb, in the United States, the United Kingdom, Canada and Europe (Germany, France, Spain, Italy, the Netherlands, Ireland and more). The site is available in English, French, Spanish and German.\n\n"
                 "Butyfy does not sell products itself. Each product page links to the stores that carry it so shoppers can compare.\n\n"
