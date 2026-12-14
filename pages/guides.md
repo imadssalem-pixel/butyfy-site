@@ -3,6 +3,7 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-cerave-vs-cetaphil.html"><small>Compare</small><strong>CeraVe vs Cetaphil</strong><span>Which gentle brand suits your skin</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Lips</small><strong>Best lip balms for dry lips</strong><span>Overnight masks and daily balms</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Hair</small><strong>Best products for thinning hair</strong><span>Caffeine, biotin and minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Fragrance</small><strong>Best Arabic perfumes</strong><span>Oud, amber and sweet scents</span></a>
