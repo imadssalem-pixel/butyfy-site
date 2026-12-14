@@ -3,6 +3,9 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-amazon-under-15.html"><small>Amazon</small><strong>Petits prix beauté sur Amazon</strong><span>Des produits cultes pas chers</span></a>
+<a class="guide" href="guide-amazon-beauty-best-sellers.html"><small>Amazon</small><strong>Best-sellers beauté d’Amazon</strong><span>CeraVe, COSRX, Olaplex et plus</span></a>
+<a class="guide" href="guide-amazon-beauty-gifts.html"><small>Cadeaux</small><strong>Idées cadeaux beauté sur Amazon</strong><span>Faciles à offrir et à commander</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Lèvres</small><strong>Meilleurs baumes à lèvres</strong><span>Masques de nuit et baumes</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Cheveux</small><strong>Meilleurs produits contre la chute</strong><span>Caféine, biotine et minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Parfum</small><strong>Meilleurs parfums arabes</strong><span>Oud, ambre et notes gourmandes</span></a>

@@ -89,7 +89,10 @@
    "Featured": "En vedette",
    "Fake sale?": "Fausse promo ?",
    "Lowest in 90 days": "Prix le plus bas sur 90 jours",
-   "{v}% below usual": "{v} % sous le prix habituel"
+   "{v}% below usual": "{v} % sous le prix habituel",
+   "Popular on Amazon": "Populaires sur Amazon",
+   "Best-selling beauty you can order on Amazon. Tap Amazon to see today’s price.": "Les best-sellers beauté à commander sur Amazon. Touchez Amazon pour voir le prix du jour.",
+   "Best buys under $15 on Amazon": "Petits prix beauté sur Amazon"
   },
   "html": [
    [
@@ -348,7 +351,10 @@
    "Featured": "Destacado",
    "Fake sale?": "¿Oferta falsa?",
    "Lowest in 90 days": "Precio más bajo en 90 días",
-   "{v}% below usual": "{v} % por debajo de lo habitual"
+   "{v}% below usual": "{v} % por debajo de lo habitual",
+   "Popular on Amazon": "Populares en Amazon",
+   "Best-selling beauty you can order on Amazon. Tap Amazon to see today’s price.": "Lo más vendido en belleza para pedir en Amazon. Toca Amazon para ver el precio de hoy.",
+   "Best buys under $15 on Amazon": "Belleza barata en Amazon"
   },
   "html": [
    [
@@ -607,7 +613,10 @@
    "Featured": "Empfohlen",
    "Fake sale?": "Fake-Rabatt?",
    "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
-   "{v}% below usual": "{v} % unter dem üblichen Preis"
+   "{v}% below usual": "{v} % unter dem üblichen Preis",
+   "Popular on Amazon": "Beliebt bei Amazon",
+   "Best-selling beauty you can order on Amazon. Tap Amazon to see today’s price.": "Beauty-Bestseller, die du bei Amazon bestellen kannst. Tippe auf Amazon für den heutigen Preis.",
+   "Best buys under $15 on Amazon": "Günstige Beauty-Funde bei Amazon"
   },
   "html": [
    [

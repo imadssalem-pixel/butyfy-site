@@ -3,6 +3,9 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-amazon-under-15.html"><small>Amazon</small><strong>Günstige Beauty-Funde bei Amazon</strong><span>Kultprodukte zum kleinen Preis</span></a>
+<a class="guide" href="guide-amazon-beauty-best-sellers.html"><small>Amazon</small><strong>Amazon Beauty-Bestseller</strong><span>CeraVe, COSRX, Olaplex und mehr</span></a>
+<a class="guide" href="guide-amazon-beauty-gifts.html"><small>Geschenke</small><strong>Beauty-Geschenke bei Amazon</strong><span>Leicht zu schenken und zu bestellen</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Lippen</small><strong>Die besten Lippenpflegen</strong><span>Nachtmasken und Balsame</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Haare</small><strong>Die besten Mittel gegen Haarausfall</strong><span>Koffein, Biotin und Minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Duft</small><strong>Die besten arabischen Parfums</strong><span>Oud, Amber und süße Noten</span></a>
