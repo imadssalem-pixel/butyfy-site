@@ -3,6 +3,7 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-cerave-vs-cetaphil.html"><small>Comparativa</small><strong>¿CeraVe o Cetaphil?</strong><span>Qué marca suave va con tu piel</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Labios</small><strong>Mejores bálsamos labiales</strong><span>Mascarillas de noche y bálsamos</span></a>
 <a class="guide" href="guide-hair-loss-shampoos.html"><small>Cabello</small><strong>Mejores productos contra la caída</strong><span>Cafeína, biotina y minoxidil</span></a>
 <a class="guide" href="guide-arabic-perfumes.html"><small>Fragancia</small><strong>Mejores perfumes árabes</strong><span>Oud, ámbar y notas dulces</span></a>
