@@ -10,7 +10,7 @@ Optional:
 
 For each product: search Walmart for brand + name, keep in-stock items whose brand matches, take
 the cheapest, and replace the plain Walmart search link with a priced "Walmart" offer. Walmart's
-clean catalog photo is used when a product has no photo or only an eBay seller photo.
+clean catalog photo replaces any other photo (except Celixi's own photos).
 
 New products: each run also searches Walmart by brand (best sellers first, beauty and personal
 care only). Items we don't list yet become new products with their Walmart price and photo,
@@ -167,7 +167,9 @@ def apply(data, cache):
             o["was"] = c["was"]  # Walmart's list price, checked by the fake-discount detector
         us.append(o)
         p["offers"]["US"] = us; added += 1
-        if c.get("image") and (not p.get("image") or "ebayimg" in p["image"]):
+        # Emad 2026-12-15: Walmart's photo replaces every other photo (eBay, store feeds), except
+        # Celixi's own photos.
+        if c.get("image") and p.get("brand", "").lower() != "celixi":
             p["image"] = c["image"]; photos += 1
             if c.get("image_large"):
                 p["image_large"] = c["image_large"]
