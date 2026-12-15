@@ -1,7 +1,7 @@
 """Add real Walmart prices and photos to data/products.json using the Walmart Affiliate API (walmart.io).
 
 Needs (GitHub secrets):
-  WALMART_CONSUMER_ID   the Consumer ID walmart.io shows after the public key is uploaded
+  WALMART_CONSUMER_ID   Consumer ID from walmart.io (default set in the workflow)
   WALMART_PRIVATE_KEY   the matching RSA private key (PEM text, the whole file)
   WALMART_KEY_VERSION   key version shown next to the key on walmart.io (default 1)
 Optional:

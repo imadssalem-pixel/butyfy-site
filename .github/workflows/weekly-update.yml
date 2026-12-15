@@ -46,7 +46,7 @@ jobs:
           fi
       - name: Add Walmart prices and photos (walmart.io Affiliate API)
         env:
-          WALMART_CONSUMER_ID: ${{ secrets.WALMART_CONSUMER_ID }}
+          WALMART_CONSUMER_ID: ${{ secrets.WALMART_CONSUMER_ID || 'd654da9d-4a4d-4e9c-9877-3d144eb4cb9c' }}   # walmart.io app "Butyfy" (not secret)
           WALMART_PRIVATE_KEY: ${{ secrets.WALMART_PRIVATE_KEY }}
           WALMART_KEY_VERSION: ${{ secrets.WALMART_KEY_VERSION || vars.WALMART_KEY_VERSION || '1' }}
           WALMART_PUBLISHER_ID: ${{ vars.WALMART_PUBLISHER_ID }}   # Impact publisher ID, once approved
