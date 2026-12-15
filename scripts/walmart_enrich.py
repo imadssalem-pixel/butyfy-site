@@ -13,7 +13,7 @@ the cheapest, and replace the plain Walmart search link with a priced "Walmart" 
 product has no photo yet, use Walmart's product photo. Quota: 5,000 calls a day, so a live run
 does at most WALMART_MAX_CALLS (default 4,500) searches; results are saved in data/walmart.json.
 """
-import base64, json, os, subprocess, tempfile, time, urllib.parse, urllib.request
+import base64, json, os, re, subprocess, tempfile, time, urllib.parse, urllib.request
 
 API = "https://developer.api.walmart.com/api-proxy/service/affil/product/v2/search"
 CACHE = "data/walmart.json"  # product id -> {"price", "url", "image", "image_large", "was"}; saved by live runs
@@ -46,6 +46,15 @@ def search(headers, q, publisher):
     req = urllib.request.Request(f"{API}?{urllib.parse.urlencode(params)}", headers=headers())
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("items", [])
+
+
+def link(item, publisher):
+    """Tracking link (earns) once there is an Impact publisher ID, else the plain walmart.com page."""
+    t = item.get("productTrackingUrl") or ""
+    if publisher and t:
+        return t.replace("|PUBID|", publisher)
+    u = urllib.parse.parse_qs(urllib.parse.urlparse(t).query).get("u", [""])[0]
+    return u or item.get("productUrl") or f"https://www.walmart.com/ip/{item.get('itemId')}"
 
 
 def norm(s):
@@ -121,13 +130,13 @@ def main():
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
         best = min(good, key=lambda i: float(i["salePrice"]))
-        c = {"price": round(float(best["salePrice"]), 2),
-             "url": (best.get("productTrackingUrl") if publisher else None) or best.get("productUrl")}
+        c = {"price": round(float(best["salePrice"]), 2), "url": link(best, publisher)}
         if best.get("msrp") and float(best["msrp"]) > c["price"]:
             c["was"] = round(float(best["msrp"]), 2)
-        if best.get("mediumImage") or best.get("largeImage"):
-            c["image"] = best.get("mediumImage") or best.get("largeImage")
-            c["image_large"] = best.get("largeImage") or c["image"]
+        img = best.get("largeImage") or best.get("mediumImage")
+        if img:
+            c["image"] = img  # 450px
+            c["image_large"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=1000&odnWidth=1000", img)
         cache[p["id"]] = c
         time.sleep(0.2)
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
