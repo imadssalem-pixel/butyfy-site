@@ -9,13 +9,19 @@ Optional:
                         add it once Walmart's affiliate program (via Impact) approves Butyfy.
 
 For each product: search Walmart for brand + name, keep in-stock items whose brand matches, take
-the cheapest, and replace the plain Walmart search link with a priced "Walmart" offer. If the
-product has no photo yet, use Walmart's product photo. Quota: 5,000 calls a day, so a live run
+the cheapest, and replace the plain Walmart search link with a priced "Walmart" offer. Walmart's
+clean catalog photo is used when a product has no photo or only an eBay seller photo.
+
+New products: each run also searches Walmart by brand (best sellers first, beauty and personal
+care only). Items we don't list yet become new products with their Walmart price and photo,
+kept in data/walmart-new.json so push builds re-add them without spending calls. Quota: 5,000 calls a day, so a live run
 does at most WALMART_MAX_CALLS (default 4,500) searches; results are saved in data/walmart.json.
 """
 import base64, json, os, re, subprocess, tempfile, time, urllib.parse, urllib.request
 
 API = "https://developer.api.walmart.com/api-proxy/service/affil/product/v2/search"
+NEW = "data/walmart-new.json"  # product id -> full product record found by brand search
+BRANDS = "data/walmart-brands.json"  # brand -> date last searched
 CACHE = "data/walmart.json"  # product id -> {"price", "url", "image", "image_large", "was"}; saved by live runs
 
 
@@ -39,8 +45,10 @@ def signer(consumer_id, key_pem, key_version):
     return headers
 
 
-def search(headers, q, publisher):
+def search(headers, q, publisher, sort=None):
     params = {"query": q, "numItems": "25"}
+    if sort:
+        params["sort"] = sort
     if publisher:
         params["publisherId"] = publisher
     req = urllib.request.Request(f"{API}?{urllib.parse.urlencode(params)}", headers=headers())
@@ -61,6 +69,92 @@ def norm(s):
     return (s or "").lower().replace("'", "").replace("’", "").replace("&", "and").strip()
 
 
+def record(item, publisher):
+    c = {"price": round(float(item["salePrice"]), 2), "url": link(item, publisher)}
+    if item.get("msrp") and float(item["msrp"]) > c["price"]:
+        c["was"] = round(float(item["msrp"]), 2)
+    img = item.get("largeImage") or item.get("mediumImage")
+    if img:
+        c["image"] = img  # 450px
+        c["image_large"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=1000&odnWidth=1000", img)
+    return c
+
+
+BEAUTY_PATH = re.compile(r"/(beauty|personal care)/", re.I)
+SKIP = re.compile(r"supplement|vitamin|protein|gift card|cbd|condom|lubric|medicine|pain relief|diaper|baby formula|toy", re.I)
+
+
+def norm_key(s):
+    return " ".join(re.findall(r"[a-z0-9]+", (s or "").lower()))
+
+
+def discover(headers, data, publisher, budget, today):
+    """Search Walmart by brand; return {id: product} for beauty items we don't list yet."""
+    from awin_feeds import cat_of
+    found = json.load(open(NEW, encoding="utf-8")) if os.path.exists(NEW) else {}
+    seen = json.load(open(BRANDS, encoding="utf-8")) if os.path.exists(BRANDS) else {}
+    keys = {norm_key(p["brand"]) + "|" + norm_key(p["name"]) for p in data["products"]}
+    keys |= {norm_key(p["brand"]) + "|" + norm_key(p["name"]) for p in found.values()}
+    ids = {p["id"] for p in data["products"]} | set(found)
+    count = {}
+    for p in data["products"]:
+        count[p["brand"]] = count.get(p["brand"], 0) + 1
+    # Brands never searched first (biggest brands first), then the longest-ago searched.
+    brands = sorted(count, key=lambda b: (seen.get(b, ""), -count[b]))
+    calls = added = 0
+    for b in brands:
+        if calls >= budget:
+            break
+        calls += 1
+        try:
+            items = search(headers, b, publisher, sort="bestseller")
+        except Exception as ex:
+            print("brand search failed:", b, ex)
+            if "429" in str(ex):
+                break
+            continue
+        seen[b] = today
+        nb = norm(b)
+        for i in items:
+            if not (i.get("salePrice") and i.get("stock", "Available") == "Available" and norm(i.get("brandName")) == nb):
+                continue
+            path, name = i.get("categoryPath") or "", (i.get("name") or "").strip()
+            if not BEAUTY_PATH.search("/" + path + "/") or SKIP.search(name + " " + path):
+                continue
+            c = cat_of(path, name)
+            if not c or not (i.get("largeImage") or i.get("mediumImage")):
+                continue
+            nm = re.sub(r"^" + re.escape(b) + r"\s*[-:,]?\s*", "", name, flags=re.I) or name
+            k = norm_key(b) + "|" + norm_key(nm)
+            if k in keys:
+                continue
+            pid = re.sub(r"[^a-z0-9]+", "-", f"{b} {nm}".lower()).strip("-")[:90]
+            if pid in ids:
+                pid = f"{pid[:80]}-wm{i.get('itemId')}"
+            r = record(i, publisher)
+            found[pid] = {"id": pid, "cat": c, "brand": b, "name": nm, "image": r.get("image"),
+                          "image_large": r.get("image_large"), "rank": 9999, "added": today,
+                          "offers": {"US": [{"source": "Walmart", **{x: r[x] for x in ("price", "url", "was") if x in r}}]}}
+            keys.add(k); ids.add(pid); added += 1
+        time.sleep(0.2)
+    json.dump(found, open(NEW, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(seen, open(BRANDS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Walmart brand search: {calls} brands searched, {added} new products ({len(found)} in total)")
+    return calls
+
+
+def add_new(data):
+    """Add the products found by brand search that the site doesn't list yet."""
+    if not os.path.exists(NEW):
+        return 0
+    found = json.load(open(NEW, encoding="utf-8"))
+    ids = {p["id"] for p in data["products"]}
+    keys = {norm_key(p["brand"]) + "|" + norm_key(p["name"]) for p in data["products"]}
+    new = [p for pid, p in found.items() if pid not in ids and norm_key(p["brand"]) + "|" + norm_key(p["name"]) not in keys]
+    data["products"].extend(new)
+    return len(new)
+
+
 def apply(data, cache):
     added = photos = 0
     for p in data["products"]:
@@ -73,10 +167,10 @@ def apply(data, cache):
             o["was"] = c["was"]  # Walmart's list price, checked by the fake-discount detector
         us.append(o)
         p["offers"]["US"] = us; added += 1
-        if c.get("image_large") and not p.get("image_large"):
-            p["image_large"] = c["image_large"]
-        if c.get("image") and not p.get("image"):
+        if c.get("image") and (not p.get("image") or "ebayimg" in p["image"]):
             p["image"] = c["image"]; photos += 1
+            if c.get("image_large"):
+                p["image_large"] = c["image_large"]
     return added, photos
 
 
@@ -87,13 +181,13 @@ def main():
     # Push builds reuse the last live run's results, so the daily quota is only spent by the
     # scheduled (every 2 days) and manual runs.
     if os.environ.get("WALMART_MODE") == "cache":
-        a, ph = apply(data, load()); save()
-        print(f"Walmart (cached): {a} offers, {ph} photos"); return
+        a, ph = apply(data, load()); n = add_new(data); save()
+        print(f"Walmart (cached): {a} offers, {ph} photos, {n} new products"); return
     cid = os.environ.get("WALMART_CONSUMER_ID", "").strip()
     key = os.environ.get("WALMART_PRIVATE_KEY", "")
     if not (cid and key.strip()):
-        a, ph = apply(data, load()); save()
-        print(f"No Walmart keys set, skipping live search (cached: {a} offers)"); return
+        a, ph = apply(data, load()); n = add_new(data); save()
+        print(f"No Walmart keys set, skipping live search (cached: {a} offers, {n} new products)"); return
     headers = signer(cid, key, os.environ.get("WALMART_KEY_VERSION", "").strip() or "1")
     publisher = os.environ.get("WALMART_PUBLISHER_ID", "").strip()
     cache = load()
@@ -102,15 +196,17 @@ def main():
     except Exception as ex:  # wrong keys or no API access yet must not stop the site build
         body = ex.read().decode(errors="replace")[:300] if hasattr(ex, "read") else ""
         print("Walmart test search failed (keys wrong, or the app has no Affiliate API access yet):", ex, body)
-        a, ph = apply(data, cache); save(); return
+        a, ph = apply(data, cache); add_new(data); save(); return
     limit = int(os.environ.get("WALMART_MAX_CALLS", "4500"))
+    today = time.strftime("%Y-%m-%d")
+    # Part of the daily quota finds new products by brand; the rest prices products we list.
+    limit -= discover(headers, data, publisher, int(os.environ.get("WALMART_BRAND_CALLS", "1500")), today)
 
     def rank(p):
         try: return int(p.get("rank") or 99999)
         except (TypeError, ValueError): return 99999
     # Never-checked products first (those without a photo first, then most popular), then refresh the rest.
     todo = sorted(data["products"], key=lambda p: (p["id"] in cache, bool(p.get("image")), rank(p)))
-    today = time.strftime("%Y-%m-%d")
     calls = fails = 0
     for p in todo:
         if calls >= limit:
@@ -130,18 +226,11 @@ def main():
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
         best = min(good, key=lambda i: float(i["salePrice"]))
-        c = {"price": round(float(best["salePrice"]), 2), "url": link(best, publisher)}
-        if best.get("msrp") and float(best["msrp"]) > c["price"]:
-            c["was"] = round(float(best["msrp"]), 2)
-        img = best.get("largeImage") or best.get("mediumImage")
-        if img:
-            c["image"] = img  # 450px
-            c["image_large"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=1000&odnWidth=1000", img)
-        cache[p["id"]] = c
+        cache[p["id"]] = record(best, publisher)
         time.sleep(0.2)
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    a, ph = apply(data, cache); save()
-    print(f"Walmart: {a} offers, {ph} photos ({calls} searches)")
+    a, ph = apply(data, cache); n = add_new(data); save()
+    print(f"Walmart: {a} offers, {ph} photos ({calls} price searches), {n} new products added")
 
 
 if __name__ == "__main__":
