@@ -112,8 +112,9 @@ def discover(headers, data, publisher, budget, today):
     cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 14 * 86400))
     brands = sorted((b for b in count if seen.get(b, "") <= cutoff), key=lambda b: (seen.get(b, ""), -count[b]))
     calls = added = 0
+    stop_brands = time.time() + 60 * 15  # brand search gets at most 15 minutes
     for b in brands:
-        if calls >= budget:
+        if calls >= budget or time.time() > stop_brands:
             break
         calls += 1
         try:
@@ -237,9 +238,16 @@ def main():
     ebay = json.load(open("data/ebay.json", encoding="utf-8")) if os.path.exists("data/ebay.json") else {}
     todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not (has_eb(p) or "price" in ebay.get(p["id"], {})), rank(p)))
     calls = fails = 0
+    # Time limit: a long run holds up every other site update (they queue behind it), and saving
+    # progress now and then means a cancelled run keeps what it found.
+    stop_at = time.time() + 60 * float(os.environ.get("WALMART_MAX_MINUTES", "45"))
     for p in todo:
         if calls >= limit:
             print(f"Stopped at {limit} searches (daily quota)"); break
+        if time.time() > stop_at:
+            print(f"Stopped after {os.environ.get('WALMART_MAX_MINUTES', '45')} minutes ({calls} searches); the next run continues"); break
+        if calls and calls % 300 == 0:
+            json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         calls += 1
         try:
             items = search(headers, f'{p["brand"]} {p["name"]}', publisher)

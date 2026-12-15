@@ -91,9 +91,16 @@ def main():
     todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
+    # Time limit: a long run holds up every other site update (they queue behind it), and saving
+    # progress now and then means a cancelled run keeps what it found.
+    stop_at = time.time() + 60 * float(os.environ.get("EBAY_MAX_MINUTES", "45"))
     for p in todo:
         if calls >= limit:
             print(f"Stopped at {limit} searches (daily quota)"); break
+        if time.time() > stop_at:
+            print(f"Stopped after {os.environ.get('EBAY_MAX_MINUTES', '45')} minutes ({calls} searches); the next run continues"); break
+        if calls and calls % 300 == 0:
+            json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         calls += 1
         try:
             items = search(tok, f'{p["brand"]} {p["name"]}', campaign, p.get("upc"))
