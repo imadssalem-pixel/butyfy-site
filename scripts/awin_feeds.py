@@ -29,6 +29,7 @@ CATS = [("frag", r"fragrance|perfume|parfum|eau de|cologne|aftershave"),
         ("body", r"body|bath|shower|deodorant|hand cream|sun ?care|suncream|spf|tanning"),
         ("skin", r"skin|face|serum|moistur|cleanser|toner|mask|eye cream|retinol|cream"),
         ("acc", r"brush|sponge|tool|accessor|mirror|tweezer")]
+NOT_BEAUTY = re.compile(r"simbye|esim", re.I)  # joined stores that don't sell beauty products
 SKIP = re.compile(r"supplement|vitamin|protein|gift card|voucher|cbd|condom|lubric", re.I)
 
 def norm(s):
@@ -89,6 +90,7 @@ def main():
         by_key.setdefault(norm(p["brand"]) + "|" + norm(p["name"]), p)
     new, matched, added_new, photos = {}, 0, 0, 0
     per_store = {}
+    joined = [f for f in joined if not NOT_BEAUTY.search(f.get("Advertiser Name") or "")]
     for f in joined:
         rg = REGION[(f["Primary Region"] or "").upper()]
         url = (f.get("URL") or f.get("Url") or "").strip()
@@ -118,7 +120,6 @@ def main():
                 continue
             n += 1
             src = store_name(r.get("merchant_name") or f.get("Advertiser Name"))
-            per_store[f"{f.get('Advertiser Name')} ({rg})"] = per_store.get(f"{f.get('Advertiser Name')} ({rg})", 0) + 1
             offer = {"source": src, "price": price, "url": r["aw_deep_link"]}
             try:  # the store's "was"/RRP price, checked later by the fake-discount detector
                 was = round(float(r.get("rrp_price") or 0), 2)
@@ -141,6 +142,8 @@ def main():
                 by_key[k] = p; new[pid] = p; added_new += 1
             else:
                 matched += 1
+            sk = f"{f.get('Advertiser Name')} ({rg})"
+            per_store[sk] = per_store.get(sk, 0) + 1
             lst = [o for o in p["offers"].setdefault(rg, []) if o.get("source") != src]
             lst.append(offer)
             p["offers"][rg] = lst
