@@ -1,7 +1,7 @@
 name: Build and publish
 on:
   schedule:
-    - cron: "0 9 */2 * *"   # every 2 days, 09:00 UTC (11 AM Cairo), just after eBay's daily quota resets at midnight Pacific
+    - cron: "0 9 * * *"   # daily, 09:00 UTC (11 AM Cairo), after eBay/Walmart daily quotas reset (Emad 2026-12-15: faster Walmart photos)
   push:
     branches: [main]
   workflow_dispatch: {}
