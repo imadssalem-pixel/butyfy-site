@@ -17,7 +17,7 @@ care only). Items we don't list yet become new products with their Walmart price
 kept in data/walmart-new.json so push builds re-add them without spending calls. Quota: 5,000 calls a day, so a live run
 does at most WALMART_MAX_CALLS (default 4,500) searches; results are saved in data/walmart.json.
 """
-import base64, json, os, re, subprocess, tempfile, time, urllib.parse, urllib.request
+import base64, json, os, re, subprocess, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://developer.api.walmart.com/api-proxy/service/affil/product/v2/search"
 NEW = "data/walmart-new.json"  # product id -> full product record found by brand search
@@ -51,9 +51,15 @@ def search(headers, q, publisher, sort=None):
         params["sort"] = sort
     if publisher:
         params["publisherId"] = publisher
-    req = urllib.request.Request(f"{API}?{urllib.parse.urlencode(params)}", headers=headers())
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r).get("items", [])
+    url = f"{API}?{urllib.parse.urlencode(params)}"
+    for wait in (20, 60, 120, None):  # Walmart answers 429 when calls come too fast: slow down, retry
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers()), timeout=30) as r:
+                return json.load(r).get("items", [])
+        except urllib.error.HTTPError as ex:
+            if ex.code != 429 or wait is None:
+                raise
+            time.sleep(wait)
 
 
 def link(item, publisher):
@@ -136,7 +142,7 @@ def discover(headers, data, publisher, budget, today):
                           "image_large": r.get("image_large"), "rank": 9999, "added": today,
                           "offers": {"US": [{"source": "Walmart", **{x: r[x] for x in ("price", "url", "was") if x in r}}]}}
             keys.add(k); ids.add(pid); added += 1
-        time.sleep(0.2)
+        time.sleep(0.6)
     json.dump(found, open(NEW, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(seen, open(BRANDS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Walmart brand search: {calls} brands searched, {added} new products ({len(found)} in total)")
@@ -229,7 +235,7 @@ def main():
             continue
         best = min(good, key=lambda i: float(i["salePrice"]))
         cache[p["id"]] = record(best, publisher)
-        time.sleep(0.2)
+        time.sleep(0.6)
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     a, ph = apply(data, cache); n = add_new(data); save()
     print(f"Walmart: {a} offers, {ph} photos ({calls} price searches), {n} new products added")
