@@ -1,0 +1,53 @@
+"""Is a store listing the same product as ours? Used by the Walmart and eBay steps.
+
+Cheapest-by-brand matching put a $3.97 travel-size CeraVe cream on the 16 oz page, so a listing
+now has to contain most of our product name's words, and the same size when our name has one.
+"""
+import re
+
+STOP = {"the", "and", "for", "with", "of", "a", "an", "to", "in", "by", "new", "pack", "oz", "fl", "ml", "g", "ct", "count"}
+SIZE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(fl\.?\s*oz|oz|ml|g|gr|l|ct|count)\b", re.I)
+
+
+def words(s):
+    return [w for w in re.findall(r"[a-z0-9]+", (s or "").lower().replace("'", "").replace("’", "")) if w not in STOP and not w.isdigit()]
+
+
+def sizes(s):
+    out = set()
+    for n, u in SIZE.findall(s or ""):
+        v = float(n.replace(",", "."))
+        u = u.lower().replace(" ", "").replace(".", "")
+        if u in ("floz", "oz"):
+            out.add(("oz", round(v, 1))); out.add(("ml", round(v * 29.57 / 5) * 5))
+        elif u == "ml":
+            out.add(("ml", round(v / 5) * 5)); out.add(("oz", round(v / 29.57, 1)))
+        else:
+            out.add((u, v))
+    return out
+
+
+def score(brand, name, title):
+    """0..1: share of our name's words found in the listing title; 0 if sizes clash or brand missing."""
+    t = " " + " ".join(re.findall(r"[a-z0-9]+", (title or "").lower().replace("'", "").replace("’", ""))) + " "
+    b = " ".join(re.findall(r"[a-z0-9]+", brand.lower().replace("'", "").replace("’", "")))
+    if b and f" {b} " not in t and b.replace(" ", "") not in t.replace(" ", ""):
+        return 0.0
+    ours = [w for w in words(name) if w not in b.split()]
+    if not ours:
+        return 0.5
+    tw = set(t.split())
+    s = sum(1 for w in ours if w in tw or (len(w) > 4 and w[:-1] in tw) or (w + "s") in tw) / len(ours)
+    mine, theirs = sizes(name), sizes(title)
+    if mine and theirs and not (mine & theirs):
+        return 0.0  # different size (travel size, value pack...)
+    return s
+
+
+def best(brand, name, items, title, price, min_score=0.6):
+    """The listing that matches our product best (ties: cheapest), or None."""
+    scored = [(score(brand, name, title(i)), i) for i in items]
+    scored = [(s, i) for s, i in scored if s >= min_score]
+    if not scored:
+        return None
+    return max(scored, key=lambda si: (round(si[0], 2), -price(si[1])))[1]

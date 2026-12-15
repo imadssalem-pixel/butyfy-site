@@ -88,7 +88,8 @@ def main():
         except (TypeError, ValueError): return 99999
     # Emad 2026-12-15: build real comparisons first, so products with a Walmart price come first.
     has_wm = lambda p: any(o.get("source") == "Walmart" and o.get("price") is not None for o in p["offers"].get("US", []))
-    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
+    # Results from before the name check (no "v": 2) are re-checked first; they stay on the site meanwhile.
+    todo = sorted(data["products"], key=lambda p: (cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     # Time limit: a long run holds up every other site update (they queue behind it), and saving
@@ -117,7 +118,11 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
-        best = min(good, key=lambda i: float(i["price"]["value"]))
+        from match import best as best_match  # same product, not just the same brand (2026-12-15)
+        best = best_match(p["brand"], p["name"], good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
+        if best is None:
+            cache[p["id"]] = {"none": today, "v": 2}
+            continue
         c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")}
         sl = best.get("seller") or {}
         if sl.get("feedbackPercentage") is not None:
@@ -129,6 +134,7 @@ def main():
         if img:
             c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
             c["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
+        c["v"] = 2
         cache[p["id"]] = c
         time.sleep(0.2)
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
