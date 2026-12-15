@@ -77,6 +77,8 @@ def norm(s):
 
 def record(item, publisher):
     c = {"price": round(float(item["salePrice"]), 2), "url": link(item, publisher)}
+    if item.get("upc"):
+        c["upc"] = str(item["upc"])
     if item.get("msrp") and float(item["msrp"]) > c["price"]:
         c["was"] = round(float(item["msrp"]), 2)
     img = item.get("largeImage") or item.get("mediumImage")
@@ -106,7 +108,9 @@ def discover(headers, data, publisher, budget, today):
     for p in data["products"]:
         count[p["brand"]] = count.get(p["brand"], 0) + 1
     # Brands never searched first (biggest brands first), then the longest-ago searched.
-    brands = sorted(count, key=lambda b: (seen.get(b, ""), -count[b]))
+    # A brand is searched again after 14 days, so most of the quota goes to prices.
+    cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 14 * 86400))
+    brands = sorted((b for b in count if seen.get(b, "") <= cutoff), key=lambda b: (seen.get(b, ""), -count[b]))
     calls = added = 0
     for b in brands:
         if calls >= budget:
@@ -138,7 +142,7 @@ def discover(headers, data, publisher, budget, today):
             if pid in ids:
                 pid = f"{pid[:80]}-wm{i.get('itemId')}"
             r = record(i, publisher)
-            found[pid] = {"id": pid, "cat": c, "brand": b, "name": nm, "image": r.get("image"),
+            found[pid] = {"id": pid, "cat": c, "brand": b, "name": nm, "image": r.get("image"), "upc": r.get("upc"),
                           "image_large": r.get("image_large"), "rank": 9999, "added": today,
                           "offers": {"US": [{"source": "Walmart", **{x: r[x] for x in ("price", "url", "was") if x in r}}]}}
             keys.add(k); ids.add(pid); added += 1
@@ -185,6 +189,8 @@ def apply(data, cache):
             o["was"] = c["was"]  # Walmart's list price, checked by the fake-discount detector
         us.append(o)
         p["offers"]["US"] = us; added += 1
+        if c.get("upc") and not p.get("upc"):
+            p["upc"] = c["upc"]  # lets the eBay step find the exact same product
         # Emad 2026-12-15: Walmart's photo replaces every other photo (eBay, store feeds), except
         # Celixi's own photos.
         if c.get("image") and p.get("brand", "").lower() != "celixi":
@@ -226,7 +232,10 @@ def main():
         try: return int(p.get("rank") or 99999)
         except (TypeError, ValueError): return 99999
     # Never-checked products first (those without a photo first, then most popular), then refresh the rest.
-    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, bool(p.get("image")), rank(p)))
+    # Emad 2026-12-15: build real comparisons first: products that already have an eBay price go first.
+    has_eb = lambda p: any(o.get("source") == "eBay" and o.get("price") is not None for o in p["offers"].get("US", []))
+    ebay = json.load(open("data/ebay.json", encoding="utf-8")) if os.path.exists("data/ebay.json") else {}
+    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not (has_eb(p) or "price" in ebay.get(p["id"], {})), rank(p)))
     calls = fails = 0
     for p in todo:
         if calls >= limit:

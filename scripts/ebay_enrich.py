@@ -21,9 +21,13 @@ def token(cid, secret):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["access_token"]
 
-def search(tok, q, campaign):
-    params = urllib.parse.urlencode({"q": q, "limit": "20",
-        "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,deliveryCountry:US"})
+def search(tok, q, campaign, gtin=None):
+    prm = {"limit": "20", "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,deliveryCountry:US"}
+    if gtin:
+        prm["gtin"] = gtin  # exact product match by barcode (UPC from Walmart)
+    else:
+        prm["q"] = q
+    params = urllib.parse.urlencode(prm)
     headers = {"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_US"}
     if campaign:
         headers["X-EBAY-C-ENDUSERCTX"] = f"affiliateCampaignId={campaign}"
@@ -47,10 +51,12 @@ def apply(data, cache):
             o["was"] = c["was"]  # eBay's "was" price, checked by the fake-discount detector
         us.append(o)
         p["offers"]["US"] = us; added += 1
-        if c.get("image_large"):
-            p["image_large"] = c["image_large"]
         if c.get("image") and not p.get("image"):
             p["image"] = c["image"]; photos += 1
+            if c.get("image_large"):
+                p["image_large"] = c["image_large"]
+        elif c.get("image_large") and "walmartimages" not in (p.get("image") or ""):
+            p["image_large"] = c["image_large"]  # Walmart's photo wins (Emad 2026-12-15)
     return added, photos
 
 def main():
@@ -80,7 +86,9 @@ def main():
     def rank(p):
         try: return int(p.get("rank") or 99999)
         except (TypeError, ValueError): return 99999
-    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, bool(p.get("image")) or p["id"] in obf, rank(p)))
+    # Emad 2026-12-15: build real comparisons first, so products with a Walmart price come first.
+    has_wm = lambda p: any(o.get("source") == "Walmart" and o.get("price") is not None for o in p["offers"].get("US", []))
+    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     for p in todo:
@@ -88,7 +96,9 @@ def main():
             print(f"Stopped at {limit} searches (daily quota)"); break
         calls += 1
         try:
-            items = search(tok, f'{p["brand"]} {p["name"]}', campaign)
+            items = search(tok, f'{p["brand"]} {p["name"]}', campaign, p.get("upc"))
+            if not items and p.get("upc"):
+                items = search(tok, f'{p["brand"]} {p["name"]}', campaign); calls += 1
         except Exception as ex:  # one failed search should not stop the weekly run
             print("search failed:", p["id"], ex); fails += 1
             if "429" in str(ex) or fails >= 50:
