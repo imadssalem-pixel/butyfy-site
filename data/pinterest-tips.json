@@ -3,12 +3,20 @@
   {
    "slug": "tip-sheet-mask",
    "title": "How to use a sheet mask the right way"
+  },
+  {
+   "slug": "tip-korean-skincare-4-steps",
+   "title": "Korean skincare in 4 easy steps"
   }
  ],
  "guide-drugstore-moisturizers": [
   {
    "slug": "tip-skincare-order",
    "title": "The right order to apply skincare"
+  },
+  {
+   "slug": "tip-moisturizer-damp-skin",
+   "title": "Lock in moisture in 60 seconds"
   }
  ],
  "guide-hyaluronic-acid-serums": [
@@ -21,24 +29,40 @@
   {
    "slug": "tip-sunscreen-amount",
    "title": "Are you using enough sunscreen?"
+  },
+  {
+   "slug": "tip-sunscreen-under-makeup",
+   "title": "Sunscreen under makeup, no pilling"
   }
  ],
  "guide-micellar-water": [
   {
    "slug": "tip-double-cleansing",
    "title": "Double cleansing in 2 easy steps"
+  },
+  {
+   "slug": "tip-micellar-no-rub",
+   "title": "Remove makeup without rubbing"
   }
  ],
  "guide-retinol-beginners": [
   {
    "slug": "tip-retinol-sandwich",
    "title": "The retinol sandwich for sensitive skin"
+  },
+  {
+   "slug": "tip-retinol-start-slow",
+   "title": "Start retinol without the peeling"
   }
  ],
  "guide-best-selling-perfumes": [
   {
    "slug": "tip-perfume-last-longer",
    "title": "Make your perfume last all day"
+  },
+  {
+   "slug": "tip-perfume-where-to-spray",
+   "title": "Where to spray perfume"
   }
  ],
  "guide-drugstore-foundations": [
@@ -49,12 +73,20 @@
   {
    "slug": "tip-foundation-shade",
    "title": "Find your foundation shade"
+  },
+  {
+   "slug": "tip-foundation-natural",
+   "title": "Foundation that looks like skin"
   }
  ],
  "guide-frizzy-hair-humidity": [
   {
    "slug": "tip-frizz-free-blowdry",
    "title": "Frizz-free blow-dry in humid weather"
+  },
+  {
+   "slug": "tip-air-dry-no-frizz",
+   "title": "Air-dry your hair without frizz"
   }
  ],
  "guide-damaged-hair": [
@@ -71,6 +103,10 @@
   {
    "slug": "tip-body-lotion-3-minutes",
    "title": "The 3-minute rule for dry skin"
+  },
+  {
+   "slug": "tip-rough-elbows",
+   "title": "Smooth rough elbows and knees"
   }
  ],
  "guide-drugstore-mascaras": [
@@ -81,6 +117,10 @@
   {
    "slug": "tip-mascara-3-months",
    "title": "Replace mascara every 3 months"
+  },
+  {
+   "slug": "tip-mascara-wiggle",
+   "title": "Longer lashes with one move"
   }
  ],
  "guide-vitamin-c-serums": [
@@ -97,12 +137,20 @@
   {
    "slug": "tip-dandruff-shampoo",
    "title": "Use dandruff shampoo the right way"
+  },
+  {
+   "slug": "tip-dandruff-leave-on",
+   "title": "Make dandruff shampoo actually work"
   }
  ],
  "guide-lip-balms": [
   {
    "slug": "tip-lip-scrub",
    "title": "Soft lips in 2 minutes"
+  },
+  {
+   "slug": "tip-chapped-lips-overnight",
+   "title": "Fix chapped lips overnight"
   }
  ],
  "guide-niacinamide-serums": [
@@ -151,12 +199,22 @@
   {
    "slug": "tip-scalp-massage",
    "title": "A 4-minute scalp massage routine"
+  },
+  {
+   "slug": "tip-hair-breakage",
+   "title": "Less hair breakage every day"
   }
  ],
  "guide-serum-dupes": [
   {
    "slug": "tip-find-a-dupe",
    "title": "Find a cheaper dupe in 3 steps"
+  }
+ ],
+ "guide-cerave-vs-la-roche-posay": [
+  {
+   "slug": "tip-moisturizer-skin-type",
+   "title": "Pick a moisturizer for your skin type"
   }
  ]
 }

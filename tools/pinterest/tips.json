@@ -414,5 +414,205 @@
    "Compare price per ml",
    "Patch test before switching"
   ]
+ },
+ {
+  "slug": "tip-moisturizer-damp-skin",
+  "guide": "guide-drugstore-moisturizers",
+  "art": "face",
+  "color": "#C42563",
+  "tag": "Skincare trick",
+  "title": "Lock in moisture in 60 seconds",
+  "steps": [
+   "Pat your face until just damp",
+   "Apply moisturizer within 60 seconds",
+   "A pea-size amount covers the face",
+   "Press it in, don’t drag around eyes"
+  ]
+ },
+ {
+  "slug": "tip-hair-breakage",
+  "guide": "guide-hair-loss-shampoos",
+  "art": "hair",
+  "color": "#0F6E5C",
+  "tag": "Hair tip",
+  "title": "Less hair breakage every day",
+  "steps": [
+   "Detangle from the ends up",
+   "Use a wide-tooth comb on wet hair",
+   "Skip tight ponytails",
+   "Turn your heat tool down",
+   "Sudden shedding? See a doctor"
+  ]
+ },
+ {
+  "slug": "tip-sunscreen-under-makeup",
+  "guide": "guide-face-sunscreens",
+  "art": "sun",
+  "color": "#7A2E8E",
+  "tag": "Sun trick",
+  "title": "Sunscreen under makeup, no pilling",
+  "steps": [
+   "Let moisturizer sink in for 2 minutes",
+   "Apply sunscreen in thin layers",
+   "Wait 5 minutes before makeup",
+   "Pat foundation on, don’t rub"
+  ]
+ },
+ {
+  "slug": "tip-mascara-wiggle",
+  "guide": "guide-drugstore-mascaras",
+  "art": "eye",
+  "color": "#D9822B",
+  "tag": "Makeup trick",
+  "title": "Longer lashes with one move",
+  "steps": [
+   "Curl lashes before mascara",
+   "Wipe extra off the wand",
+   "Wiggle at the roots, then pull up",
+   "Add a second coat before it dries"
+  ]
+ },
+ {
+  "slug": "tip-retinol-start-slow",
+  "guide": "guide-retinol-beginners",
+  "art": "drop",
+  "color": "#1F1B2E",
+  "tag": "Skincare tip",
+  "title": "Start retinol without the peeling",
+  "steps": [
+   "Use it 2 nights a week at first",
+   "A pea-size amount for the whole face",
+   "Apply on dry skin at night",
+   "Add a night every 2 weeks if comfy",
+   "Wear sunscreen every morning"
+  ]
+ },
+ {
+  "slug": "tip-dandruff-leave-on",
+  "guide": "guide-dandruff-shampoos",
+  "art": "hair",
+  "color": "#C42563",
+  "tag": "Hair trick",
+  "title": "Make dandruff shampoo actually work",
+  "steps": [
+   "Massage it into the scalp, not lengths",
+   "Leave it on for 3–5 minutes",
+   "Rinse well",
+   "Use it 2–3 times a week",
+   "Condition the ends only"
+  ]
+ },
+ {
+  "slug": "tip-moisturizer-skin-type",
+  "guide": "guide-cerave-vs-la-roche-posay",
+  "art": "face",
+  "color": "#0F6E5C",
+  "tag": "Skincare tip",
+  "title": "Pick a moisturizer for your skin type",
+  "steps": [
+   "Dry skin: a rich cream with ceramides",
+   "Oily skin: a light gel or lotion",
+   "Sensitive: fragrance-free, short list",
+   "Patch test on your jaw for 2 days"
+  ]
+ },
+ {
+  "slug": "tip-perfume-where-to-spray",
+  "guide": "guide-best-selling-perfumes",
+  "art": "perfume",
+  "color": "#7A2E8E",
+  "tag": "Fragrance trick",
+  "title": "Where to spray perfume",
+  "steps": [
+   "Wrists, but don’t rub them together",
+   "Behind the ears and base of the neck",
+   "Inside the elbows",
+   "Spray after moisturizer, on hydrated skin"
+  ]
+ },
+ {
+  "slug": "tip-micellar-no-rub",
+  "guide": "guide-micellar-water",
+  "art": "face",
+  "color": "#D9822B",
+  "tag": "Skincare trick",
+  "title": "Remove makeup without rubbing",
+  "steps": [
+   "Soak a cotton pad well",
+   "Hold it on closed eyes for 10 seconds",
+   "Wipe gently in one direction",
+   "Use fresh pads until they come clean"
+  ]
+ },
+ {
+  "slug": "tip-air-dry-no-frizz",
+  "guide": "guide-frizzy-hair-humidity",
+  "art": "hair",
+  "color": "#1F1B2E",
+  "tag": "Hair trick",
+  "title": "Air-dry your hair without frizz",
+  "steps": [
+   "Apply styler to soaking wet hair",
+   "Scrunch, don’t brush",
+   "Blot with a cotton T-shirt",
+   "Don’t touch it until fully dry"
+  ]
+ },
+ {
+  "slug": "tip-korean-skincare-4-steps",
+  "guide": "guide-affordable-korean-skincare",
+  "art": "mask",
+  "color": "#C42563",
+  "tag": "K-beauty tip",
+  "title": "Korean skincare in 4 easy steps",
+  "steps": [
+   "Gentle cleanser",
+   "Hydrating toner, patted in",
+   "Light essence or serum",
+   "Moisturizer, plus sunscreen by day"
+  ]
+ },
+ {
+  "slug": "tip-foundation-natural",
+  "guide": "guide-drugstore-foundations",
+  "art": "face",
+  "color": "#0F6E5C",
+  "tag": "Makeup tip",
+  "title": "Foundation that looks like skin",
+  "steps": [
+   "Start with one pump",
+   "Apply to the center of the face first",
+   "Blend out with a damp sponge",
+   "Conceal only where you need it",
+   "Powder the T-zone only"
+  ]
+ },
+ {
+  "slug": "tip-chapped-lips-overnight",
+  "guide": "guide-lip-balms",
+  "art": "face",
+  "color": "#7A2E8E",
+  "tag": "Lip trick",
+  "title": "Fix chapped lips overnight",
+  "steps": [
+   "Don’t lick or peel your lips",
+   "Drink water through the day",
+   "Apply a thick balm before bed",
+   "Reapply after eating and drinking"
+  ]
+ },
+ {
+  "slug": "tip-rough-elbows",
+  "guide": "guide-body-lotions-dry-skin",
+  "art": "drop",
+  "color": "#D9822B",
+  "tag": "Body tip",
+  "title": "Smooth rough elbows and knees",
+  "steps": [
+   "Exfoliate gently once a week",
+   "Apply lotion after every shower",
+   "Use a thicker cream on rough spots",
+   "Give it 2 weeks of daily care"
+  ]
  }
 ]

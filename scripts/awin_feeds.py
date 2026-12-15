@@ -88,6 +88,7 @@ def main():
     for p in data["products"]:
         by_key.setdefault(norm(p["brand"]) + "|" + norm(p["name"]), p)
     new, matched, added_new, photos = {}, 0, 0, 0
+    per_store = {}
     for f in joined:
         rg = REGION[(f["Primary Region"] or "").upper()]
         url = (f.get("URL") or f.get("Url") or "").strip()
@@ -117,6 +118,7 @@ def main():
                 continue
             n += 1
             src = store_name(r.get("merchant_name") or f.get("Advertiser Name"))
+            per_store[f"{f.get('Advertiser Name')} ({rg})"] = per_store.get(f"{f.get('Advertiser Name')} ({rg})", 0) + 1
             offer = {"source": src, "price": price, "url": r["aw_deep_link"]}
             try:  # the store's "was"/RRP price, checked later by the fake-discount detector
                 was = round(float(r.get("rrp_price") or 0), 2)
@@ -144,6 +146,8 @@ def main():
             p["offers"][rg] = lst
             if img and not p.get("image"):
                 p["image"] = img; photos += 1
+    for name, cnt in sorted(per_store.items(), key=lambda kv: -kv[1]):
+        print(f"  Awin store: {name}: {cnt} products used")
     ids = {p["id"] for p in data["products"]}
     data["products"].extend(p for pid, p in new.items() if pid not in ids)
     json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
