@@ -399,10 +399,18 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     }).filter(function (r) {
       return r.offers.length && inCat(r.p, state.cat) && (!state.sub || r.p.sub === state.sub) && (!state.brand || r.p.brand === state.brand) && (!q || (r.p.name + ' ' + r.p.brand).toLowerCase().indexOf(q) !== -1);
     });
+    function tier(r) {
+      var n = r.offers.filter(function (x) { return x.price != null; }).length, img = r.p.image || '';
+      var pro = img && img.indexOf('ebayimg') === -1 ? 0 : 1;
+      return (n >= 2 ? 0 : n === 1 ? 2 : 4) + pro;
+    }
     rows.sort(function (a, b) {
       if (!!a.p.sponsored !== !!b.p.sponsored) return a.p.sponsored ? -1 : 1; // paid placements first, always labelled
       if (state.sort === 'rated') return (b.p.rating || 0) - (a.p.rating || 0) || (b.p.reviews || 0) - (a.p.reviews || 0) || (a.p.rank || 999) - (b.p.rank || 999);
-      if (state.sort === 'pop') return (a.p.rank || 999) - (b.p.rank || 999) || CATORDER.indexOf(a.p.cat) - CATORDER.indexOf(b.p.cat);
+      // Emad 2026-12-15: best-selling order starts with real comparisons: products with prices from
+      // 2+ stores first, then 1 priced store; within each, professional photos (not eBay seller
+      // snaps) first, then best sellers.
+      if (state.sort === 'pop') return tier(a) - tier(b) || (a.p.rank || 999) - (b.p.rank || 999) || CATORDER.indexOf(a.p.cat) - CATORDER.indexOf(b.p.cat);
       if (a.priced !== b.priced) return a.priced ? -1 : 1;
       if (state.sort === 'save') return (b.low ? b.saving / b.low : 0) - (a.low ? a.saving / a.low : 0);
       if (state.sort === 'stores') return b.offers.length - a.offers.length;
