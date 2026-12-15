@@ -465,6 +465,15 @@ def main():
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
         return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
                 + strip_html(f"More from {p['brand']}", brand))
+    # Crawlable hub pages (brand + category). Filter URLs (?brand=, ?cat=) are blocked in robots.txt,
+    # so breadcrumbs and the Brands page link to these static pages instead (Search Console 2026-12-15:
+    # 6,000+ product pages "discovered, not indexed" because Google found them only through the sitemap).
+    hslug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") or "x"
+    brand_url = {}
+    for b, items in by_brand.items():
+        if len(items) >= 2:
+            brand_url[b] = f"/b/{hslug(items[0]['brand'])}.html"
+    cat_url = lambda c, sub="": f"/c/{c}.html" if not sub else f"/c/{c}-{hslug(sub)}.html"
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
         sections, offers_ld = [], []
@@ -521,7 +530,7 @@ def main():
 {tr_html("en", TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:860px">
-<p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="../?cat={p["cat"]}" style="color:inherit">{e(cat)}</a> › <a href="../?cat={p["cat"]}&amp;sub={urllib.parse.quote(p["sub"])}" style="color:inherit">{e(p["sub"])}</a> · <a href="../?brand={urllib.parse.quote(p["brand"])}" style="color:inherit">More from {e(p["brand"])}</a></p>
+<p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="..{cat_url(p["cat"])}" style="color:inherit">{e(cat)}</a> › <a href="..{cat_url(p["cat"], p["sub"])}" style="color:inherit">{e(p["sub"])}</a>{f' · <a href="..{brand_url[p["brand"].lower()]}" style="color:inherit">More from {e(p["brand"])}</a>' if p["brand"].lower() in brand_url else ""}</p>
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(sizes(p["name"]))}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Stores set their own prices, which can change.</p>
@@ -611,7 +620,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         k = b[0].upper() if b[0].isalpha() else "#"
         letters.setdefault(k, []).append(b)
     blist = "".join(f'<h2 id="l-{k}">{k}</h2><div class="glist" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">'
-                    + "".join(f'<a class="guide" href="/?brand={urllib.parse.quote(b)}" style="justify-items:center;text-align:center">'
+                    + "".join(f'<a class="guide" href="{brand_url.get(b.lower()) or "/p/" + by_brand[b.lower()][0]["id"] + ".html"}" style="justify-items:center;text-align:center">'
                             + (f'<img src="{e(data["logos"][b])}" alt="" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)">' if b in data["logos"] else f'<span aria-hidden="true" style="width:56px;height:56px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:22px">{e(b[:1].upper())}</span>')
                             + f'<strong style="font-size:15px">{e(b)}</strong><span>{bc[b]} products</span></a>' for b in bs)
                     + "</div>" for k, bs in letters.items())
@@ -635,13 +644,58 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 ''')
     extra_urls.append(f"{SITE}/brands.html")
 
-    # All products: plain list of every product page (good for search engines), linked from the footer.
-    by_cat = "".join(
-        f'<h2>{e(CATS.get(c, c))}</h2><ul style="columns:2 260px;margin:0 0 20px;padding-inline-start:20px">'
-        + "".join(f'<li><a href="p/{e(p["id"])}.html">{e(p["brand"])} {e(sizes(p["name"]))}</a></li>' for p in prods if p["cat"] == c) + "</ul>"
-        for c in CATS if any(p["cat"] == c for p in prods))
+    # Hub pages: one per brand (2+ products), category and subcategory. Real product cards first,
+    # then a plain list so every product page has a crawlable link path: home > hub > product.
+    os.makedirs("dist/b", exist_ok=True); os.makedirs("dist/c", exist_ok=True)
+    def hub(path, title, desc, h1, intro, items, crumbs=""):
+        items = sorted(items, key=rank_key)
+        cards = "".join(mini(q).replace('<a href="', '<a href="../p/', 1) for q in items[:120])
+        rest = ("<h2 class=\"display\" style=\"font-size:20px;margin:28px 0 10px\">More products</h2>"
+                '<ul style="columns:2 260px;margin:0;padding-inline-start:20px">'
+                + "".join(f'<li><a href="../p/{e(q["id"])}.html">{e(q["brand"])} {e(sizes(q["name"]))}</a></li>' for q in items[120:]) + "</ul>") if len(items) > 120 else ""
+        with open("dist" + path, "w", encoding="utf-8") as f:
+            f.write(head(title, desc, path, fonts + "\n" + style + "\n") + f'''</head>
+<body>
+{tr_html("en", TOPBAR)}
+<header><div class="wrap"><a class="logo display" href="/"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
+<main class="wrap block" style="padding-top:28px;max-width:1100px">
+<p class="brand"><a href="/" style="color:inherit">Home</a>{crumbs}</p>
+<h1 class="display" style="font-size:clamp(26px,4vw,40px)">{e(h1)}</h1>
+<p class="sub">{intro}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">{cards}</div>
+{rest}
+{ad("bottom")}
+</main>
+<footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
+</body>
+</html>
+''')
+        extra_urls.append(SITE + path)
+    for b, path in brand_url.items():
+        items = by_brand[b]; name = items[0]["brand"]
+        cs = sorted({CATS.get(q["cat"], q["cat"]).lower() for q in items})
+        hub(path, f"{name} prices compared | Butyfy", f"Compare prices on {len(items)} {name} products ({', '.join(cs)}) across stores in the US, UK, Canada and Europe.",
+            f"{name}", f"{len(items)} {e(name)} products. Pick one to compare prices across stores.", items,
+            ' › <a href="/brands.html" style="color:inherit">Brands</a>')
+    subs = {}
+    for q in prods:
+        subs.setdefault(q["cat"], {}).setdefault(q.get("sub") or "", []).append(q)
+    hub_list = ""
+    for c, cn in CATS.items():
+        if c not in subs:
+            continue
+        allc = [q for v in subs[c].values() for q in v]
+        sl = [(sb, v) for sb, v in sorted(subs[c].items(), key=lambda kv: -len(kv[1])) if sb]
+        links = " · ".join(f'<a href="..{cat_url(c, sb)}">{e(sb)}</a>' for sb, v in sl)
+        hub(cat_url(c), f"{cn}: compare prices | Butyfy", f"Compare prices on {len(allc)} {cn.lower()} products across stores in the US, UK, Canada and Europe.",
+            cn, (links + "<br>" if links else "") + f"{len(allc)} products, most popular first.", allc)
+        for sb, v in sl:
+            hub(cat_url(c, sb), f"{sb} ({cn}): compare prices | Butyfy", f"Compare prices on {len(v)} {sb.lower()} products across stores in the US, UK, Canada and Europe.",
+                sb, f"{len(v)} products, most popular first.", v, f' › <a href="{cat_url(c)}" style="color:inherit">{e(cn)}</a>')
+        hub_list += (f'<h2><a href="{cat_url(c)}">{e(cn)}</a> <span style="font-size:14px;color:var(--muted)">{len(allc)}</span></h2><p>'
+                     + " · ".join(f'<a href="{cat_url(c, sb)}">{e(sb)}</a> ({len(v)})' for sb, v in sl) + "</p>")
     with open("dist/all-products.html", "w", encoding="utf-8") as f:
-        f.write(head("All products | Butyfy", f"Every beauty product on Butyfy: {len(prods)} skincare, makeup, hair, fragrance and body products with prices compared across stores.",
+        f.write(head("All products by category | Butyfy", f"Every beauty product on Butyfy: {len(prods)} skincare, makeup, hair, fragrance and body products with prices compared across stores.",
                      "/all-products.html", fonts + "\n" + style + "\n")
                 + f'''</head>
 <body>
@@ -649,7 +703,8 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 <header><div class="wrap"><a class="logo display" href="./"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:1100px">
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">All products</h1>
-{by_cat}
+<p class="sub">{len(prods)} products in {len(subs)} categories. See also <a href="/brands.html">brands A–Z</a>.</p>
+{hub_list}
 </main>
 <footer><div class="wrap">{FOOTNAV}<span>© 2026 Butyfy · butyfy.com</span></div></footer>
 </body>
@@ -667,10 +722,27 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                     open(fp, "w", encoding="utf-8").write(h.replace("</body>", tag, 1))
 
     today = data.get("updated") or date.today().isoformat()
-    urls = [SITE + "/"] + extra_urls + [f'{SITE}/p/{p["id"]}.html' for p in prods]
+    # lastmod only where it is true (Google ignores a lastmod that changes on every build): a product's
+    # latest price change from data/price-history.json; hub/guide pages get none. Split by type so
+    # Search Console shows indexing per sitemap; sitemap.xml (already submitted) becomes the index.
+    ph = json.load(open("data/price-history.json", encoding="utf-8")) if os.path.exists("data/price-history.json") else {}
+    def plast(pid):
+        ds = [h[0] for v in (ph.get(pid) or {}).values() if isinstance(v, dict) for h in v.get("h", [])]
+        return max(ds) if ds else None
+    def urlset(rows):
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in rows) + "</urlset>\n")
+    hubs = [u for u in extra_urls if "/b/" in u or "/c/" in u]
+    pages = [(SITE + "/", today)] + [(u, None) for u in extra_urls if u not in set(hubs)]
+    prod_rows = [(f'{SITE}/p/{p["id"]}.html', plast(p["id"])) for p in prods]
+    maps = {"sitemap-pages.xml": pages, "sitemap-hubs.xml": [(u, None) for u in hubs]}
+    for i in range(0, len(prod_rows), 5000):
+        maps[f"sitemap-products-{i // 5000 + 1}.xml"] = prod_rows[i:i + 5000]
+    for fn, rows in maps.items():
+        open(f"dist/{fn}", "w").write(urlset(rows))
     with open("dist/sitemap.xml", "w") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"<sitemap><loc>{SITE}/{fn}</loc></sitemap>\n" for fn in maps) + "</sitemapindex>\n")
     with open("dist/robots.txt", "w") as f:
         # Filter URLs (?brand=, ?cat=, ?sub=, ?q=) are views of the home page with a canonical to it. Google
         # reported 539 "alternate page" and 8 "soft 404" (empty brand views) on 2026-12-14 and they use crawl

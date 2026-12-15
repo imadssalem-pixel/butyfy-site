@@ -610,9 +610,11 @@ def skimlinks(paths):
             open(fp, "w", encoding="utf-8").write(h.replace("</body>", f'<script type="text/javascript" src="{bs.SKIMLINKS_JS}"></script>\n</body>', 1))
 
 def sitemap():
-    sm = open("dist/sitemap.xml", encoding="utf-8").read()
-    add = "".join(f"<url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in NEW_URLS)
-    open("dist/sitemap.xml", "w", encoding="utf-8").write(sm.replace("</urlset>", add + "</urlset>"))
+    # sitemap.xml is an index; tool pages go in the "pages" child sitemap (no lastmod: it would change every build)
+    fn = "dist/sitemap-pages.xml" if os.path.exists("dist/sitemap-pages.xml") else "dist/sitemap.xml"
+    sm = open(fn, encoding="utf-8").read()
+    add = "".join(f"<url><loc>{u}</loc></url>\n" for u in NEW_URLS)
+    open(fn, "w", encoding="utf-8").write(sm.replace("</urlset>", add + "</urlset>"))
     with open("dist/llms.txt", "a", encoding="utf-8") as f:
         f.write(f"\n## Tools\n\n- [Today's price drops]({SITE}/price-drops.html): beauty products that just got cheaper\n"
                 f"- [Find my skincare routine]({SITE}/routine.html): 3-question quiz, picks by skin type and budget\n"
