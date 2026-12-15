@@ -388,7 +388,9 @@ def main():
     def mini(q):
         pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:7%;box-sizing:border-box;background:#fff;mix-blend-mode:multiply">' if q.get("image")
                else f'<span style="font:800 32px var(--font-display);color:var(--accent)">{e(q["brand"][:1].upper())}</span>')
-        return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">'
+        badge = ('<span style="justify-self:start;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--accent)">Featured</span>'
+                 if q["brand"] == FEATURED_BRAND else "")
+        return (f'<a href="{e(q["id"])}.html" style="display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px">{badge}'
                 f'<span style="aspect-ratio:1;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">{pic}</span>'
                 f'<span style="font-size:12px;color:var(--muted)">{e(q["brand"])}</span><span style="font-size:13px;font-weight:600;line-height:1.25">{e(sizes(q["name"]))}</span>{low_price(q)}'
                 + (f'<span style="font-size:11px;color:var(--muted)">{unit_price(min(o["price"] for o in q["offers"]["US"] if o.get("price") is not None), q["size"], "US")}</span>' if unit_of(q) else "") + '</a>')
@@ -430,20 +432,13 @@ def main():
                 f'<p class="sub" style="margin:0 0 12px;font-size:13px">Other brands whose ingredient lists share the key ingredients of this one (like {e(shared)}). '
                 'Matched from published ingredient lists: the same ingredients don&rsquo;t always mean the same amounts or results.</p>'
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(card(q, d, sv) for _, q, d, sv in cards)}</div></section>')
-    # Emad 2026-12-15: show Celixi (his own brand) as a labelled "Featured" pick on competing products' pages.
+    # Emad 2026-12-15: Celixi (his own brand) sits between the competitors in "Compare with similar" (3rd spot), labelled Featured.
     feat = [q for q in sorted(prods, key=rank_key) if q["brand"] == FEATURED_BRAND]
-    def featured_html(p):
+    def feat_pick(p):
         if p["brand"] == FEATURED_BRAND:
-            return ""
+            return None
         same = [q for q in feat if q["cat"] == p["cat"] and (q.get("sub") or "") == (p.get("sub") or "")]
-        items = (same + [q for q in feat if q["cat"] == p["cat"] and q not in same])[:4]
-        if not items:
-            return ""
-        badge = '<span style="justify-self:start;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--accent)">Featured</span>'
-        return (f'<section style="margin-top:28px" id="featured"><h2 class="display" style="font-size:22px;margin:0 0 4px">Featured: {e(FEATURED_BRAND)}</h2>'
-                f'<p class="sub" style="margin:0 0 12px;font-size:13px">A featured brand with a similar {e(CATS.get(p["cat"], "beauty").lower())} product. Compare its price and ingredients before you buy.</p>'
-                f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'
-                + "".join(mini(q).replace("<span style=\"aspect-ratio", badge + "<span style=\"aspect-ratio", 1) for q in items) + '</div></section>')
+        return (same or [q for q in feat if q["cat"] == p["cat"]] or [None])[0]
     def strip_html(title, items):
         if not items:
             return ""
@@ -463,9 +458,12 @@ def main():
                     seen.add(q["brand"].lower()); comp.append(q)
                 if len(comp) >= 10:
                     break
+        fp = feat_pick(p)
+        if fp:
+            comp.insert(min(2, len(comp)), fp)
         skip = {q["id"] for q in same} | {p["id"]}
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
-        return (dupes_html(p) + strip_html("Other sizes", same) + featured_html(p) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
+        return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
                 + strip_html(f"More from {p['brand']}", brand))
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
