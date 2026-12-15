@@ -89,7 +89,8 @@
    "Featured": "En vedette",
    "Fake sale?": "Fausse promo ?",
    "Lowest in 90 days": "Prix le plus bas sur 90 jours",
-   "{v}% below usual": "{v} % sous le prix habituel"
+   "{v}% below usual": "{v} % sous le prix habituel",
+   "Featured products": "Produits en vedette"
   },
   "html": [
    [
@@ -348,7 +349,8 @@
    "Featured": "Destacado",
    "Fake sale?": "¿Oferta falsa?",
    "Lowest in 90 days": "Precio más bajo en 90 días",
-   "{v}% below usual": "{v} % por debajo de lo habitual"
+   "{v}% below usual": "{v} % por debajo de lo habitual",
+   "Featured products": "Productos destacados"
   },
   "html": [
    [
@@ -607,7 +609,8 @@
    "Featured": "Empfohlen",
    "Fake sale?": "Fake-Rabatt?",
    "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
-   "{v}% below usual": "{v} % unter dem üblichen Preis"
+   "{v}% below usual": "{v} % unter dem üblichen Preis",
+   "Featured products": "Empfohlene Produkte"
   },
   "html": [
    [
@@ -867,7 +870,8 @@
    "Featured": "مميز",
    "Fake sale?": "تخفيض وهمي؟",
    "Lowest in 90 days": "أقل سعر في 90 يومًا",
-   "{v}% below usual": "أقل من المعتاد بنسبة {v}%"
+   "{v}% below usual": "أقل من المعتاد بنسبة {v}%",
+   "Featured products": "منتجات مميزة"
   },
   "html": [
    [
