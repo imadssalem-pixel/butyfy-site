@@ -326,7 +326,32 @@ def pick_pairs(limit=int(os.environ.get("COMPARE_MAX", "800"))):
             if a and b:
                 add(a, b)
     pairs.sort(key=lambda ab: RANK(ab[0])[0] + RANK(ab[1])[0])
-    return pairs[:limit]
+    pairs = pairs[:limit]
+    # 3) Emad 2026-12-15: every Celixi product against the best sellers of the same type (other brands), always built.
+    for a in FEATURED:
+        same = [b for b in sorted(PRODS, key=RANK) if b["cat"] == a["cat"] and b["sub"] == a["sub"] and b["brand"] != bs.FEATURED_BRAND and pair_ok(a, b)]
+        for b in one_per_brand(same, 6):
+            k = tuple(sorted((a["id"], b["id"])))
+            if k not in seen and pair_ok(a, b):
+                seen.add(k); pairs.append((b, a))
+    return pairs
+
+FEATURED = [p for p in sorted(PRODS, key=RANK) if p["brand"] == bs.FEATURED_BRAND]
+
+def featured_box(a, b):
+    """Labelled Celixi pick of the same type on comparison pages that don't already include Celixi."""
+    if bs.FEATURED_BRAND in (a["brand"], b["brand"]):
+        return ""
+    pick = ([q for q in FEATURED if q["cat"] == a["cat"] and q["sub"] == a["sub"]] or [q for q in FEATURED if q["cat"] == a["cat"]])[:2]
+    if not pick:
+        return ""
+    tag = '<span class="spon" style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--accent)">Featured</span>'
+    links = " · ".join(f'<a href="/compare/{cmp_slug(b2, q)}.html">{e(short(b2))} vs {e(short(q))}</a>' for q in pick for b2 in (a, b) if (b2["id"], q["id"]) in CMP_SET)
+    return (f'<h2 class="display" style="font-size:22px">{tag} Also compare: {e(bs.FEATURED_BRAND)}</h2>'
+            f'<p class="sub" style="font-size:14px">A featured brand with a similar product. Check its price and ingredients too.</p>'
+            + grid([tile(q) for q in pick]) + (f'<p class="sub" style="font-size:14px">{links}</p>' if links else ""))
+
+CMP_SET = set()
 
 def short(p):
     return f'{p["brand"]} {bs.sizes(p["name"])}'
@@ -343,6 +368,7 @@ def cmp_slug(a, b):
 
 def build_compare():
     pairs = pick_pairs()
+    CMP_SET.update((x["id"], y["id"]) for x, y in pairs)
     hub = {}
     for a, b in pairs:
         slug = cmp_slug(a, b)
@@ -407,6 +433,7 @@ def build_compare():
                 + "".join(f'<p class="advice">{e(v)}</p>' for v in verdict)
                 + f'<div style="overflow-x:auto"><table class="xtable"><thead><tr><th></th><th>{e(A)}</th><th>{e(B)}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                 + (f'<p class="sub" style="font-size:14px">Shared ingredients: {e(", ".join(shared))}.</p>' if shared else "")
+                + featured_box(a, b)
                 + f'<h2 class="display" style="font-size:22px">Questions</h2><div class="faq">{faq_html}</div>')
         ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                   {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in faq]},

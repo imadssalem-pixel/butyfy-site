@@ -203,6 +203,7 @@ def wait_html(w):
 
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
+FEATURED_BRAND = "Celixi"  # Emad's own brand: labelled "Featured", never in the brand logo rows
 DUPES = json.load(open("data/dupes.json", encoding="utf-8")) if os.path.exists("data/dupes.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><!--LANGS--></nav>'
 FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
@@ -429,6 +430,20 @@ def main():
                 f'<p class="sub" style="margin:0 0 12px;font-size:13px">Other brands whose ingredient lists share the key ingredients of this one (like {e(shared)}). '
                 'Matched from published ingredient lists: the same ingredients don&rsquo;t always mean the same amounts or results.</p>'
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(card(q, d, sv) for _, q, d, sv in cards)}</div></section>')
+    # Emad 2026-12-15: show Celixi (his own brand) as a labelled "Featured" pick on competing products' pages.
+    feat = [q for q in sorted(prods, key=rank_key) if q["brand"] == FEATURED_BRAND]
+    def featured_html(p):
+        if p["brand"] == FEATURED_BRAND:
+            return ""
+        same = [q for q in feat if q["cat"] == p["cat"] and (q.get("sub") or "") == (p.get("sub") or "")]
+        items = (same + [q for q in feat if q["cat"] == p["cat"] and q not in same])[:4]
+        if not items:
+            return ""
+        badge = '<span style="justify-self:start;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--tint);color:var(--accent)">Featured</span>'
+        return (f'<section style="margin-top:28px" id="featured"><h2 class="display" style="font-size:22px;margin:0 0 4px">Featured: {e(FEATURED_BRAND)}</h2>'
+                f'<p class="sub" style="margin:0 0 12px;font-size:13px">A featured brand with a similar {e(CATS.get(p["cat"], "beauty").lower())} product. Compare its price and ingredients before you buy.</p>'
+                f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'
+                + "".join(mini(q).replace("<span style=\"aspect-ratio", badge + "<span style=\"aspect-ratio", 1) for q in items) + '</div></section>')
     def strip_html(title, items):
         if not items:
             return ""
@@ -436,7 +451,7 @@ def main():
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">{"".join(mini(q) for q in items)}</div></section>')
     def related(p):
         same = [q for q in groups.get((p["brand"].lower(), base_name(p["name"])), []) if q["id"] != p["id"]][:8]
-        seen, comp = {p["brand"].lower()}, []
+        seen, comp = {p["brand"].lower(), FEATURED_BRAND.lower()}, []
         for q in by_type.get((p["cat"], p.get("sub") or ""), []) + by_type.get((p["cat"], ""), []):
             if q["brand"].lower() not in seen:
                 seen.add(q["brand"].lower()); comp.append(q)
@@ -450,7 +465,7 @@ def main():
                     break
         skip = {q["id"] for q in same} | {p["id"]}
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
-        return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
+        return (dupes_html(p) + strip_html("Other sizes", same) + featured_html(p) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
                 + strip_html(f"More from {p['brand']}", brand))
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
