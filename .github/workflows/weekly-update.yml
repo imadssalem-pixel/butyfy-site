@@ -52,7 +52,9 @@ jobs:
           WALMART_PUBLISHER_ID: ${{ vars.WALMART_PUBLISHER_ID }}   # Impact publisher ID, once approved
           WALMART_MODE: ${{ github.event_name == 'push' && 'cache' || 'live' }}
         run: |
-          if [ "$WALMART_MODE" = live ]; then git fetch -q origin main && git checkout origin/main -- data/walmart.json data/walmart-new.json data/walmart-brands.json 2>/dev/null || git checkout origin/main -- data/walmart.json || true; fi
+          # Load the newest saved Walmart results (also on push builds: a push run queued behind a live
+          # run would otherwise build from its own older copy and drop the live run's prices/photos).
+          git fetch -q origin main && { git checkout origin/main -- data/walmart.json data/walmart-new.json data/walmart-brands.json 2>/dev/null || git checkout origin/main -- data/walmart.json 2>/dev/null || true; }
           python scripts/walmart_enrich.py
           if [ "$WALMART_MODE" = live ] && [ -f data/walmart.json ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
