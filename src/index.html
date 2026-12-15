@@ -454,9 +454,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       ad.appendChild(ins); return ad;
     }
     if (state.cat === 'all' && !q && !state.brand && state.sort === 'pop') {
-      // Home: featured products first (Celixi, labelled), then one best-selling section per category, 3 rows each.
-      var feat = base.filter(function (r) { return r.p.brand === FEATURED; });
-      if (feat.length) { var fs = section(T('Featured products'), feat, null); fs.id = 'featured'; g.appendChild(fs); }
+      // Home: one best-selling section per category, 3 rows each. Celixi sits between competitors (3rd, 7th...), labelled Featured.
       CATORDER.forEach(function (k, i) {
         var list = spread(base.filter(function (r) { return inCat(r.p, k); })); if (!list.length) return;
         var sec = section(F('Best-selling {v}', CATS[k]), list, k); if (g.querySelectorAll('section.sect').length % 2) sec.className += ' alt'; g.appendChild(sec);
