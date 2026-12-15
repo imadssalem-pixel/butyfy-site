@@ -157,6 +157,18 @@ def add_new(data):
     ids = {p["id"] for p in data["products"]}
     keys = {norm_key(p["brand"]) + "|" + norm_key(p["name"]) for p in data["products"]}
     new = [p for pid, p in found.items() if pid not in ids and norm_key(p["brand"]) + "|" + norm_key(p["name"]) not in keys]
+    # Emad 2026-12-15: Walmart products higher in the categories. Each one ranks right behind its
+    # brand's best-selling product, in Walmart's best-seller order (found is saved in that order),
+    # so they mix in with the brand's other products instead of all coming last.
+    best = {}
+    for p in data["products"]:
+        try: r = int(p.get("rank") or 9999)
+        except (TypeError, ValueError): r = 9999
+        b = p["brand"].lower(); best[b] = min(best.get(b, 9999), r)
+    pos = {}
+    for p in new:
+        b = p["brand"].lower(); pos[b] = pos.get(b, 0) + 1
+        p["rank"] = min(best.get(b, 9999), 9000) + pos[b]
     data["products"].extend(new)
     return len(new)
 
