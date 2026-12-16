@@ -12,7 +12,8 @@ import csv, json, os, sys, urllib.error, urllib.request
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
-from awin_feeds import store_name  # same store names as the price offers
+from awin_feeds import NOT_BEAUTY, store_name  # same store names as the price offers
+import re
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
 TOKEN = os.environ.get("AWIN_API_TOKEN", "").strip()
@@ -57,6 +58,8 @@ def fetch():
 
 def clean(o):
     adv = o.get("advertiser") or {}
+    if NOT_BEAUTY.search(adv.get("name") or ""):
+        return None  # joined store that doesn't sell beauty (eSIM)
     v = o.get("voucher") or {}
     code = (v.get("code") or "").strip() or None
     if o.get("type") == "voucher" and not code:
@@ -64,7 +67,7 @@ def clean(o):
     rg = regions(o.get("regions"))
     if not rg:
         return None  # only countries we cover
-    return {"id": f"awin-{o.get('promotionId')}", "store": store_name(adv.get("name")), "advertiser_id": adv.get("id"),
+    return {"id": f"awin-{o.get('promotionId')}", "store": re.sub(r"\s+(GBP|USD|EUR|CAD)$", "", store_name(adv.get("name"))), "advertiser_id": adv.get("id"),
             "type": "code" if code else "offer", "code": code, "exclusive": bool(v.get("exclusive")),
             "title": (o.get("title") or "").strip(), "desc": (o.get("description") or "").strip(),
             "terms": (o.get("terms") or "").strip(), "start": (o.get("startDate") or "")[:10], "end": (o.get("endDate") or "")[:10],
