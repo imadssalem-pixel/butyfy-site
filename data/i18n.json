@@ -90,9 +90,38 @@
    "Fake sale?": "Fausse promo ?",
    "Lowest in 90 days": "Prix le plus bas sur 90 jours",
    "{v}% below usual": "{v} % sous le prix habituel",
-   "Featured products": "Produits en vedette"
+   "Featured products": "Produits en vedette",
+   "Save {v}": "Économisez {v}"
   },
   "html": [
+   [
+    "Same product, different price today",
+    "Même produit, prix différent aujourd’hui"
+   ],
+   [
+    "<strong>Save</strong> by buying at the cheapest one",
+    "<strong>Économisez</strong> en achetant au moins cher"
+   ],
+   [
+    "<strong>Compare</strong> the price at every store",
+    "<strong>Comparez</strong> le prix dans chaque magasin"
+   ],
+   [
+    "<strong>Search</strong> any product or brand",
+    "<strong>Cherchez</strong> un produit ou une marque"
+   ],
+   [
+    "aria-label=\"How Butyfy works\"",
+    "aria-label=\"Comment fonctionne Butyfy\""
+   ],
+   [
+    "Butyfy compares prices at Amazon, Walmart, eBay, Sephora, Lookfantastic and more, so you buy where it costs least. Free, no sign-up.",
+    "Butyfy compare les prix chez Amazon, Notino, Lookfantastic, eBay, Sephora et bien d’autres, pour que vous achetiez au meilleur prix. Gratuit, sans inscription."
+   ],
+   [
+    "Find the <em>cheapest price</em> for any beauty product.",
+    "Trouvez le <em>prix le plus bas</em> pour chaque produit de beauté."
+   ],
    [
     "All categories</button>",
     "Toutes les catégories</button>"
@@ -112,14 +141,6 @@
    [
     ">Top brands<",
     ">Meilleures marques<"
-   ],
-   [
-    "One search. <em>Every store’s price.</em>",
-    "Une recherche. <em>Les prix de tous les magasins.</em>"
-   ],
-   [
-    "Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.",
-    "Butyfy compare les prix beauté des grands magasins en ligne près de chez vous, d’Amazon à Sephora, pour que vous achetiez au meilleur prix."
    ],
    [
     ">Search products or brands<",
@@ -350,9 +371,38 @@
    "Fake sale?": "¿Oferta falsa?",
    "Lowest in 90 days": "Precio más bajo en 90 días",
    "{v}% below usual": "{v} % por debajo de lo habitual",
-   "Featured products": "Productos destacados"
+   "Featured products": "Productos destacados",
+   "Save {v}": "Ahorra {v}"
   },
   "html": [
+   [
+    "Same product, different price today",
+    "Mismo producto, distinto precio hoy"
+   ],
+   [
+    "<strong>Save</strong> by buying at the cheapest one",
+    "<strong>Ahorra</strong> comprando en la más barata"
+   ],
+   [
+    "<strong>Compare</strong> the price at every store",
+    "<strong>Compara</strong> el precio en cada tienda"
+   ],
+   [
+    "<strong>Search</strong> any product or brand",
+    "<strong>Busca</strong> cualquier producto o marca"
+   ],
+   [
+    "aria-label=\"How Butyfy works\"",
+    "aria-label=\"Cómo funciona Butyfy\""
+   ],
+   [
+    "Butyfy compares prices at Amazon, Walmart, eBay, Sephora, Lookfantastic and more, so you buy where it costs least. Free, no sign-up.",
+    "Butyfy compara precios en Amazon, Notino, Douglas, Lookfantastic, eBay y más, para que compres donde cuesta menos. Gratis y sin registro."
+   ],
+   [
+    "Find the <em>cheapest price</em> for any beauty product.",
+    "Encuentra el <em>precio más barato</em> de cualquier producto de belleza."
+   ],
    [
     "All categories</button>",
     "Todas las categorías</button>"
@@ -372,14 +422,6 @@
    [
     ">Top brands<",
     ">Mejores marcas<"
-   ],
-   [
-    "One search. <em>Every store’s price.</em>",
-    "Una búsqueda. <em>Los precios de todas las tiendas.</em>"
-   ],
-   [
-    "Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.",
-    "Butyfy compara los precios de belleza de las grandes tiendas online cerca de ti, de Amazon a Sephora, para que compres donde cuesta menos."
    ],
    [
     ">Search products or brands<",
@@ -610,9 +652,38 @@
    "Fake sale?": "Fake-Rabatt?",
    "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
    "{v}% below usual": "{v} % unter dem üblichen Preis",
-   "Featured products": "Empfohlene Produkte"
+   "Featured products": "Empfohlene Produkte",
+   "Save {v}": "Spare {v}"
   },
   "html": [
+   [
+    "Same product, different price today",
+    "Gleiches Produkt, anderer Preis heute"
+   ],
+   [
+    "<strong>Save</strong> by buying at the cheapest one",
+    "<strong>Spare</strong>, indem du beim günstigsten kaufst"
+   ],
+   [
+    "<strong>Compare</strong> the price at every store",
+    "<strong>Vergleiche</strong> den Preis in jedem Shop"
+   ],
+   [
+    "<strong>Search</strong> any product or brand",
+    "<strong>Suche</strong> ein Produkt oder eine Marke"
+   ],
+   [
+    "aria-label=\"How Butyfy works\"",
+    "aria-label=\"So funktioniert Butyfy\""
+   ],
+   [
+    "Butyfy compares prices at Amazon, Walmart, eBay, Sephora, Lookfantastic and more, so you buy where it costs least. Free, no sign-up.",
+    "Butyfy vergleicht Preise bei Amazon, Douglas, Notino, Flaconi, Lookfantastic und mehr, damit du dort kaufst, wo es am günstigsten ist. Kostenlos, ohne Anmeldung."
+   ],
+   [
+    "Find the <em>cheapest price</em> for any beauty product.",
+    "Finde den <em>günstigsten Preis</em> für jedes Beauty-Produkt."
+   ],
    [
     "All categories</button>",
     "Alle Kategorien</button>"
@@ -632,14 +703,6 @@
    [
     ">Top brands<",
     ">Top-Marken<"
-   ],
-   [
-    "One search. <em>Every store’s price.</em>",
-    "Eine Suche. <em>Die Preise aller Shops.</em>"
-   ],
-   [
-    "Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.",
-    "Butyfy vergleicht Beauty-Preise der großen Online-Shops in deiner Nähe, von Amazon bis Douglas, damit du dort kaufst, wo es am günstigsten ist."
    ],
    [
     ">Search products or brands<",
