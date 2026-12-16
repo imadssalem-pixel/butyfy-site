@@ -90,8 +90,7 @@
    "Fake sale?": "Fausse promo ?",
    "Lowest in 90 days": "Prix le plus bas sur 90 jours",
    "{v}% below usual": "{v} % sous le prix habituel",
-   "Featured products": "Produits en vedette",
-   "Save {v}": "Économisez {v}"
+   "Featured products": "Produits en vedette"
   },
   "html": [
    [
@@ -101,10 +100,6 @@
    [
     "All beauty stores. One search. <em>Lowest price.</em>",
     "Toutes les boutiques beauté. Une seule recherche. <em>Le prix le plus bas.</em>"
-   ],
-   [
-    "Same product, different price today",
-    "Même produit, prix différent aujourd’hui"
    ],
    [
     "<strong>Save</strong> by buying at the cheapest one",
@@ -375,8 +370,7 @@
    "Fake sale?": "¿Oferta falsa?",
    "Lowest in 90 days": "Precio más bajo en 90 días",
    "{v}% below usual": "{v} % por debajo de lo habitual",
-   "Featured products": "Productos destacados",
-   "Save {v}": "Ahorra {v}"
+   "Featured products": "Productos destacados"
   },
   "html": [
    [
@@ -386,10 +380,6 @@
    [
     "All beauty stores. One search. <em>Lowest price.</em>",
     "Todas las tiendas de belleza. Una búsqueda. <em>El precio más bajo.</em>"
-   ],
-   [
-    "Same product, different price today",
-    "Mismo producto, distinto precio hoy"
    ],
    [
     "<strong>Save</strong> by buying at the cheapest one",
@@ -660,8 +650,7 @@
    "Fake sale?": "Fake-Rabatt?",
    "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
    "{v}% below usual": "{v} % unter dem üblichen Preis",
-   "Featured products": "Empfohlene Produkte",
-   "Save {v}": "Spare {v}"
+   "Featured products": "Empfohlene Produkte"
   },
   "html": [
    [
@@ -671,10 +660,6 @@
    [
     "All beauty stores. One search. <em>Lowest price.</em>",
     "Alle Beauty-Shops. Eine Suche. <em>Der günstigste Preis.</em>"
-   ],
-   [
-    "Same product, different price today",
-    "Gleiches Produkt, anderer Preis heute"
    ],
    [
     "<strong>Save</strong> by buying at the cheapest one",
