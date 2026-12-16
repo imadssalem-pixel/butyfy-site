@@ -4,7 +4,7 @@ that come from its own API, so the site shows a "See price" button instead.
 
 Usage: python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv
 """
-import csv, os, sys, urllib.parse
+import csv, json, os, sys, urllib.parse
 
 TAG = os.environ.get("AMAZON_TAG", "butyfy-20")
 
@@ -87,16 +87,31 @@ CA = [
     ("Sephora", "https://www.sephora.com/ca/en/search?keyword=", lambda r: r["brand"] in SEPHORA),
 ]
 
+# Direct product links Emad pasted from Amazon's SiteStripe bar (scripts/amazon_asins.py reads the sheet).
+# "NO" = Amazon doesn't sell it: no Amazon button. Without an ASIN the button stays an Amazon search.
+ASINS_FILE = "data/amazon-asins.json"
+
+def load_asins():
+    try:
+        return json.load(open(ASINS_FILE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
 def main(src, out):
     rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
+    asins = load_asins()
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id", "cat", "brand", "name", "country", "source", "price", "url", "image", "rank"])
         w.writeheader()
         n = 0
         for r in rows:
             q = urllib.parse.quote_plus(f'{r["brand"]} {r["name"]}')
-            w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
-                        "source": "Amazon", "price": "", "url": f"https://www.amazon.com/s?k={q}&tag={TAG}", "image": "", "rank": r.get("rank", "")})
+            asin = asins.get(r["id"]) or ""
+            # amazon.com for every region: the US tag earns in the UK, Canada and EU through Global Earning.
+            amz_url = None if asin == "NO" else (f"https://www.amazon.com/dp/{asin}/?tag={TAG}" if asin else f"https://www.amazon.com/s?k={q}&tag={TAG}")
+            if amz_url:
+                w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
+                            "source": "Amazon", "price": "", "url": amz_url, "image": "", "rank": r.get("rank", "")})
             for source, prefix in STORES:
                 w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": "US",
                             "source": source, "price": "", "url": prefix + q, "image": "", "rank": r.get("rank", "")})
@@ -113,9 +128,9 @@ def main(src, out):
                     n += 1
             # Amazon "Global Earning": the US tag (butyfy-20) also pays when shoppers in the UK, Canada and EU
             # countries click an amazon.com link; Amazon sends them to their local store.
-            for country in ("UK", "EU", "CA") + tuple(EU_COUNTRIES):
+            for country in ("UK", "EU", "CA") + tuple(EU_COUNTRIES) if amz_url else ():
                 w.writerow({"id": r["id"], "cat": r["cat"], "brand": r["brand"], "name": r["name"], "country": country,
-                            "source": "Amazon", "price": "", "url": f"https://www.amazon.com/s?k={q}&tag={TAG}", "image": "", "rank": r.get("rank", "")})
+                            "source": "Amazon", "price": "", "url": amz_url, "image": "", "rank": r.get("rank", "")})
             for country, stores in (("EU", EU), ("CA", CA)) + tuple(EU_COUNTRIES.items()) + tuple(ME.items()):
                 for source, prefix, ok in stores:
                     if ok(r):

@@ -293,6 +293,15 @@ def main():
     fonts = re.search(r'<link rel="stylesheet"[^>]+>', tpl).group(0)
     body = tpl[tpl.index('<div id="app">'):]
     data = json.load(open("data/products.json", encoding="utf-8"))
+    # Emad 2026-12-16: the products in the "Amazon direct links" sheet (top 100 US best sellers,
+    # data/amazon-asins.json) lead their category on the home page and category pages.
+    try:
+        tops = set(json.load(open("data/amazon-asins.json", encoding="utf-8")))
+    except (OSError, ValueError):
+        tops = set()
+    for p in data["products"]:
+        if p["id"] in tops:
+            p["top"] = 1
     # Emad 2026-12-10: Middle East regions paused (US, Canada, UK, Europe only). Their offers stay in
     # data/; set PAUSED_REGIONS="" to bring them back.
     for p in data["products"]:

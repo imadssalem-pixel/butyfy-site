@@ -428,6 +428,8 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       // Emad 2026-12-16: the top-100 best sellers stay at the top too, with their Amazon, Target, Ulta...
       // buttons (those stores' prices can't be shown).
       var amz = (r.p.rank || 9999) <= 100 && r.offers.length > 0;
+      // Emad 2026-12-16: the products in the "Amazon direct links" sheet come first of all.
+      if (r.p.top) return -1;
       return (n >= 2 || amz ? 0 : n === 1 ? 2 : 4) + (amz ? 0 : pro);
     }
     rows.sort(function (a, b) {
@@ -446,9 +448,13 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     // Emad 2026-12-10: variety first. Each brand's best seller comes before any brand repeats:
     // round 1 = one product per brand (in best-selling order), then round 2, and so on.
     function spread(list) {
-      var seen = {}, rounds = [];
-      list.forEach(function (r) { var b = (r.p.brand || '').toLowerCase(), n = seen[b] = (seen[b] || 0) + 1; (rounds[n - 1] = rounds[n - 1] || []).push(r); });
-      var queue = [].concat.apply([], rounds);
+      function byRounds(part) {
+        var seen = {}, rounds = [];
+        part.forEach(function (r) { var b = (r.p.brand || '').toLowerCase(), n = seen[b] = (seen[b] || 0) + 1; (rounds[n - 1] = rounds[n - 1] || []).push(r); });
+        return [].concat.apply([], rounds);
+      }
+      // The sheet's top picks (p.top) get their own rounds, so they stay ahead of everything else.
+      var queue = state.sort === 'pop' ? byRounds(list.filter(function (r) { return r.p.top; })).concat(byRounds(list.filter(function (r) { return !r.p.top; }))) : byRounds(list);
       // Emad rule: Celixi products go 3rd, 7th, 11th, 15th... (3 other brands between each).
       var cx = queue.filter(function (r) { return r.p.brand === 'Celixi'; });
       queue = queue.filter(function (r) { return r.p.brand !== 'Celixi'; });
