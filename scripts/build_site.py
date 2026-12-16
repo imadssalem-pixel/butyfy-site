@@ -496,7 +496,7 @@ def main():
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]
-            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
+            rows = "".join(f'<li{f' class="pr{i + 1}"' if o.get("price") is not None else ""}><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
                            + (f'<span class="sig">{unit_price(o["price"], p.get("size"), rg)}</span>' if o.get("price") is not None and p.get("size") else "")
                            + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + '</div>'
                            f'<div style="display:flex;align-items:center;gap:10px">'

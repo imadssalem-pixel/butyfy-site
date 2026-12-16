@@ -6,25 +6,25 @@
   var KEY = 'butyfy-basket', TAG = 'butyfy-20';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   var TX = {
-    en: { noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
+    en: { seep: 'See price', noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
       total: 'Total at the cheapest stores', save: 'You save {v} compared with the highest price we found for each product.',
       one: 'That is {v} less than buying everything at {s}.', noprice: '{n} more at Amazon or other stores that don’t share prices: you see the price there.',
       buy: 'Buy at {s}', see: 'See price at {s}', change: 'Store', remove: 'Remove', qty: 'Quantity', cheapest: 'Cheapest',
       amzcart: 'Add all {n} to one Amazon cart', amzone: 'Amazon opens one product at a time', empty: 'Your basket is empty. Tap “Add to basket” on any product, then come back here.',
       notsold: 'Not sold in your country yet', of: 'lowest of {n} stores', clear: 'Empty basket', tip: 'Tip: open each store, add the product to its cart and pay there. Prices can change; the store shows the final price.' },
-    fr: { noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
+    fr: { seep: 'Voir le prix', noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
       total: 'Total dans les magasins les moins chers', save: 'Vous économisez {v} par rapport au prix le plus élevé trouvé pour chaque produit.',
       one: 'C’est {v} de moins que de tout acheter chez {s}.', noprice: '{n} de plus chez Amazon ou d’autres magasins qui ne partagent pas leurs prix : vous verrez le prix sur leur site.',
       buy: 'Acheter chez {s}', see: 'Voir le prix chez {s}', change: 'Magasin', remove: 'Retirer', qty: 'Quantité', cheapest: 'Le moins cher',
       amzcart: 'Ajouter les {n} au même panier Amazon', amzone: 'Amazon s’ouvre produit par produit', empty: 'Votre panier est vide. Touchez « Ajouter au panier » sur un produit, puis revenez ici.',
       notsold: 'Pas encore vendu dans votre pays', of: 'le moins cher de {n} magasins', clear: 'Vider le panier', tip: 'Astuce : ouvrez chaque magasin, ajoutez le produit à son panier et payez sur place. Les prix peuvent changer ; le magasin affiche le prix final.' },
-    es: { noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
+    es: { seep: 'Ver precio', noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
       total: 'Total en las tiendas más baratas', save: 'Ahorras {v} frente al precio más alto que encontramos para cada producto.',
       one: 'Son {v} menos que comprarlo todo en {s}.', noprice: '{n} más en Amazon u otras tiendas que no comparten precios: verás el precio en su web.',
       buy: 'Comprar en {s}', see: 'Ver precio en {s}', change: 'Tienda', remove: 'Quitar', qty: 'Cantidad', cheapest: 'Más barato',
       amzcart: 'Añadir los {n} a un solo carrito de Amazon', amzone: 'Amazon se abre producto a producto', empty: 'Tu cesta está vacía. Toca «Añadir a la cesta» en cualquier producto y vuelve aquí.',
       notsold: 'Aún no se vende en tu país', of: 'el más barato de {n} tiendas', clear: 'Vaciar la cesta', tip: 'Consejo: abre cada tienda, añade el producto a su carrito y paga allí. Los precios pueden cambiar; la tienda muestra el precio final.' },
-    de: { noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
+    de: { seep: 'Preis ansehen', noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
       total: 'Summe bei den günstigsten Shops', save: 'Sie sparen {v} gegenüber dem höchsten Preis, den wir für jedes Produkt gefunden haben.',
       one: 'Das sind {v} weniger, als alles bei {s} zu kaufen.', noprice: '{n} weitere bei Amazon oder Shops, die keine Preise teilen: den Preis sehen Sie dort.',
       buy: 'Bei {s} kaufen', see: 'Preis bei {s} ansehen', change: 'Shop', remove: 'Entfernen', qty: 'Menge', cheapest: 'Günstigster',
@@ -98,7 +98,20 @@
       if (x && typeof x === 'object' && !Array.isArray(x)) return { source: x.source, price: x.price == null ? null : x.price, url: x.url };
       var st = d.stores[Array.isArray(x) ? x[0] : x];
       return { source: st[0], price: Array.isArray(x) ? x[1] : null, url: st[1].replace('{q}', q) };
-    }).filter(function (o) { return o.url; });
+    }).filter(function (o) { return o.url; })
+      // One entry per store: a priced offer beats a plain store link for the same store.
+      .sort(function (a, b) { return (a.price == null) - (b.price == null); })
+      .filter(function (o, i, all) { for (var j = 0; j < i; j++) if (all[j].source === o.source) return false; return true; });
+  }
+  // Emad 2026-12-16: the other stores' prices under each item, dimmed but clickable; frame colour by price rank.
+  function alts(r) {
+    var others = r.priced.concat(r.os.filter(function (o) { return o.price == null; })).filter(function (o) { return o !== r.pick; });
+    if (!others.length) return '';
+    return '<div class="balt">' + others.map(function (o) {
+      var k = r.priced.indexOf(o);
+      return '<a class="bchip' + (k >= 0 && k < 5 ? ' pr' + (k + 1) : '') + '" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">' + esc(o.source)
+        + ' <small>' + esc(o.price != null ? money(o.price) : T.seep) + '</small></a>';
+    }).join('') + '</div>';
   }
   function render() {
     var l = get(), d = DATA, by = {};
@@ -158,6 +171,7 @@
           + '<div class="bctl"><span class="bqty" role="group" aria-label="' + esc(T.qty) + '"><button type="button" data-i="' + idx + '" data-d="-1" aria-label="−">−</button><b>' + r.q + '</b><button type="button" data-i="' + idx + '" data-d="1" aria-label="+">+</button></span>'
           + sel + '<button type="button" class="brm" data-i="' + idx + '">' + esc(T.remove) + '</button></div>'
           + (o ? '<a class="bgo" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">' + esc(F(o.price != null ? T.buy : T.see, { s: o.source })) + ' →</a>' : '<span class="bnote">' + esc(T.notsold) + '</span>')
+          + alts(r)
           + '</div></div>';
       });
       if (isAmazon(key)) {
