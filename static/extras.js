@@ -97,4 +97,19 @@
       decorate(box);
     });
   }
+  // Coupons: show the visitor's country first; copy a code with one tap.
+  var cps = document.querySelectorAll('[data-rg]');
+  if (cps.length) {
+    var hid = 0;
+    cps.forEach(function (el) { var rgs = (el.getAttribute('data-rg') || '').split(' '); if (rgs[0] && rgs.indexOf(RG) < 0) { el.hidden = true; if (!el.classList.contains('cplat')) hid++; } });
+    var none = document.querySelector('.cnone'), all = document.querySelector('.call');
+    if (none && !document.querySelector('.cgroup:not([hidden])')) none.hidden = false;
+    if (all && hid) { all.hidden = false; all.addEventListener('click', function () { document.querySelectorAll('.coupon[hidden],.cgroup[hidden]').forEach(function (el) { el.hidden = false; }); all.hidden = true; if (none) none.hidden = true; }); }
+    if (!document.querySelector('.cplat:not([hidden])')) { var us = document.querySelector('.cplat[data-rg="US"]'); if (us) us.hidden = false; }
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.ccopy'); if (!b) return;
+    var c = b.getAttribute('data-code'), done = function () { b.textContent = b.getAttribute('data-done') || 'Copied'; };
+    try { navigator.clipboard.writeText(c).then(done, done); } catch (e) { done(); }
+  });
 })();

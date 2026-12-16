@@ -185,18 +185,23 @@ TPL = open("src/index.html", encoding="utf-8").read()
 STYLE = re.search(r"<style>.*?</style>", TPL, re.S).group(0)
 FONTS = re.search(r'<link rel="stylesheet"[^>]+>', TPL).group(0)
 
-def page(path, title, desc, body, ld=None, wide=False):
+def page(path, title, desc, body, ld=None, wide=False, lang="en", alts=None, index=True):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
-    out = (bs.head(title, desc, path, FONTS + "\n" + STYLE + "\n" + lds)
+    robots = "" if index else '<meta name="robots" content="noindex,follow">\n'
+    tag = "We help you find your products at the best price across all platforms."
+    if lang != "en":
+        tag = (bs.I18N.get(lang, {}).get("_meta") or {}).get("footer_aff") or tag
+    home = "/" if lang == "en" else f"/{lang}/"
+    out = (bs.head(title, desc, path, robots + FONTS + "\n" + STYLE + "\n" + lds, lang=lang, alts=alts)
            + f'''</head>
 <body>
-{bs.TOPBAR}
-<header><div class="wrap"><a class="logo display" href="/"><i aria-hidden="true"></i>Butyfy</a>{bs.nav("en", "/", ["en"])}</div></header>
+{bs.tr_html(lang, bs.TOPBAR)}
+<header><div class="wrap"><a class="logo display" href="{home}"><i aria-hidden="true"></i>Butyfy</a>{bs.nav(lang, alts or "/", None if alts else [lang])}</div></header>
 <main class="wrap block" style="padding-top:28px;max-width:{1100 if wide else 860}px">
 {body}
 {bs.ad("bottom")}
 </main>
-<footer><div class="wrap">{bs.FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
+<footer><div class="wrap">{bs.footnav(lang)}<span>{tag}</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 </body>
 </html>
 ''')
@@ -204,7 +209,8 @@ def page(path, title, desc, body, ld=None, wide=False):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     with open(fp, "w", encoding="utf-8") as f:
         f.write(out)
-    NEW_URLS.append(SITE + path)
+    if index:
+        NEW_URLS.append(SITE + path)
 
 NEW_URLS = []
 
@@ -570,11 +576,254 @@ def enhance_products():
         open(fp, "w", encoding="utf-8").write(h)
     return n
 
-STRIP = {"en": [("/price-drops.html", "Today’s price drops"), ("/routine.html", "Find my routine"), ("/compare/", "Compare products"),
+# ---------- 7. coupons & deals ----------
+# Only official codes: the stores' own codes from Awin (scripts/awin_offers.py) and codes a store gave us
+# (data/coupons-manual.csv). Amazon, Walmart and eBay don't publish codes for affiliates: we link to their
+# official coupon/deal pages instead and show their real discounts and Rollback/Clearance prices.
+OFFERS = json.load(open("data/offers.json", encoding="utf-8")) if os.path.exists("data/offers.json") else []
+OFFERS = [o for o in OFFERS if not o.get("end") or o["end"] >= TODAY.isoformat()]
+MIN_INDEX = 3  # fewer real codes than this: the page stays out of Google (thin page)
+TAG = "butyfy-20"
+AMAZON_COUPONS = {"US": "https://www.amazon.com/coupons", "CA": "https://www.amazon.ca/coupons", "UK": "https://www.amazon.co.uk/coupons",
+                  "IE": "https://www.amazon.co.uk/coupons", "DE": "https://www.amazon.de/coupons", "FR": "https://www.amazon.fr/coupons",
+                  "ES": "https://www.amazon.es/coupons", "IT": "https://www.amazon.it/coupons", "NL": "https://www.amazon.nl/deals",
+                  "EU": "https://www.amazon.de/coupons"}
+EBAY_DEALS = {"US": ("https://www.ebay.com/deals", "711-53200-19255-0"), "UK": ("https://www.ebay.co.uk/deals", "710-53481-19255-0"),
+              "IE": ("https://www.ebay.co.uk/deals", "710-53481-19255-0"), "DE": ("https://www.ebay.de/deals", "707-53477-19255-0"),
+              "CA": ("https://www.ebay.ca/deals", "706-53473-19255-0")}
+EPN = os.environ.get("EPN_CAMPAIGN_ID", "5339273047")
+CT = {
+ "en": {"share": "Share this deal", "wa": "WhatsApp", "em": "Email", "found": "Found on Butyfy", "h1": "Beauty coupons, discount codes &amp; deals", "title": "Beauty discount codes, coupons & deals today | Butyfy",
+        "desc": "Working discount codes and offers from beauty stores, plus today's real price cuts on skincare, makeup, hair care and fragrance.",
+        "intro": "Real codes and offers published by the stores themselves, checked every day. Expired codes are removed automatically. We also list today&rsquo;s biggest real price cuts, so you can compare before you use a code.",
+        "codes": "Discount codes and offers by store", "copy": "Copy code", "copied": "Copied", "shop": "Shop at", "ends": "Ends", "excl": "Butyfy exclusive",
+        "nocodes": "No store codes for your country right now. New codes are added every day.", "allc": "Show offers for all countries",
+        "big": "Today&rsquo;s biggest real discounts", "bigsub": "Prices below the store&rsquo;s usual or list price. Fake &ldquo;was&rdquo; prices are left out.",
+        "wm": "Walmart Rollback &amp; Clearance", "plat": "Amazon, Walmart and eBay deals",
+        "platsub": "These stores don&rsquo;t share coupon codes, so here are their official coupon and deal pages for your country.",
+        "amz": "Amazon coupons: clip a coupon on Amazon and it comes off at checkout", "wml": "Walmart Rollbacks and deals", "eb": "eBay daily deals",
+        "off": "off", "was": "was", "faq": "Questions",
+        "q": [("Do these discount codes work?", "Yes. We only show codes the stores publish themselves, and we remove a code the day it expires. Some codes need a minimum spend or are for new customers: check the terms under each code."),
+              ("Are there Amazon or Walmart coupon codes?", "Amazon and Walmart don&rsquo;t use codes for most beauty products. Amazon has clip coupons on its coupon page and Walmart has Rollback and Clearance prices. We link to both and mark Rollback prices on our product pages."),
+              ("How often is this page updated?", "Every day. Prices and codes are checked each morning.")]},
+ "fr": {"share": "Partager ce bon plan", "wa": "WhatsApp", "em": "E-mail", "found": "Trouvé sur Butyfy", "h1": "Codes promo beauté, coupons et bons plans", "title": "Codes promo beauté et bons plans du jour | Butyfy",
+        "desc": "Codes promo et offres officielles des boutiques beauté, et les vraies baisses de prix du jour en soin, maquillage, cheveux et parfum.",
+        "intro": "De vrais codes et offres publiés par les boutiques elles-mêmes, vérifiés chaque jour. Les codes expirés sont retirés automatiquement. Nous affichons aussi les plus fortes vraies baisses de prix du jour.",
+        "codes": "Codes promo et offres par boutique", "copy": "Copier le code", "copied": "Copié", "shop": "Voir chez", "ends": "Jusqu&rsquo;au", "excl": "Exclusivité Butyfy",
+        "nocodes": "Aucun code pour votre pays pour le moment. De nouveaux codes sont ajoutés chaque jour.", "allc": "Voir les offres de tous les pays",
+        "big": "Les plus fortes vraies remises du jour", "bigsub": "Prix inférieurs au prix habituel ou conseillé. Les faux prix barrés sont exclus.",
+        "wm": "Walmart Rollback et Clearance", "plat": "Bons plans Amazon, Walmart et eBay",
+        "platsub": "Ces boutiques ne partagent pas de codes promo : voici leurs pages officielles de coupons et de promotions pour votre pays.",
+        "amz": "Coupons Amazon : activez un coupon, la remise s&rsquo;applique au paiement", "wml": "Rollbacks et promos Walmart", "eb": "Offres du jour eBay",
+        "off": "de remise", "was": "avant", "faq": "Questions",
+        "q": [("Ces codes promo fonctionnent-ils ?", "Oui. Nous n&rsquo;affichons que les codes publiés par les boutiques et nous retirons un code le jour où il expire. Certains codes demandent un minimum d&rsquo;achat : lisez les conditions sous chaque code."),
+              ("Existe-t-il des codes promo Amazon ?", "Amazon n&rsquo;utilise pas de codes pour la plupart des produits beauté, mais propose des coupons à activer sur sa page coupons. Nous y renvoyons directement."),
+              ("À quelle fréquence la page est-elle mise à jour ?", "Chaque jour. Les prix et les codes sont vérifiés chaque matin.")]},
+ "es": {"share": "Compartir esta oferta", "wa": "WhatsApp", "em": "Email", "found": "Encontrado en Butyfy", "h1": "Cupones, códigos de descuento y ofertas de belleza", "title": "Códigos de descuento y ofertas de belleza hoy | Butyfy",
+        "desc": "Códigos de descuento y ofertas oficiales de tiendas de belleza, y las bajadas de precio reales de hoy en cuidado facial, maquillaje, pelo y perfume.",
+        "intro": "Códigos y ofertas reales publicados por las propias tiendas, revisados cada día. Los códigos caducados se quitan automáticamente. También mostramos las mayores bajadas de precio reales de hoy.",
+        "codes": "Códigos de descuento y ofertas por tienda", "copy": "Copiar código", "copied": "Copiado", "shop": "Ver en", "ends": "Hasta el", "excl": "Exclusivo Butyfy",
+        "nocodes": "Ahora no hay códigos para tu país. Cada día se añaden códigos nuevos.", "allc": "Ver ofertas de todos los países",
+        "big": "Los mayores descuentos reales de hoy", "bigsub": "Precios por debajo del precio habitual o de referencia. Los falsos precios tachados no aparecen.",
+        "wm": "Walmart Rollback y Clearance", "plat": "Ofertas de Amazon, Walmart y eBay",
+        "platsub": "Estas tiendas no comparten códigos, así que aquí tienes sus páginas oficiales de cupones y ofertas para tu país.",
+        "amz": "Cupones de Amazon: activa un cupón y se descuenta al pagar", "wml": "Rollbacks y ofertas de Walmart", "eb": "Ofertas del día de eBay",
+        "off": "de descuento", "was": "antes", "faq": "Preguntas",
+        "q": [("¿Funcionan estos códigos?", "Sí. Solo mostramos códigos publicados por las tiendas y quitamos cada código el día que caduca. Algunos piden un gasto mínimo: revisa las condiciones bajo cada código."),
+              ("¿Hay códigos de descuento de Amazon?", "Amazon no usa códigos para la mayoría de productos de belleza, pero tiene cupones que se activan en su página de cupones. Te enlazamos a ella."),
+              ("¿Cada cuánto se actualiza la página?", "Cada día. Los precios y los códigos se revisan cada mañana.")]},
+ "de": {"share": "Angebot teilen", "wa": "WhatsApp", "em": "E-Mail", "found": "Gefunden auf Butyfy", "h1": "Beauty-Gutscheine, Rabattcodes &amp; Angebote", "title": "Beauty-Rabattcodes, Gutscheine & Angebote heute | Butyfy",
+        "desc": "Offizielle Rabattcodes und Angebote von Beauty-Shops und die echten Preissenkungen von heute bei Pflege, Make-up, Haarpflege und Parfum.",
+        "intro": "Echte Codes und Angebote, die die Shops selbst veröffentlichen, täglich geprüft. Abgelaufene Codes werden automatisch entfernt. Dazu zeigen wir die größten echten Preissenkungen von heute.",
+        "codes": "Rabattcodes und Angebote nach Shop", "copy": "Code kopieren", "copied": "Kopiert", "shop": "Zu", "ends": "Bis", "excl": "Exklusiv bei Butyfy",
+        "nocodes": "Gerade keine Codes für dein Land. Jeden Tag kommen neue Codes dazu.", "allc": "Angebote aller Länder zeigen",
+        "big": "Die größten echten Rabatte heute", "bigsub": "Preise unter dem üblichen oder empfohlenen Preis. Falsche Streichpreise sind ausgeschlossen.",
+        "wm": "Walmart Rollback &amp; Clearance", "plat": "Angebote bei Amazon, Walmart und eBay",
+        "platsub": "Diese Shops teilen keine Rabattcodes. Hier sind ihre offiziellen Gutschein- und Angebotsseiten für dein Land.",
+        "amz": "Amazon-Coupons: Coupon aktivieren, der Rabatt wird an der Kasse abgezogen", "wml": "Walmart Rollbacks und Angebote", "eb": "eBay Tagesangebote",
+        "off": "Rabatt", "was": "statt", "faq": "Fragen",
+        "q": [("Funktionieren diese Rabattcodes?", "Ja. Wir zeigen nur Codes, die die Shops selbst veröffentlichen, und entfernen einen Code am Tag seines Ablaufs. Manche Codes gelten erst ab einem Mindestbestellwert: siehe Bedingungen unter jedem Code."),
+              ("Gibt es Amazon-Rabattcodes?", "Amazon nutzt für die meisten Beauty-Produkte keine Codes, bietet aber Coupons zum Aktivieren auf seiner Coupon-Seite. Wir verlinken direkt dorthin."),
+              ("Wie oft wird die Seite aktualisiert?", "Jeden Tag. Preise und Codes werden jeden Morgen geprüft.")]},
+}
+
+def skey(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+def store_slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+
+def amz(u):
+    return u + ("&" if "?" in u else "?") + "tag=" + TAG
+
+def ebay_link(rg):
+    u, rot = EBAY_DEALS[rg]
+    return f"{u}?mkcid=1&mkrid={rot}&campid={EPN}&toolid=10001&mkevt=1"
+
+def offer_card(o, t, show_store=True):
+    rgs = " ".join(o.get("regions") or [])
+    end = ""
+    if o.get("end"):
+        try:
+            end = f'<span class="cend">{t["ends"]} {date.fromisoformat(o["end"]).strftime("%d.%m.%Y")}</span>'
+        except ValueError:
+            pass
+    code = (f'<span class="ccode"><b>{e(o["code"])}</b><button type="button" class="ccopy" data-code="{e(o["code"])}" data-done="{t["copied"]}">{t["copy"]}</button></span>'
+            if o.get("code") else "")
+    excl = f'<span class="cx">{t["excl"]}</span>' if o.get("source") == "store" else ""
+    terms = f'<span class="cterms">{e(o["terms"][:220])}</span>' if o.get("terms") else ""
+    title = o.get("title") or o.get("desc") or ""
+    msg = f'{o["store"]}: {html.unescape(title[:120])}' + (f' – code {o["code"]}' if o.get("code") else "")
+    link = f'{SITE}/coupons/{store_slug(o["store"])}.html'
+    q = urllib.parse.quote
+    share = (f'<span class="cshare">{t["share"]}: <a href="https://wa.me/?text={q(msg + " " + link)}" target="_blank" rel="noopener">{t["wa"]}</a>'
+             f' · <a href="mailto:?subject={q(o["store"] + " – " + html.unescape(title[:80]))}&amp;body={q(msg + chr(10) + t["found"] + ": " + link)}">{t["em"]}</a></span>')
+    return (f'<div class="coupon" data-rg="{e(rgs)}">' + (f'<span class="cstore">{e(o["store"])}</span>' if show_store else "")
+            + f'{excl}<span class="ctitle">{e(title[:160])}</span>{code}{terms}{end}'
+            f'<a class="cgo" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{t["shop"]} {e(o["store"])} →</a>{share}</div>')
+
+def real_discounts():
+    """(region, pct, product, offer): store price at least 10% under its own was/list price, not flagged fake."""
+    out = []
+    for p in PRODS:
+        for rg, offs in (p.get("offers") or {}).items():
+            if rg not in bs.REGIONS:
+                continue
+            for o in offs:
+                pr, was = o.get("price"), o.get("was")
+                if not pr or not was or was <= pr * 1.1 or was > pr * 4:
+                    continue
+                if (o.get("deal") or {}).get("fake"):
+                    continue
+                out.append((rg, round((1 - pr / was) * 100), p, o))
+    out.sort(key=lambda x: (-x[1], RANK(x[2])))
+    return spread(out, key=lambda x: x[2]["brand"])
+
+def deal_tiles(items, t, per_rg=40):
+    tiles, per, seen = [], {}, set()
+    for rg, pct, p, o in items:
+        if per.get(rg, 0) >= per_rg or (rg, p["id"]) in seen:
+            continue
+        per[rg] = per.get(rg, 0) + 1; seen.add((rg, p["id"]))
+        tag = f'{e(o["tag"])} · ' if o.get("tag") else ""
+        tiles.append(tile(p, f'<span class="flag">{tag}{pct}% {t["off"]} · {e(o["source"])} · {t["was"]} {e(bs.money(o["was"], rg))}</span>', only=rg))
+    return tiles
+
+def platform_box(t):
+    rows = []
+    for rg in bs.REGIONS:
+        links = [f'<a href="{e(amz(AMAZON_COUPONS[rg]))}" rel="sponsored nofollow noopener" target="_blank">{t["amz"]}</a>'] if rg in AMAZON_COUPONS else []
+        if rg == "US":
+            links.append(f'<a href="https://www.walmart.com/shop/deals" rel="nofollow noopener" target="_blank">{t["wml"]}</a>')
+        if rg in EBAY_DEALS:
+            links.append(f'<a href="{e(ebay_link(rg))}" rel="sponsored nofollow noopener" target="_blank">{t["eb"]}</a>')
+        rows.append(f'<ul class="cplat" data-rg="{rg}">' + "".join(f"<li>{l}</li>" for l in links) + "</ul>")
+    return f'<h2 class="display">{t["plat"]}</h2><p class="sub">{t["platsub"]}</p>' + "".join(rows)
+
+def faq_ld(t):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in t["q"]]}
+
+def offers_by_store():
+    by = {}
+    for o in OFFERS:
+        by.setdefault(o["store"], []).append(o)
+    for v in by.values():
+        v.sort(key=lambda o: (o.get("source") != "store", not o.get("code"), o.get("end") or "9999"))
+    return dict(sorted(by.items(), key=lambda kv: (-sum(1 for o in kv[1] if o.get("code")), kv[0].lower())))
+
+def build_coupons():
+    by = offers_by_store()
+    disc = real_discounts()
+    walm = [x for x in disc if x[3].get("tag") and x[3].get("source") == "Walmart"]
+    index = len(OFFERS) >= MIN_INDEX
+    langs = ["en"] + list(bs.I18N)
+    for lang in langs:
+        t = CT.get(lang, CT["en"])
+        cards = []
+        for store, offs in by.items():
+            sp = f"/coupons/{store_slug(store)}.html"
+            cards.append(f'<section class="cgroup" data-rg="{e(" ".join(sorted({r for o in offs for r in o["regions"]})))}">'
+                         f'<h3><a href="{sp}">{e(store)}</a></h3><div class="cgrid">{"".join(offer_card(o, t, False) for o in offs[:6])}</div></section>')
+        body = (f'<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{t["h1"]}</h1><p class="sub">{t["intro"]}</p>'
+                f'<h2 class="display">{t["codes"]}</h2>'
+                + "".join(cards)
+                + f'<p class="sub cnone" hidden>{t["nocodes"]}</p><p><button type="button" class="call" hidden>{t["allc"]}</button></p>'
+                + (f'<h2 class="display">{t["wm"]}</h2>' + grid(deal_tiles(walm, t, 24)) if walm else "")
+                + (f'<h2 class="display">{t["big"]}</h2><p class="sub">{t["bigsub"]}</p>' + grid(deal_tiles(disc, t)) if disc else "")
+                + platform_box(t)
+                + f'<h2 class="display">{t["faq"]}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{a}</p>" for q, a in t["q"]))
+        path = bs.lpath(lang, "/coupons.html")
+        page(path, t["title"], t["desc"], body, ld=[crumbs("Coupons", path), faq_ld(t)], wide=True, lang=lang, alts="/coupons.html", index=index)
+    # one page per store with codes: "<store> discount code" searches
+    month = TODAY.strftime("%B %Y")
+    t = CT["en"]
+    for store, offs in by.items():
+        sk = skey(store)
+        prods = [(rg, p, o) for p in PRODS for rg, ol in (p.get("offers") or {}).items() if rg in bs.REGIONS
+                 for o in ol if o.get("price") and skey(o.get("source")) == sk]
+        prods.sort(key=lambda x: RANK(x[1]))
+        seen, tiles = set(), []
+        for rg, p, o in spread(prods, key=lambda x: x[1]["brand"]):
+            if p["id"] in seen or len(tiles) >= 24:
+                continue
+            seen.add(p["id"]); tiles.append(tile(p))
+        ncode = sum(1 for o in offs if o.get("code"))
+        body = (f'<p class="sub"><a href="/coupons.html">← All coupons &amp; deals</a></p>'
+                f'<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(store)} discount codes &amp; offers</h1>'
+                f'<p class="sub">{len(offs)} official {"offer" if len(offs) == 1 else "offers"} from {e(store)}'
+                + (f", {ncode} with a code" if ncode else "") + f", checked {TODAY.strftime('%d %B %Y')}. Expired codes are removed automatically.</p>"
+                f'<div class="cgrid">{"".join(offer_card(o, t, False) for o in offs)}</div>'
+                + (f'<h2 class="display">Popular at {e(store)}</h2><p class="sub">Compare these prices with other stores before you use a code.</p>' + grid(tiles) if tiles else ""))
+        page(f"/coupons/{store_slug(store)}.html", f"{store} discount codes & offers {month} | Butyfy",
+             f"Official {store} discount codes and offers for {month}, checked daily, plus {store} prices compared with other stores.",
+             body, ld=[crumbs(f"{store} coupons", f"/coupons/{store_slug(store)}.html")], index=index)
+    return len(OFFERS), len(by), len(disc), len(walm)
+
+def coupons_on_products():
+    """Box under the prices on a product page: codes for the stores selling it."""
+    by = {}
+    for o in OFFERS:
+        by.setdefault(skey(o["store"]), []).append(o)
+    if not by:
+        return 0
+    n, t = 0, CT["en"]
+    for p in PRODS:
+        where = {}  # store -> regions where this product lists it
+        for rg, ol in (p.get("offers") or {}).items():
+            for o in ol:
+                where.setdefault(skey(o.get("source")), set()).add(rg)
+        offs = []
+        for s, rgs in where.items():
+            for o in by.get(s, []):
+                shown = [r for r in o["regions"] if r in rgs]
+                if shown:  # only where the page lists that store
+                    offs.append({**o, "regions": shown})
+        if not offs:
+            continue
+        offs.sort(key=lambda o: (not o.get("code"), o["store"]))
+        offs = offs[:4]
+        fp = f'dist/p/{p["id"]}.html'
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding="utf-8").read()
+        rs = h.find('<div id="regions"')
+        end = close_div(h, rs) if rs > 0 else -1
+        if end <= 0:
+            continue
+        box = (f'\n<section class="pcoupons" data-rg="{e(" ".join(sorted({r for o in offs for r in o["regions"]})))}"><h2 class="display" style="font-size:20px">Discount codes for these stores</h2>'
+               f'<div class="cgrid">{"".join(offer_card(o, t) for o in offs)}</div>'
+               f'<p class="sub" style="font-size:14px"><a href="/coupons.html">All coupons &amp; deals</a></p></section>')
+        open(fp, "w", encoding="utf-8").write(h[:end] + box + h[end:])
+        n += 1
+    return n
+
+STRIP = {"en": [("/price-drops.html", "Today’s price drops"), ("/coupons.html", "Coupons & codes"), ("/routine.html", "Find my routine"), ("/compare/", "Compare products"),
                 ("/valentines-day-beauty-gifts.html", "Valentine’s gifts"), ("/gifts-under-25.html", "Gifts under 25"), ("/january-sales-beauty-deals.html", "January sales"), ("/saved.html", "♡ Saved")],
-         "fr": ["Baisses de prix du jour", "Ma routine idéale", "Comparer des produits", "Cadeaux Saint-Valentin", "Cadeaux à moins de 25 €", "Soldes de janvier", "♡ Mes favoris"],
-         "es": ["Bajadas de precio de hoy", "Mi rutina ideal", "Comparar productos", "Regalos San Valentín", "Regalos por menos de 25 €", "Rebajas de enero", "♡ Guardados"],
-         "de": ["Preissenkungen heute", "Meine Pflegeroutine", "Produkte vergleichen", "Valentinstag-Geschenke", "Geschenke unter 25 €", "Januar-Sale", "♡ Gemerkt"]}
+         "fr": ["Baisses de prix du jour", "Codes promo", "Ma routine idéale", "Comparer des produits", "Cadeaux Saint-Valentin", "Cadeaux à moins de 25 €", "Soldes de janvier", "♡ Mes favoris"],
+         "es": ["Bajadas de precio de hoy", "Cupones y códigos", "Mi rutina ideal", "Comparar productos", "Regalos San Valentín", "Regalos por menos de 25 €", "Rebajas de enero", "♡ Guardados"],
+         "de": ["Preissenkungen heute", "Gutscheine & Codes", "Meine Pflegeroutine", "Produkte vergleichen", "Valentinstag-Geschenke", "Geschenke unter 25 €", "Januar-Sale", "♡ Gemerkt"]}
+CWORD = {"en": "Coupons", "fr": "Codes promo", "es": "Cupones", "de": "Gutscheine"}
 NAVWORD = {"en": "Price drops", "fr": "Baisses de prix", "es": "Bajadas de precio", "de": "Preissenkungen"}
 
 def links_everywhere():
@@ -589,11 +838,12 @@ def links_everywhere():
             lang = (re.search(r'<html lang="(\w+)"', h) or [None, "en"])[1]
             h = h.replace("</head>", '<link rel="stylesheet" href="/extras.css">\n</head>', 1)
             h = re.sub(r'(<nav aria-label="Main">)', r'\1<a href="/price-drops.html">' + NAVWORD.get(lang, NAVWORD["en"]) + "</a>", h, count=1)
-            h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a><a href="/compare/">Compare</a>'
+            h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a>'
+                       + f'<a href="{bs.lpath(lang, "/coupons.html") if lang in bs.I18N else "/coupons.html"}">{e(CWORD.get(lang, CWORD["en"]))}</a><a href="/compare/">Compare</a>'
                        '<a href="/routine.html">Routine quiz</a><a href="/saved.html">Saved</a></nav>', h, count=1, flags=re.S)
             if fn == "index.html" and '<div id="grid"' in h:
                 labels = [t for _, t in STRIP["en"]] if lang not in STRIP or lang == "en" else STRIP[lang]
-                strip = '<nav class="xstrip" aria-label="Shortcuts">' + "".join(f'<a href="{u}">{e(t)}</a>' for (u, _), t in zip(STRIP["en"], labels)) + "</nav>"
+                strip = '<nav class="xstrip" aria-label="Shortcuts">' + "".join(f'<a href="{bs.lpath(lang, u) if u == "/coupons.html" and lang in bs.I18N else u}">{e(t)}</a>' for (u, _), t in zip(STRIP["en"], labels)) + "</nav>"
                 h = h.replace('<div id="grid"', strip + '<div id="grid"', 1)
             h = h.replace("</body>", '<script src="/extras.js" defer></script>\n</body>', 1)
             open(fp, "w", encoding="utf-8").write(h)
@@ -619,6 +869,7 @@ def sitemap():
         f.write(f"\n## Tools\n\n- [Today's price drops]({SITE}/price-drops.html): beauty products that just got cheaper\n"
                 f"- [Find my skincare routine]({SITE}/routine.html): 3-question quiz, picks by skin type and budget\n"
                 f"- [Compare products]({SITE}/compare/): head-to-head price and ingredient comparisons\n"
+                + (f"- [Beauty coupons & discount codes]({SITE}/coupons.html): official store codes and offers, checked daily\n" if len(OFFERS) >= MIN_INDEX else "") +
                 f"- [Valentine's Day beauty gifts]({SITE}/valentines-day-beauty-gifts.html)\n- [Beauty gifts under 25]({SITE}/gifts-under-25.html)\n"
                 f"- [January sales beauty deals]({SITE}/january-sales-beauty-deals.html)\n")
 
@@ -629,11 +880,15 @@ def main():
     build_saved()
     build_seasonal()
     nh = enhance_products()
+    nc = build_coupons()
+    npc = coupons_on_products()
     skimlinks(list(NEW_URLS) + [SITE + "/saved.html"])
     links_everywhere()
     sitemap()
     print(f"Extras: {len(pairs)} comparison pages, {nd} price drops, {nh} price-history charts, "
           f"{sum(1 for p in PRODS if any(badges(p)))} products with ingredient badges, quiz, saved list, 3 seasonal pages")
+    print(f"Coupons: {nc[0]} codes/offers from {nc[1]} stores, {nc[2]} real discounts, {nc[3]} Walmart Rollback/Clearance, "
+          f"codes on {npc} product pages" + ("" if nc[0] >= MIN_INDEX else " (page not indexed yet: too few codes)"))
 
 if __name__ == "__main__":
     main()
