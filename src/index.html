@@ -498,6 +498,9 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var hasB = !!(state.brand || f.brands.length);
     var all = data.products.map(function (p) {
       var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
+      // No offers for the visitor's region: keep the US store buttons but drop their US prices, which
+      // would otherwise show in the visitor's currency (a $7 price shown as £7). A wrong price is worse than none.
+      if (list !== o[state.region] && state.region !== 'US') list = list.map(function (x) { return { source: x.source, price: null, url: x.url }; });
       // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
       // without a price follow in STORE_RANK order (bigger and earning stores first).
       var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
@@ -506,7 +509,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var unit = (low && p.size) ? low / p.size.v : 0;
       // Stores with a real price or a direct product link (not just the store's search page), for the Store filter.
       var real = {}; list.forEach(function (x) { if (x.real) real[x.source] = 1; });
-      var rg = (o[state.region] && o[state.region].length) ? state.region : 'US';
+      var rg = state.region; // never another region's deal badge (see the US fallback above)
       var deal = (p.dz || []).indexOf(rg) !== -1 || cs.some(function (st) { return real[st]; });
       var r = { p: p, rg: rg, offers: offers, priced: priced.length > 0, low: low, unit: unit, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0, real: real, deal: deal };
       r.m = { c: inCat(p, state.cat) && (!state.sub || p.sub === state.sub), b: !hasB || !!bset[p.brand],
