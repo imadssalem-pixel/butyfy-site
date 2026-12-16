@@ -32,6 +32,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; text-wrap: balance; max-width: 860px; }
 h1 em { font-style: normal; color: var(--accent); }
 .sub { margin: 0; color: var(--muted); max-width: 640px; font-size: 17px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+.steps li { display: flex; align-items: center; gap: 8px; }
+.steps b { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 13px; }
+.steps strong { color: var(--accent); }
+.saves h2 { margin: 2px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.saveslist { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 10px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.saveslist a { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 13px; line-height: 1.35; min-width: 0; }
+.saveslist a:hover { border-color: var(--accent); }
+.saveslist a > span { min-width: 0; flex: 1 1 auto; }
+.saveslist img { width: 52px; height: 52px; object-fit: contain; flex: 0 0 auto; border-radius: 8px; background: #fff; }
+.saveslist .t { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saveslist .lo { color: var(--best); font-weight: 700; }
+.saveslist s { color: var(--muted); }
+.saveslist em { font-style: normal; display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 700; font-size: 12px; }
+@media (max-width: 520px) { .steps { font-size: 14px; gap: 4px 12px; } .steps b { width: 22px; height: 22px; font-size: 12px; } .saveslist { grid-auto-columns: 82%; } .hero .wrap { padding-block: 22px 14px; } }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filters input, .filters select, .region select { min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; }
 .filters input { flex: 1 1 280px; }
@@ -199,8 +214,13 @@ footer a { color: var(--muted); }
 
   <section class="hero">
     <div class="wrap">
-      <h1 class="display">One search. <em>Every store’s price.</em></h1>
-      <p class="sub">Butyfy checks beauty prices across the big online stores near you, from Amazon to Sephora, so you buy where it costs least.</p>
+      <h1 class="display">Find the <em>cheapest price</em> for any beauty product.</h1>
+      <p class="sub">Butyfy compares prices at Amazon, Walmart, eBay, Sephora, Lookfantastic and more, so you buy where it costs least. Free, no sign-up.</p>
+      <ol class="steps" aria-label="How Butyfy works">
+        <li><b aria-hidden="true">1</b><span><strong>Search</strong> any product or brand</span></li>
+        <li><b aria-hidden="true">2</b><span><strong>Compare</strong> the price at every store</span></li>
+        <li><b aria-hidden="true">3</b><span><strong>Save</strong> by buying at the cheapest one</span></li>
+      </ol>
       <form class="filters" id="filters" role="search">
         <label for="q" class="sr">Search products or brands</label>
         <input id="q" type="search" autocomplete="off" placeholder="Search a product or brand, e.g. CeraVe, mascara…">
@@ -209,6 +229,7 @@ footer a { color: var(--muted); }
         <label for="sort" class="sr">Sort</label>
         <select id="sort"><option value="pop">Most popular</option><option value="rated">Top rated</option><option value="low">Lowest price</option><option value="value">Best value (per ml/g)</option><option value="save">Biggest saving</option><option value="stores">Most stores</option></select>
       </form>
+      <section class="saves" id="saves" hidden aria-labelledby="savest"><h2 id="savest">Same product, different price today</h2><div class="saveslist" id="saveslist"></div></section>
       <div class="chips" id="chips"></div>
       <div class="chips subchips" id="subchips" hidden></div>
       <div class="bstrip" id="bstrip" aria-label="Top brands"></div>
@@ -488,7 +509,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     });
   }
   $('region').value = state.region; partnerBanners();
-  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} grid(); partnerBanners(); });
+  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} grid(); saves(); partnerBanners(); });
   $('q').addEventListener('input', function (e) { state.q = e.target.value; grid(); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
@@ -511,8 +532,28 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       p.offers = offers; delete p.o;
     });
   }
+  // Hero strip: real price gaps right now (2+ stores with a price for the visitor's region). Hidden when fewer than 3.
+  function saves() {
+    var box = $('saves'), list = $('saveslist'); if (!box || !data) return; list.innerHTML = '';
+    var seen = {}, out = data.products.map(function (p) {
+      var o = (p.offers || {})[state.region] || [], pr = o.filter(function (x) { return x.price != null && x.price > 0; }).sort(function (a, b) { return a.price - b.price; });
+      if (pr.length < 2) return null;
+      var lo = pr[0], hi = pr[pr.length - 1], pct = (hi.price - lo.price) / hi.price;
+      if (lo.source === hi.source || pct < 0.15 || pct > 0.6 || hi.price - lo.price < 2) return null; // skip tiny gaps and likely size mismatches
+      return { p: p, lo: lo, hi: hi, pct: pct };
+    }).filter(Boolean).sort(function (a, b) { return (a.p.rank || 999) - (b.p.rank || 999) || b.pct - a.pct; }).filter(function (r) { if (seen[r.p.brand]) return false; seen[r.p.brand] = 1; return true; }).slice(0, 6);
+    box.hidden = out.length < 3; if (box.hidden) return;
+    out.forEach(function (r) {
+      var a = el('a'); a.href = '/p/' + r.p.id + '.html';
+      if (r.p.image) { var im = el('img'); im.src = r.p.image; im.alt = ''; im.loading = 'lazy'; im.width = 52; im.height = 52; im.onerror = function () { this.remove(); }; a.appendChild(im); }
+      var t = el('span'); t.appendChild(el('span', 't', r.p.brand + ' ' + sizes(r.p.name)));
+      t.appendChild(el('span', 'lo', money(r.lo.price) + ' ')); t.appendChild(document.createTextNode(T('at ') + r.lo.source + ' · '));
+      t.appendChild(el('s', null, money(r.hi.price))); t.appendChild(document.createTextNode(' ' + T('at ') + r.hi.source)); t.appendChild(el('br'));
+      t.appendChild(el('em', null, F('Save {v}', money(r.hi.price - r.lo.price)))); a.appendChild(t); list.appendChild(a);
+    });
+  }
   fetch('/data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { expand(d); data = d; LIST = false; /* Emad 2026-12-10: photo cards; products without a photo show their brand logo */ SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); })
+    .then(function (d) { expand(d); data = d; LIST = false; /* Emad 2026-12-10: photo cards; products without a photo show their brand logo */ SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); saves(); })
     .catch(function () { $('empty').textContent = T('Could not load the product list. Refresh the page to try again.'); $('empty').hidden = false; });
 })();
 </script>
