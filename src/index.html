@@ -540,6 +540,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   // Hero strip: real price gaps right now (2+ stores with a price for the visitor's region). Hidden when fewer than 3.
   function saves() {
     var box = $('saves'), list = $('saveslist'); if (!box || !data) return; list.innerHTML = '';
+    box.hidden = true; return; // Emad 2026-12-16: section removed (it mostly showed Walmart, which doesn't earn yet)
     var seen = {}, out = data.products.map(function (p) {
       var o = (p.offers || {})[state.region] || [], pr = o.filter(function (x) { return x.price != null && x.price > 0; }).sort(function (a, b) { return a.price - b.price; });
       if (pr.length < 2) return null;
