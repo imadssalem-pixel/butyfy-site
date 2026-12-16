@@ -30,7 +30,12 @@ CATS = [("frag", r"fragrance|perfume|parfum|eau de|cologne|aftershave"),
         ("skin", r"skin|face|serum|moistur|cleanser|toner|mask|eye cream|retinol|cream"),
         ("acc", r"brush|sponge|tool|accessor|mirror|tweezer")]
 NOT_BEAUTY = re.compile(r"simbye|esim", re.I)  # joined stores that don't sell beauty products
-SKIP = re.compile(r"supplement|vitamin|protein|gift card|voucher|cbd|condom|lubric", re.I)
+SKIP = re.compile(r"supplement|vitamin|protein|gift card|voucher|cbd|condom|lubric|hand sanitiser|hand sanitizer|mouth protection|mystery box", re.I)
+# Stores that sell one product under many feed "brands" (sub-lines and promo copies such as
+# "skinChemists VIP", "... Professional VIP BF"): show them as one brand, so the
+# one-per-brand and 3-brands-apart rules work, and merge the promo copies into one product.
+BRAND_FAMILY = [(re.compile(r"^skin ?chemists?\b", re.I), "skinChemists")]
+PROMO_TAG = re.compile(r"(\s*[-(]?\s*\bvip ?(x|bf)?\)?)+\s*$", re.I)  # packs/twins stay separate products
 
 def norm(s):
     return " ".join(re.findall(r"[a-z0-9]+", (s or "").lower()))
@@ -128,6 +133,15 @@ def main():
             except ValueError:
                 pass
             img = r.get("merchant_image_url") or r.get("aw_image_url") or None
+            for rx, fam in BRAND_FAMILY:
+                if rx.search(brand):
+                    name = re.sub(r"^\s*(skin ?chemists?( laboratories)?|sc)\s+", "", re.sub(r"^" + re.escape(brand) + r"\s*[-:]?\s*", "", name, flags=re.I), flags=re.I)
+                    name = PROMO_TAG.sub("", name).strip() or name
+                    # keep a real product range ("Youth Series"); drop storefront labels (VIP, Professional, London, Collective)
+                    line = re.sub(r"\b(vip ?(x|bf)?|professional|london|collective)\b", "", rx.sub("", brand), flags=re.I).strip()
+                    if line and not name.lower().startswith(line.lower()):
+                        name = f"{line} {name}"
+                    brand = fam
             nm = re.sub(r"^" + re.escape(brand) + r"\s*[-:]?\s*", "", name, flags=re.I) or name
             k = norm(brand) + "|" + norm(nm)
             p = by_key.get(k)
@@ -144,7 +158,10 @@ def main():
                 matched += 1
             sk = f"{f.get('Advertiser Name')} ({rg})"
             per_store[sk] = per_store.get(sk, 0) + 1
-            lst = [o for o in p["offers"].setdefault(rg, []) if o.get("source") != src]
+            old = [o for o in p["offers"].setdefault(rg, []) if o.get("source") == src]
+            if old and old[0]["price"] <= price:  # same store listed it twice (promo copy): keep the cheaper
+                continue
+            lst = [o for o in p["offers"][rg] if o.get("source") != src]
             lst.append(offer)
             p["offers"][rg] = lst
             if img and not p.get("image"):
