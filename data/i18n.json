@@ -91,9 +91,47 @@
    "Lowest in 90 days": "Prix le plus bas sur 90 jours",
    "{v}% below usual": "{v} % sous le prix habituel",
    "Featured products": "Produits en vedette",
-   "Save {v}": "Économisez {v}"
+   "Save {v}": "Économisez {v}",
+   "Filters": "Filtres",
+   "Clear all": "Tout effacer",
+   "Close filters": "Fermer les filtres",
+   "Category": "Catégorie",
+   "Brand": "Marque",
+   "Search brands": "Chercher une marque",
+   "No brand found": "Aucune marque trouvée",
+   "Show fewer": "Voir moins",
+   "Show all {v} brands": "Voir les {v} marques",
+   "Price": "Prix",
+   "Under {v}": "Moins de {v}",
+   "{v} and up": "{v} et plus",
+   "Store": "Magasin",
+   "Stores where we have a checked price": "Magasins où nous avons un prix vérifié",
+   "No store prices for these products yet": "Pas encore de prix en magasin pour ces produits",
+   "Show all {v} stores": "Voir les {v} magasins",
+   "Deals": "Bons plans",
+   "Deals only": "Bons plans uniquement",
+   "Price drop, sale or discount code": "Baisse de prix, promo ou code promo",
+   "Size": "Contenance",
+   "Mini (under 15 ml / 0.5 oz)": "Mini (moins de 15 ml)",
+   "Travel size (15–100 ml / 0.5–3.4 oz)": "Format voyage (15–100 ml)",
+   "Large (over 100 ml / 3.4 oz)": "Grand format (plus de 100 ml)",
+   "Show results": "Voir les résultats",
+   "No products match": "Aucun produit ne correspond",
+   "Filter by price, store and size": "Filtrer par prix, magasin et contenance"
   },
   "html": [
+   [
+    "Take the free quiz →",
+    "Faire le quiz gratuit →"
+   ],
+   [
+    "Answer 3 questions and get products picked for your skin, at the best price.",
+    "Répondez à 3 questions et recevez des produits choisis pour votre peau, au meilleur prix."
+   ],
+   [
+    "New: find your skincare routine in 1 minute.",
+    "Nouveau : trouvez votre routine de soin en 1 minute."
+   ],
    [
     "Stop checking 10 sites. Check Butyfy.",
     "Arrêtez de vérifier 10 sites. Vérifiez Butyfy."
@@ -281,6 +319,14 @@
    [
     ">Best value (per ml/g)<",
     ">Meilleur rapport (par ml/g)<"
+   ],
+   [
+    "aria-label=\"Filters\"",
+    "aria-label=\"Filtres\""
+   ],
+   [
+    ">Filters</button>",
+    ">Filtres</button>"
    ]
   ]
  },
@@ -376,9 +422,47 @@
    "Lowest in 90 days": "Precio más bajo en 90 días",
    "{v}% below usual": "{v} % por debajo de lo habitual",
    "Featured products": "Productos destacados",
-   "Save {v}": "Ahorra {v}"
+   "Save {v}": "Ahorra {v}",
+   "Filters": "Filtros",
+   "Clear all": "Borrar todo",
+   "Close filters": "Cerrar filtros",
+   "Category": "Categoría",
+   "Brand": "Marca",
+   "Search brands": "Buscar marca",
+   "No brand found": "No se encontró ninguna marca",
+   "Show fewer": "Ver menos",
+   "Show all {v} brands": "Ver las {v} marcas",
+   "Price": "Precio",
+   "Under {v}": "Menos de {v}",
+   "{v} and up": "{v} o más",
+   "Store": "Tienda",
+   "Stores where we have a checked price": "Tiendas con un precio comprobado",
+   "No store prices for these products yet": "Aún no hay precios de tienda para estos productos",
+   "Show all {v} stores": "Ver las {v} tiendas",
+   "Deals": "Ofertas",
+   "Deals only": "Solo ofertas",
+   "Price drop, sale or discount code": "Bajada de precio, rebaja o código de descuento",
+   "Size": "Tamaño",
+   "Mini (under 15 ml / 0.5 oz)": "Mini (menos de 15 ml)",
+   "Travel size (15–100 ml / 0.5–3.4 oz)": "Tamaño viaje (15–100 ml)",
+   "Large (over 100 ml / 3.4 oz)": "Grande (más de 100 ml)",
+   "Show results": "Ver resultados",
+   "No products match": "Ningún producto coincide",
+   "Filter by price, store and size": "Filtrar por precio, tienda y tamaño"
   },
   "html": [
+   [
+    "Take the free quiz →",
+    "Haz el test gratis →"
+   ],
+   [
+    "Answer 3 questions and get products picked for your skin, at the best price.",
+    "Responde 3 preguntas y recibe productos elegidos para tu piel, al mejor precio."
+   ],
+   [
+    "New: find your skincare routine in 1 minute.",
+    "Nuevo: encuentra tu rutina de cuidado facial en 1 minuto."
+   ],
    [
     "Stop checking 10 sites. Check Butyfy.",
     "Deja de revisar 10 webs. Revisa Butyfy."
@@ -566,6 +650,14 @@
    [
     ">Best value (per ml/g)<",
     ">Mejor valor (por ml/g)<"
+   ],
+   [
+    "aria-label=\"Filters\"",
+    "aria-label=\"Filtros\""
+   ],
+   [
+    ">Filters</button>",
+    ">Filtros</button>"
    ]
   ]
  },
@@ -661,9 +753,47 @@
    "Lowest in 90 days": "Tiefstpreis seit 90 Tagen",
    "{v}% below usual": "{v} % unter dem üblichen Preis",
    "Featured products": "Empfohlene Produkte",
-   "Save {v}": "Spare {v}"
+   "Save {v}": "Spare {v}",
+   "Filters": "Filter",
+   "Clear all": "Alle löschen",
+   "Close filters": "Filter schließen",
+   "Category": "Kategorie",
+   "Brand": "Marke",
+   "Search brands": "Marke suchen",
+   "No brand found": "Keine Marke gefunden",
+   "Show fewer": "Weniger anzeigen",
+   "Show all {v} brands": "Alle {v} Marken anzeigen",
+   "Price": "Preis",
+   "Under {v}": "Unter {v}",
+   "{v} and up": "Ab {v}",
+   "Store": "Shop",
+   "Stores where we have a checked price": "Shops mit geprüftem Preis",
+   "No store prices for these products yet": "Für diese Produkte gibt es noch keine Shop-Preise",
+   "Show all {v} stores": "Alle {v} Shops anzeigen",
+   "Deals": "Angebote",
+   "Deals only": "Nur Angebote",
+   "Price drop, sale or discount code": "Preissenkung, Sale oder Rabattcode",
+   "Size": "Größe",
+   "Mini (under 15 ml / 0.5 oz)": "Mini (unter 15 ml)",
+   "Travel size (15–100 ml / 0.5–3.4 oz)": "Reisegröße (15–100 ml)",
+   "Large (over 100 ml / 3.4 oz)": "Groß (über 100 ml)",
+   "Show results": "Ergebnisse anzeigen",
+   "No products match": "Keine passenden Produkte",
+   "Filter by price, store and size": "Nach Preis, Shop und Größe filtern"
   },
   "html": [
+   [
+    "Take the free quiz →",
+    "Zum kostenlosen Quiz →"
+   ],
+   [
+    "Answer 3 questions and get products picked for your skin, at the best price.",
+    "Beantworte 3 Fragen und erhalte Produkte für deine Haut, zum besten Preis."
+   ],
+   [
+    "New: find your skincare routine in 1 minute.",
+    "Neu: Finde deine Pflegeroutine in 1 Minute."
+   ],
    [
     "Stop checking 10 sites. Check Butyfy.",
     "Hör auf, 10 Seiten zu checken. Check Butyfy."
@@ -851,6 +981,14 @@
    [
     ">Best value (per ml/g)<",
     ">Bestes Preis-Leistungs-Verhältnis (pro ml/g)<"
+   ],
+   [
+    "aria-label=\"Filters\"",
+    "aria-label=\"Filter\""
+   ],
+   [
+    ">Filters</button>",
+    ">Filter</button>"
    ]
   ]
  },
