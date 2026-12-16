@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Butyfy</title>
+<style>
+  :root { --bg:#F4F5F9; --surface:#fff; --ink:#17162B; --muted:#5C5B73; --line:#E3E4EE; --accent:#C42563; --accent-ink:#fff; --best:#13795B; --tint:#FCE8EF; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12111F; --surface:#1C1B2E; --ink:#F1F0FA; --muted:#B3B2CA; --line:#2E2D45; --accent:#FF6FA0; --accent-ink:#12111F; --best:#5FD4A8; --tint:#2B1A2A; } }
+  body { margin:0; width:320px; background:var(--bg); color:var(--ink); font:14px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif; }
+  header { display:flex; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border-bottom:1px solid var(--line); }
+  header img { width:28px; height:28px; border-radius:8px; }
+  header b { font-size:16px; letter-spacing:-.01em; }
+  main { padding:14px 16px; display:grid; gap:12px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .k { color:var(--muted); font-size:12px; margin:0 0 2px; }
+  .best { color:var(--best); font-weight:800; font-size:22px; letter-spacing:-.02em; }
+  .row { display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-top:1px solid var(--line); color:var(--muted); }
+  .row b { color:var(--ink); }
+  a.go { display:flex; align-items:center; justify-content:center; min-height:40px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:600; margin-top:8px; }
+  label { display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
+  input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
+  .muted { color:var(--muted); font-size:12px; margin:0; }
+  footer { display:flex; gap:14px; padding:0 16px 14px; font-size:12px; }
+  footer a { color:var(--muted); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><img src="icons/icon-48.png" alt=""><b>Butyfy price checker</b></header>
+<main>
+  <section class="card" id="result" hidden></section>
+  <section class="card" id="idle">
+    <p style="margin:0">Open a product on Sephora, Ulta, Walmart, eBay, Target, Amazon, Boots, Lookfantastic or Cult Beauty. If Butyfy knows a cheaper price for the same product, a small box shows it.</p>
+  </section>
+  <section class="card">
+    <label><span>Show the price box on store pages</span><input type="checkbox" id="enabled"></label>
+  </section>
+  <p class="muted" id="status">Loading price list…</p>
+</main>
+<footer>
+  <a href="https://butyfy.com/?utm_source=chrome-extension&utm_medium=popup" target="_blank" rel="noopener">Open Butyfy</a>
+  <a href="https://butyfy.com/extension-privacy.html" target="_blank" rel="noopener">Privacy</a>
+</footer>
+<script src="popup.js"></script>
+</body>
+</html>
