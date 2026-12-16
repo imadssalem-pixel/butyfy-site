@@ -81,6 +81,12 @@ def record(item, publisher):
         c["upc"] = str(item["upc"])
     if item.get("msrp") and float(item["msrp"]) > c["price"]:
         c["was"] = round(float(item["msrp"]), 2)
+    # Walmart's own deal flags (Rollback, Clearance, Special Buy), shown on the Coupons & Deals page.
+    # They come with the search answer we already get, so they cost no extra calls.
+    tags = [t for k, t in (("rollBack", "Rollback"), ("rollback", "Rollback"), ("clearance", "Clearance"), ("specialBuy", "Special Buy"))
+            if item.get(k) is True or str(item.get(k)).lower() == "true"]
+    if tags:
+        c["tag"] = sorted(set(tags))[0] if len(set(tags)) == 1 else " · ".join(sorted(set(tags)))
     img = item.get("largeImage") or item.get("mediumImage")
     if img:
         c["image"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=450&odnWidth=450", img)  # card size
@@ -191,6 +197,8 @@ def apply(data, cache):
         o = {"source": "Walmart", "price": c["price"], "url": c["url"]}
         if c.get("was"):
             o["was"] = c["was"]  # Walmart's list price, checked by the fake-discount detector
+        if c.get("tag"):
+            o["tag"] = c["tag"]  # Rollback / Clearance / Special Buy
         us.append(o)
         p["offers"]["US"] = us; added += 1
         if c.get("upc") and not p.get("upc"):

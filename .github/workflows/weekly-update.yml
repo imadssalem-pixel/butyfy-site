@@ -64,6 +64,11 @@ jobs:
         env:
           AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
         run: python scripts/awin_feeds.py
+      - name: Official store discount codes and offers (Awin joined stores + codes stores gave us)
+        continue-on-error: true
+        env:
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}   # from ui.awin.com/awin-api (not the feed key)
+        run: python scripts/awin_offers.py
       - name: Smart prices (price per unit, price history, fake-discount check, buy now or wait, seller trust)
         run: |
           python scripts/smart_prices.py
@@ -77,7 +82,7 @@ jobs:
         env:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
         run: python scripts/build_site.py
-      - name: Extra pages (comparisons, price drops, price history, routine quiz, ingredient badges, saved list, seasonal pages)
+      - name: Extra pages (comparisons, price drops, coupons, price history, routine quiz, ingredient badges, saved list, seasonal pages)
         continue-on-error: true
         run: python scripts/build_extras.py
       - name: Daily Pinterest pins from real prices (dist/pins/feed.xml, auto-published by Pinterest)
