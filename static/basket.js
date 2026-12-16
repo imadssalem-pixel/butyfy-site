@@ -85,6 +85,9 @@
   var AMZ = { US: 'www.amazon.com', CA: 'www.amazon.ca', UK: 'www.amazon.co.uk', IE: 'www.amazon.co.uk', DE: 'www.amazon.de', FR: 'www.amazon.fr',
     ES: 'www.amazon.es', IT: 'www.amazon.it', NL: 'www.amazon.nl', EU: 'www.amazon.de' };
   function asin(url) { var m = /amazon\.[a-z.]+\/(?:[^?#]*\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})/i.exec(url || ''); return m ? m[1].toUpperCase() : null; }
+  // Same tie-break as the product cards (src/index.html STORE_RANK): equal prices -> the bigger store first.
+  var STORE_RANK = ['Celixi', 'Amazon', 'Amazon.ae', 'Amazon.sa', 'Amazon.eg', 'eBay', 'Walmart', 'Walmart.ca', 'Target', 'Sephora', 'Ulta', 'Lookfantastic', 'Cult Beauty', 'Boots', 'Superdrug', 'Notino', 'Douglas', 'Flaconi', 'bol', 'noon', 'Jumia', 'Miswag', 'iHerb'];
+  function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }
   function isAmazon(s) { return /^amazon/i.test(s || ''); }
   var DATA = null;
   function offers(p, d) {
@@ -102,7 +105,7 @@
     l.forEach(function (it) {
       var p = by[it.id]; if (!p) return;
       var os = offers(p, d), q = Math.max(1, it.q || 1);
-      var priced = os.filter(function (o) { return o.price != null; }).sort(function (a, b) { return a.price - b.price; });
+      var priced = os.filter(function (o) { return o.price != null; }).sort(function (a, b) { return a.price - b.price || storeRank(a.source) - storeRank(b.source); });
       var pick = (it.s && os.filter(function (o) { return o.source === it.s; })[0]) || priced[0] || os.filter(function (o) { return isAmazon(o.source); })[0] || os[0] || null;
       var r = { it: it, p: p, os: os, priced: priced, pick: pick, q: q };
       rows.push(r); count += q;
