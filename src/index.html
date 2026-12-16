@@ -421,13 +421,16 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var q = state.q.trim().toLowerCase();
     var rows = data.products.map(function (p) {
       var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
+      // No offers for the visitor's region: keep the US store buttons but drop their US prices, which
+      // would otherwise show in the visitor's currency (a $7 price shown as £7). A wrong price is worse than none.
+      if (list !== o[state.region] && state.region !== 'US') list = list.map(function (x) { return { source: x.source, price: null, url: x.url }; });
       // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
       // without a price follow in STORE_RANK order (bigger and earning stores first).
       var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
       var priced = offers.filter(function (x) { return x.price != null; });
       var low = priced.length ? priced[0].price : 0;
       var unit = (low && p.size) ? low / p.size.v : 0;
-      return { p: p, rg: (o[state.region] && o[state.region].length) ? state.region : 'US', offers: offers, priced: priced.length > 0, low: low, unit: unit, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0 };
+      return { p: p, rg: state.region, offers: offers, priced: priced.length > 0, low: low, unit: unit, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0 };
     }).filter(function (r) {
       return r.offers.length && inCat(r.p, state.cat) && (!state.sub || r.p.sub === state.sub) && (!state.brand || r.p.brand === state.brand) && (!q || (r.p.name + ' ' + r.p.brand).toLowerCase().indexOf(q) !== -1);
     });
