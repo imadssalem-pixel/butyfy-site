@@ -402,7 +402,10 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     function tier(r) {
       var n = r.offers.filter(function (x) { return x.price != null; }).length, img = r.p.image || '';
       var pro = img && img.indexOf('ebayimg') === -1 ? 0 : 1;
-      return (n >= 2 ? 0 : n === 1 ? 2 : 4) + pro;
+      // Emad 2026-12-16: the top-100 best sellers stay at the top too, with their Amazon, Target, Ulta...
+      // buttons (those stores' prices can't be shown).
+      var amz = (r.p.rank || 9999) <= 100 && r.offers.length > 0;
+      return (n >= 2 || amz ? 0 : n === 1 ? 2 : 4) + (amz ? 0 : pro);
     }
     rows.sort(function (a, b) {
       if (!!a.p.sponsored !== !!b.p.sponsored) return a.p.sponsored ? -1 : 1; // paid placements first, always labelled
