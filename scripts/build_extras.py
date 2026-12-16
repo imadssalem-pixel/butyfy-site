@@ -871,6 +871,11 @@ BWORD = {"en": "My basket", "fr": "Mon panier", "es": "Mi cesta", "de": "Mein Wa
 CWORD = {"en": "Coupons", "fr": "Codes promo", "es": "Cupones", "de": "Gutscheine"}
 NAVWORD = {"en": "Price drops", "fr": "Baisses de prix", "es": "Bajadas de precio", "de": "Preissenkungen"}
 
+# Version tags so browsers load new CSS/JS right after a deploy (GitHub Pages caches files for 10 minutes,
+# and some browsers keep them longer).
+import hashlib as _hl
+VER = {f: _hl.md5(open("static/" + f, "rb").read()).hexdigest()[:8] for f in ("extras.css", "extras.js", "basket.js")}
+
 def links_everywhere():
     for root, _, files in os.walk("dist"):
         for fn in files:
@@ -881,7 +886,7 @@ def links_everywhere():
             if 'http-equiv="refresh"' in h:
                 continue
             lang = (re.search(r'<html lang="(\w+)"', h) or [None, "en"])[1]
-            h = h.replace("</head>", '<link rel="stylesheet" href="/extras.css">\n</head>', 1)
+            h = h.replace("</head>", f'<link rel="stylesheet" href="/extras.css?v={VER["extras.css"]}">\n</head>', 1)
             h = re.sub(r'(<nav aria-label="Main">)', r'\1<a href="/price-drops.html">' + NAVWORD.get(lang, NAVWORD["en"]) + "</a>", h, count=1)
             h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a>'
                        + f'<a href="{bs.lpath(lang, "/coupons.html") if lang in bs.I18N else "/coupons.html"}">{e(CWORD.get(lang, CWORD["en"]))}</a><a href="/compare/">Compare</a>'
@@ -891,7 +896,7 @@ def links_everywhere():
                 labels = [t for _, t in STRIP["en"]] if lang not in STRIP or lang == "en" else STRIP[lang]
                 strip = '<nav class="xstrip" aria-label="Shortcuts">' + "".join(f'<a href="{bs.lpath(lang, u) if u == "/coupons.html" and lang in bs.I18N else u}">{e(t)}</a>' for (u, _), t in zip(STRIP["en"], labels)) + "</nav>"
                 h = h.replace('<div id="grid"', strip + '<div id="grid"', 1)
-            h = h.replace("</body>", '<script src="/extras.js" defer></script>\n<script src="/basket.js" defer></script>\n</body>', 1)
+            h = h.replace("</body>", f'<script src="/extras.js?v={VER["extras.js"]}" defer></script>\n<script src="/basket.js?v={VER["basket.js"]}" defer></script>\n</body>', 1)
             open(fp, "w", encoding="utf-8").write(h)
 
 def skimlinks(paths):
