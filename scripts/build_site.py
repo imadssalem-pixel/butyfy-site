@@ -124,6 +124,11 @@ def sizes(n):
         return f"{v} ml ({int(o) if o == int(o) else o} oz)"
     return SIZE_RE.sub(f, n)
 
+EARN_RE = re.compile(r"awin1\.com|[?&]campid=|[?&]tag=butyfy|sovrn\.co|celixi\.com", re.I)
+def earns(o):
+    """Emad 2026-12-16: on equal prices, stores that pay us (Amazon tag, eBay Partner Network, Awin, Sovrn, Celixi) go first."""
+    return bool(EARN_RE.search(o.get("url") or ""))
+
 def money(v, region):
     return f"{REGIONS[region][2]}{v:,.2f}"
 
@@ -478,7 +483,7 @@ def main():
     for p in prods:
         sections, offers_ld, eu_ld = [], [], []
         for rg, (rname, cur, _) in REGIONS.items():
-            offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0, store_rank(o["source"])))[:5]  # Emad: 5 cheapest only
+            offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0, not earns(o), store_rank(o["source"])))[:5]  # Emad: 5 cheapest only
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]
