@@ -267,8 +267,16 @@ def compact(data):
             if d.get("fake"): dl[rg] = "fake"
             elif d.get("low90"): dl[rg] = "low90"
             elif d.get("drop"): dl[rg] = f'drop:{d["drop"]}'
-        if dl:
-            p = {**p, "dl": dl}
+        # Regions where the product is on a real deal, for the "Deals only" filter on the home page:
+        # a real price drop, a Walmart Rollback/Clearance tag, or a price 10%+ under the store's own
+        # list price (fake "was" prices left out, same rule as the Coupons page).
+        dz = sorted(rg for rg, offers in (p.get("offers") or {}).items()
+                    if (rg in dl and dl[rg] != "fake") or any(
+                        o.get("price") is not None and not (o.get("deal") or {}).get("fake") and (
+                            o.get("tag") or (o.get("was") and o["price"] * 1.1 < o["was"] <= o["price"] * 4))
+                        for o in offers))
+        if dl or dz:
+            p = {**p, **({"dl": dl} if dl else {}), **({"dz": dz} if dz else {})}
         q = urllib.parse.quote_plus(f'{p["brand"]} {p["name"]}')
         o2 = {}
         for rg, offers in (p.get("offers") or {}).items():
@@ -290,6 +298,19 @@ def compact(data):
         out.append(q2)
     d = {k: v for k, v in data.items() if k != "products"}
     d["stores"] = stores; d["products"] = out
+    # Stores with a live official code or offer, per region (data/offers.json from awin_offers.py):
+    # their products count as deals in the "Deals only" filter.
+    cs = {}
+    try:
+        today = date.today().isoformat()
+        for o in json.load(open("data/offers.json", encoding="utf-8")) if os.path.exists("data/offers.json") else []:
+            if o.get("store") and (not o.get("end") or o["end"] >= today):
+                for rg in o.get("regions") or REGIONS:
+                    cs.setdefault(rg, set()).add(o["store"])
+    except (ValueError, OSError):
+        pass
+    if cs:
+        d["cs"] = {rg: sorted(v) for rg, v in cs.items()}
     return d
 
 def main():
@@ -675,8 +696,10 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
     # Hub pages: one per brand (2+ products), category and subcategory. Real product cards first,
     # then a plain list so every product page has a crawlable link path: home > hub > product.
     os.makedirs("dist/b", exist_ok=True); os.makedirs("dist/c", exist_ok=True)
-    def hub(path, title, desc, h1, intro, items, crumbs=""):
+    def hub(path, title, desc, h1, intro, items, crumbs="", flt=""):
         items = sorted(items, key=rank_key)
+        # Link to the home page's filter sidebar for this hub (a #hash link, so no crawlable filter URL).
+        fl = f'<p style="margin:0 0 14px"><a href="/#{e(flt)}" style="font-weight:600">Filter by price, store and size →</a></p>' if flt else ""
         cards = "".join(mini(q).replace('<a href="', '<a href="../p/', 1) for q in items[:120])
         rest = ("<h2 class=\"display\" style=\"font-size:20px;margin:28px 0 10px\">More products</h2>"
                 '<ul style="columns:2 260px;margin:0;padding-inline-start:20px">'
@@ -690,6 +713,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 <p class="brand"><a href="/" style="color:inherit">Home</a>{crumbs}</p>
 <h1 class="display" style="font-size:clamp(26px,4vw,40px)">{e(h1)}</h1>
 <p class="sub">{intro}</p>
+{fl}
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">{cards}</div>
 {rest}
 {ad("bottom")}
@@ -704,7 +728,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         cs = sorted({CATS.get(q["cat"], q["cat"]).lower() for q in items})
         hub(path, f"{name} prices compared | Butyfy", f"Compare prices on {len(items)} {name} products ({', '.join(cs)}) across stores in the US, UK, Canada and Europe.",
             f"{name}", f"{len(items)} {e(name)} products. Pick one to compare prices across stores.", items,
-            ' › <a href="/brands.html" style="color:inherit">Brands</a>')
+            ' › <a href="/brands.html" style="color:inherit">Brands</a>', urllib.parse.urlencode({"brand": name}))
     subs = {}
     for q in prods:
         subs.setdefault(q["cat"], {}).setdefault(q.get("sub") or "", []).append(q)
@@ -716,10 +740,10 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
         sl = [(sb, v) for sb, v in sorted(subs[c].items(), key=lambda kv: -len(kv[1])) if sb]
         links = " · ".join(f'<a href="..{cat_url(c, sb)}">{e(sb)}</a>' for sb, v in sl)
         hub(cat_url(c), f"{cn}: compare prices | Butyfy", f"Compare prices on {len(allc)} {cn.lower()} products across stores in the US, UK, Canada and Europe.",
-            cn, (links + "<br>" if links else "") + f"{len(allc)} products, most popular first.", allc)
+            cn, (links + "<br>" if links else "") + f"{len(allc)} products, most popular first.", allc, flt=urllib.parse.urlencode({"cat": c}))
         for sb, v in sl:
             hub(cat_url(c, sb), f"{sb} ({cn}): compare prices | Butyfy", f"Compare prices on {len(v)} {sb.lower()} products across stores in the US, UK, Canada and Europe.",
-                sb, f"{len(v)} products, most popular first.", v, f' › <a href="{cat_url(c)}" style="color:inherit">{e(cn)}</a>')
+                sb, f"{len(v)} products, most popular first.", v, f' › <a href="{cat_url(c)}" style="color:inherit">{e(cn)}</a>', urllib.parse.urlencode({"cat": c, "sub": sb}))
         hub_list += (f'<h2><a href="{cat_url(c)}">{e(cn)}</a> <span style="font-size:14px;color:var(--muted)">{len(allc)}</span></h2><p>'
                      + " · ".join(f'<a href="{cat_url(c, sb)}">{e(sb)}</a> ({len(v)})' for sb, v in sl) + "</p>")
     with open("dist/all-products.html", "w", encoding="utf-8") as f:
