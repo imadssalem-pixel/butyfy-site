@@ -225,8 +225,9 @@ def main():
                 med = others[len(others) // 2] if others else None
                 o["trust"] = trust(o, rg, stores, med)
                 rule = stores.get(f'{rg}|{o["source"]}')
-                if rule and (rule.get("free_from") is not None or rule.get("note")):
-                    o["ship"] = {k: rule[k] for k in ("free_from", "fee", "note") if rule.get(k) is not None}
+                if rule and any(rule.get(k) is not None for k in ("free_from", "note", "days", "returns")):
+                    # days = usual delivery time ("2-5"), returns = days of free returns: only for stores with a checked policy
+                    o["ship"] = {k: rule[k] for k in ("free_from", "fee", "note", "days", "returns") if rule.get(k) is not None}
                 e = hist.get(p["id"], {}).get(f'{rg}|{o["source"]}')
                 dl = deal(e, o["price"], o.get("was")) if e else None
                 if dl and len(dl) > 1:

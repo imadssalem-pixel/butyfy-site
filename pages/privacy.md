@@ -15,6 +15,9 @@ description: How Butyfy handles your data, cookies and advertising.
 <h2>Advertising and cookies</h2>
 <p>We use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com">Google Ads Settings</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>
 <p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before any advertising cookies are used.</p>
+<h2 id="alerts">Price alerts and accounts</h2>
+<p>If you tap &ldquo;Notify me&rdquo; or &ldquo;Set a price alert&rdquo;, you create an account with your email and a password. Accounts and alerts are stored by <a href="https://supabase.com/privacy">Supabase</a>; your password is stored only in scrambled (hashed) form, so nobody at Butyfy can read it. Price-drop emails are sent through <a href="https://resend.com/legal/privacy-policy">Resend</a>.</p>
+<p>We use your email only to send the price alerts you asked for and, if you ask, a password reset link. We never sell it or use it for other marketing. You can stop any alert on the <a href="/alerts.html">My alerts</a> page, and you can ask us to delete your account and email at any time. Your login is kept on your device (local storage) so you stay signed in.</p>
 <h2>Affiliate links</h2>
 <p>We use Skimlinks to turn some links to stores into affiliate links. Skimlinks may set cookies to record that a purchase came from Butyfy. See the <a href="https://skimlinks.com/privacy-policy/">Skimlinks privacy policy</a>.</p>
 <p>When you click a link to a store, that store may set its own cookies to record that you came from Butyfy. Their privacy policies apply on their sites.</p>

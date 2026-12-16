@@ -190,6 +190,46 @@ def door_price(o, rg):
         return f'<span class="sig">{"+ shipping and tax at checkout" if tax else "VAT included, + shipping"}</span>'
     return f'<span class="sig">{e(t + tax)}</span>'
 
+def ship_info(o, rg):
+    """(total incl. standard delivery or None when the fee is unknown, free delivery?, fast?, free-returns days)
+    for the store table's sort and filters. Only real data from data/stores.json."""
+    sh = o.get("ship") or {}
+    p, ff, fee = o.get("price"), sh.get("free_from"), sh.get("fee")
+    free = p is not None and ff is not None and (ff == 0 or p >= ff)
+    total = p if free else (round(p + fee, 2) if p is not None and fee is not None else None)
+    days = str(sh.get("days") or "")
+    fast = bool(days) and max(int(x) for x in re.findall(r"\d+", days) or ["99"]) <= 2
+    return total, free, fast, sh.get("returns")
+
+def ship_sigs(o):
+    sh = o.get("ship") or {}
+    out = f'<span class="sig">Delivery in {e(str(sh["days"]))} days</span>' if sh.get("days") else ""
+    if sh.get("returns"):
+        out += f'<span class="sig">Free returns ({int(sh["returns"])} days)</span>'
+    return out
+
+def sort_bar(offs, rg):
+    """Sort by price / total with delivery, plus delivery filters that only show when a store qualifies.
+    static/extras.js does the sorting; without JS the list stays sorted by price."""
+    priced = [o for o in offs if o.get("price") is not None]
+    if len(priced) < 2:
+        return ""
+    info = [ship_info(o, rg) for o in priced]
+    btn = lambda attr, label: f'<button type="button" {attr} aria-pressed="false">{label}</button>'
+    f = ""
+    if any(i[1] for i in info):
+        f += btn('data-f="free"', "Free delivery")
+    if any(i[2] for i in info):
+        f += btn('data-f="fast"', "Fast delivery")
+    if any(i[3] for i in info):
+        f += btn('data-f="ret"', "Free returns")
+    tot = btn('data-sort="t"', "Total with delivery") if any(i[0] is not None for i in info) else ""
+    if not tot and not f:
+        return ""
+    return (f'<div class="xsort" role="group" aria-label="Sort and filter stores"><span>Sort:</span>'
+            f'<button type="button" data-sort="p" aria-pressed="true">Price</button>{tot}'
+            + (f'<span class="xsep"></span>{f}' if f else "") + '</div>')
+
 def wait_html(w):
     """'Buy now or wait?' box for one region."""
     if not w:
@@ -206,6 +246,10 @@ def wait_html(w):
         return f'<p class="advice"><strong>Buy now or wait?</strong> Next big sale: {e(w["event"])}, usually in about {d} {"day" if d == 1 else "days"}. If you are not in a hurry, it may be worth waiting.{ly}</p>'
     return ""
 
+# Product page layout (2026-12-16): photo + price box side by side, "Top 10" side column on wide screens.
+PCSS = ("<style>.ppage{max-width:1180px}.pgrid{display:grid;gap:24px;align-items:start}.pmain{min-width:0}"
+        ".ptop{display:grid;gap:16px;align-items:start}@media(min-width:720px){.ptop{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.ptop>div:first-child:empty{display:none}.ptop:has(>div:first-child:empty){grid-template-columns:1fr}}"
+        "@media(min-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr) 300px}.pside{position:sticky;top:84px}}</style>")
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSep87vCXJ_NKR_T5prqxwJVhqGTq9BnsAjCS_B9Gz8kbrb-7w/viewform?usp=pp_url&entry.864535522="
 ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data/ads.json") else {}
 FEATURED_BRAND = "Celixi"  # Emad's own brand: labelled "Featured", never in the brand logo rows
@@ -500,6 +544,39 @@ def main():
         brand = [q for q in by_brand.get(p["brand"].lower(), []) if q["id"] not in skip][:10]
         return (dupes_html(p) + strip_html("Other sizes", same) + strip_html(f"Compare with similar {CATS.get(p['cat'], 'beauty').lower()}", comp)
                 + strip_html(f"More from {p['brand']}", brand))
+    def top10(p):
+        """'Top 10 in this category' side box (Emad 2026-12-16, idealo style): best sellers of the same type,
+        one per brand, Celixi 3rd (Featured). Prices are for the visitor's region (static/extras.js fills data-pr)."""
+        sub = p.get("sub") or ""
+        pool = by_type.get((p["cat"], sub), []) if len(by_type.get((p["cat"], sub), [])) >= 5 else sorted((x for x in prods if x["cat"] == p["cat"]), key=rank_key)
+        seen, items = {p["brand"].lower(), FEATURED_BRAND.lower()}, []
+        for q in pool:
+            if q["brand"].lower() not in seen:
+                seen.add(q["brand"].lower()); items.append(q)
+            if len(items) >= 10:
+                break
+        fp = feat_pick(p)
+        if fp and fp["id"] != p["id"]:
+            items.insert(min(2, len(items)), fp)
+        items = items[:10]
+        if len(items) < 3:
+            return ""
+        def pm(q):
+            out = {}
+            for rg in REGIONS:
+                pr = [o["price"] for o in q["offers"].get(rg, []) if o.get("price") is not None]
+                if pr:
+                    out[rg] = round(min(pr), 2)
+            return out
+        lis = []
+        for i, q in enumerate(items):
+            m = pm(q)
+            pic = (f'<img src="{e(q["image"])}" alt="" loading="lazy" width="44" height="44">' if q.get("image") else f'<span class="ini">{e(q["brand"][:1].upper())}</span>')
+            lis.append(f'<li><a href="{e(q["id"])}.html"><b>{i + 1}</b>{pic}<span class="tn"><small>{e(q["brand"])}'
+                       + (' · Featured' if q["brand"] == FEATURED_BRAND else "") + f'</small>{e(sizes(q["name"]))}</span>'
+                       f'<span class="tf" data-pr="{e(json.dumps(m))}">{"from " + money(m["US"], "US") if "US" in m else ""}</span></a></li>')
+        return (f'<aside class="pside"><section class="card xtop10"><h2>Top 10 in {e(sub or CATS.get(p["cat"], "beauty"))}</h2>'
+                f'<ol>{"".join(lis)}</ol></section></aside>')
     # Crawlable hub pages (brand + category). Filter URLs (?brand=, ?cat=) are blocked in robots.txt,
     # so breadcrumbs and the Brands page link to these static pages instead (Search Console 2026-12-15:
     # 6,000+ product pages "discovered, not indexed" because Google found them only through the sitemap).
@@ -517,9 +594,13 @@ def main():
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]
-            rows = "".join(f'<li{f' class="pr{i + 1}"' if o.get("price") is not None else ""}><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
+            def row_attrs(o):
+                t, fr, fa, rt = ship_info(o, rg)
+                return (f' data-p="{o["price"]}" data-t="{"" if t is None else t}"' + (' data-free="1"' if fr else "")
+                        + (' data-fast="1"' if fa else "") + (' data-ret="1"' if rt else "")) if o.get("price") is not None else ""
+            rows = "".join(f'<li{f' class="pr{i + 1}"' if o.get("price") is not None else ""}{row_attrs(o)}><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
                            + (f'<span class="sig">{unit_price(o["price"], p.get("size"), rg)}</span>' if o.get("price") is not None and p.get("size") else "")
-                           + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + '</div>'
+                           + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + ship_sigs(o) + '</div>'
                            f'<div style="display:flex;align-items:center;gap:10px">'
                            + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
                            + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a>'
@@ -527,7 +608,7 @@ def main():
             summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>{"lowest of " + str(len(priced)) + " stores, at " if len(priced) > 1 else "at "}{e(priced[0]["source"])}</span></p>'
                        if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
             sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}{wait_html((p.get("wait") or {}).get(rg))}'
-                            f'<ul class="offers">{rows}</ul></section>')
+                            f'{sort_bar(offs, rg)}<ul class="offers">{rows}</ul></section>')
             if priced:
                 ao = {"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
                       "highPrice": priced[-1]["price"], "offerCount": len(priced)}
@@ -573,22 +654,23 @@ def main():
         if ld.get("@graph") and ld["@graph"][0].get("@type") == "Product":
             ld["@graph"][0]["description"] = d
         page = (head(f'{p["brand"]} {p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
-                     fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                     fonts + "\n" + style + PCSS + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
 {tr_html("en", TOPBAR)}
 <header><div class="wrap"><a class="logo display" href="../"><i aria-hidden="true"></i>Butyfy</a>{nav("en", "/", ["en"])}</div></header>
-<main class="wrap block" style="padding-top:28px;max-width:860px">
+<main class="wrap block ppage" style="padding-top:28px">
+<div class="pgrid"><div class="pmain">
 <p class="brand"><a href="../" style="color:inherit">Home</a> › <a href="..{cat_url(p["cat"])}" style="color:inherit">{e(cat)}</a> › <a href="..{cat_url(p["cat"], p["sub"])}" style="color:inherit">{e(p["sub"])}</a>{f' · <a href="..{brand_url[p["brand"].lower()]}" style="color:inherit">More from {e(p["brand"])}</a>' if p["brand"].lower() in brand_url else ""}</p>
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(sizes(p["name"]))}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Stores set their own prices, which can change.</p>
-{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}
+<div class="ptop"><div>{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}</div><div id="xtop"></div></div>
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 {related(p)}
 {reviews_html(p, reviews.get(p["id"]) or [])}
-
+</div>{top10(p)}</div>
 </main>
 <footer><div class="wrap">{FOOTNAV}<span>We help you find your products at the best price across all platforms.</span><span>© 2026 Butyfy · butyfy.com</span></div></footer>
 <script>

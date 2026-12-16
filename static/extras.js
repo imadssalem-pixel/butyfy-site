@@ -35,9 +35,43 @@
   var empty = document.querySelector('.xempty');
   if (empty) { var shown = document.querySelectorAll('.xtile[data-only]:not([hidden])').length; if (!shown) empty.hidden = false; }
   // Price history on product pages: the visitor's region (else US, else the first one).
-  var hb = document.getElementById('xhistory');
-  if (hb) { var pick = hb.querySelector('[data-hregion="' + RG + '"]') || hb.querySelector('[data-hregion="US"]') || hb.firstElementChild;
-    [].forEach.call(hb.children, function (x) { if (x !== pick) x.hidden = true; }); }
+  ['xhistory', 'xtop'].forEach(function (bid) {
+    var hb = document.getElementById(bid); if (!hb || !hb.children.length) return;
+    var pick = hb.querySelector('[data-hregion="' + RG + '"]') || hb.querySelector('[data-hregion="US"]') || hb.firstElementChild;
+    [].forEach.call(hb.children, function (x) { if (x !== pick) x.hidden = true; });
+  });
+  // Price history range tabs (3M / 6M / 1Y)
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xtabs button'); if (!b) return;
+    var box = b.closest('.xhist'), r = b.getAttribute('data-r');
+    [].forEach.call(box.querySelectorAll('.xtabs button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    [].forEach.call(box.querySelectorAll('[data-rv]'), function (x) { x.hidden = x.getAttribute('data-rv') !== r; });
+  });
+  // Store list: sort by price or total with delivery, filter free / fast delivery and free returns
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xsort button'); if (!b) return;
+    var bar = b.closest('.xsort'), ul = bar.nextElementSibling; if (!ul) return;
+    if (b.hasAttribute('data-sort')) {
+      [].forEach.call(bar.querySelectorAll('[data-sort]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var key = b.getAttribute('data-sort') === 't' ? 'data-t' : 'data-p';
+      var lis = [].slice.call(ul.children);
+      lis.sort(function (a, c) {
+        var va = a.getAttribute(key), vc = c.getAttribute(key);
+        va = va === null || va === '' ? Infinity : +va; vc = vc === null || vc === '' ? Infinity : +vc;
+        return va - vc || (+(a.getAttribute('data-p') || 1e9) - +(c.getAttribute('data-p') || 1e9));
+      });
+      lis.forEach(function (li) { ul.appendChild(li); });
+    } else {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      var on = [].map.call(bar.querySelectorAll('[data-f][aria-pressed="true"]'), function (x) { return x.getAttribute('data-f'); });
+      [].forEach.call(ul.children, function (li) { li.hidden = on.some(function (f) { return !li.hasAttribute('data-' + f); }); });
+    }
+  });
+  // "Top 10 in this category": lowest price in the visitor's region
+  [].forEach.call(document.querySelectorAll('.xtop10 .tf[data-pr]'), function (t) {
+    var pm = {}; try { pm = JSON.parse(t.getAttribute('data-pr')); } catch (e) {}
+    t.textContent = pm[RG] != null ? 'from ' + money(pm[RG]) : '';
+  });
 
   // Saved list
   var KEY = 'butyfy-saved';
