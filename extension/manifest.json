@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Butyfy – Beauty Price Checker",
+  "short_name": "Butyfy",
+  "version": "1.0.0",
+  "description": "See when a beauty product is cheaper at another store while you shop at Sephora, Ulta, Walmart, eBay, Target, Amazon and more.",
+  "homepage_url": "https://butyfy.com/",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "Butyfy price checker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.walmart.com/*", "https://www.walmart.ca/*",
+        "https://www.ebay.com/*", "https://www.ebay.co.uk/*", "https://www.ebay.ca/*", "https://www.ebay.de/*", "https://www.ebay.fr/*",
+        "https://www.sephora.com/*", "https://www.sephora.fr/*",
+        "https://www.ulta.com/*",
+        "https://www.target.com/*",
+        "https://www.amazon.com/*", "https://www.amazon.ca/*", "https://www.amazon.co.uk/*", "https://www.amazon.de/*",
+        "https://www.amazon.fr/*", "https://www.amazon.es/*", "https://www.amazon.it/*", "https://www.amazon.nl/*",
+        "https://www.boots.com/*", "https://www.lookfantastic.com/*", "https://www.cultbeauty.co.uk/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

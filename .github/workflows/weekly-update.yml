@@ -89,6 +89,9 @@ jobs:
       - name: Extra pages (comparisons, price drops, coupons, price history, routine quiz, ingredient badges, saved list, seasonal pages)
         continue-on-error: true
         run: python scripts/build_extras.py
+      - name: Price list for the Butyfy Chrome extension (dist/ext/v1/prices.json)
+        continue-on-error: true
+        run: python scripts/build_extension_data.py
       - name: Daily Pinterest pins from real prices (dist/pins/feed.xml, auto-published by Pinterest)
         continue-on-error: true
         run: |
