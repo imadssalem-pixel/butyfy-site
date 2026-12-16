@@ -40,7 +40,8 @@ for p in PRODS:  # same photo rule as build_site.py
 RANK = lambda p: (p.get("rank") or 9999, p["name"])
 
 def priced(p, rg):
-    return sorted((o for o in (p.get("offers") or {}).get(rg, []) if o.get("price") is not None), key=lambda o: o["price"])
+    # Emad 2026-12-16: on equal prices, stores that pay us go first
+    return sorted((o for o in (p.get("offers") or {}).get(rg, []) if o.get("price") is not None), key=lambda o: (o["price"], not bs.earns(o)))
 
 def low(p, rg):
     pr = priced(p, rg)
@@ -459,7 +460,8 @@ def build_routine():
         out[key] = {"label": label, "items": lst}
     with open("dist/data/routine.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    body = '''<h1 class="display" style="font-size:clamp(28px,4vw,44px)">Find my skincare routine</h1>
+    import quizzes
+    body = quizzes.tabs(sys.modules[__name__], "skin", "en") + '''<h1 class="display" style="font-size:clamp(28px,4vw,44px)">Find my skincare routine</h1>
 <p class="sub">Answer 3 quick questions. We pick a cleanser, serum, moisturizer and sunscreen that fit your skin and budget, at the best price we can find in your country.</p>
 <form id="quiz" class="xquiz">
 <fieldset><legend>1. What is your skin like?</legend>
@@ -919,6 +921,8 @@ def sitemap():
     with open("dist/llms.txt", "a", encoding="utf-8") as f:
         f.write(f"\n## Tools\n\n- [Today's price drops]({SITE}/price-drops.html): beauty products that just got cheaper\n"
                 f"- [Find my skincare routine]({SITE}/routine.html): 3-question quiz, picks by skin type and budget\n"
+                f"- [Find my hair routine]({SITE}/routine-hair.html): 3-question quiz, shampoo to leave-in by hair type, concern and budget\n"
+                f"- [Find my body care routine]({SITE}/routine-body.html): 3-question quiz, body wash to sunscreen by skin type and budget\n"
                 f"- [Compare products]({SITE}/compare/): head-to-head price and ingredient comparisons\n"
                 + (f"- [Beauty coupons & discount codes]({SITE}/coupons.html): official store codes and offers, checked daily\n" if len(OFFERS) >= MIN_INDEX else "") +
                 f"- [Valentine's Day beauty gifts]({SITE}/valentines-day-beauty-gifts.html)\n- [Beauty gifts under 25]({SITE}/gifts-under-25.html)\n"
@@ -928,6 +932,8 @@ def main():
     nd = build_price_drops()
     pairs = build_compare()
     build_routine()
+    import quizzes
+    quizzes.build(sys.modules[__name__])  # hair + body quizzes, EN/FR/ES/DE
     build_saved()
     build_basket()
     build_seasonal()
