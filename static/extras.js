@@ -45,7 +45,7 @@
   function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} navCount(); }
   function isSaved(id) { return saved().indexOf(id) !== -1; }
   function toggle(id) { var l = saved(), i = l.indexOf(id); if (i === -1) l.unshift(id); else l.splice(i, 1); save(l); try { if (window.gtag) gtag('event', i === -1 ? 'save_product' : 'unsave_product', { item_id: id }); } catch (e) {} return i === -1; }
-  function paint(b) { var on = isSaved(b.getAttribute('data-id')); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.firstChild.nodeValue = on ? '♥ ' : '♡ '; var s = b.querySelector('span'); if (s) s.textContent = on ? 'Saved' : 'Save'; b.setAttribute('aria-label', on ? 'Remove from saved' : 'Save this product'); }
+  function paint(b) { var on = isSaved(b.getAttribute('data-id')); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.firstChild.nodeValue = on ? '♥ ' : '♡ '; var s = b.querySelector('span'); if (s) s.textContent = on ? (b.getAttribute('data-saved') || 'Saved') : (b.getAttribute('data-save') || 'Save'); b.setAttribute('aria-label', on ? 'Remove from saved' : 'Save this product'); }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.xheart'); if (!b) return;
     ev.preventDefault(); ev.stopPropagation(); toggle(b.getAttribute('data-id'));
