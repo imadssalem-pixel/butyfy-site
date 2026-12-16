@@ -495,6 +495,46 @@ def build_saved():
     with open("dist/saved.html", "w", encoding="utf-8") as f:
         f.write(h.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1))
 
+# ---------- 5b. basket (Emad 2026-12-16) ----------
+BASKET = {
+    "en": ("My basket", "Add products from any store. For each one we pick the cheapest store in your country, add up the total and show what you save. "
+           "Then open each store to pay. Your basket stays on this device; no account needed.",
+           ["Add products", "Tap “Add to basket” on any product.", "We find the cheapest store", "Prices from every store we compare, for your country.",
+            "Pay at each store", "Open each store from here and check out there."]),
+    "fr": ("Mon panier", "Ajoutez des produits de n’importe quel magasin. Pour chacun, nous trouvons le magasin le moins cher de votre pays, calculons le total et vous montrons ce que vous économisez. "
+           "Ouvrez ensuite chaque magasin pour payer. Votre panier reste sur cet appareil, sans compte.",
+           ["Ajoutez des produits", "Touchez « Ajouter au panier » sur un produit.", "Nous trouvons le moins cher", "Les prix de tous les magasins comparés, pour votre pays.",
+            "Payez dans chaque magasin", "Ouvrez chaque magasin d’ici et payez sur son site."]),
+    "es": ("Mi cesta", "Añade productos de cualquier tienda. Para cada uno buscamos la tienda más barata de tu país, sumamos el total y te mostramos cuánto ahorras. "
+           "Después abre cada tienda para pagar. Tu cesta se guarda en este dispositivo, sin cuenta.",
+           ["Añade productos", "Toca «Añadir a la cesta» en cualquier producto.", "Buscamos la tienda más barata", "Precios de todas las tiendas que comparamos, para tu país.",
+            "Paga en cada tienda", "Abre cada tienda desde aquí y paga en su web."]),
+    "de": ("Mein Warenkorb", "Legen Sie Produkte aus beliebigen Shops hinein. Für jedes Produkt finden wir den günstigsten Shop in Ihrem Land, rechnen die Summe aus und zeigen, wie viel Sie sparen. "
+           "Dann öffnen Sie jeden Shop und bezahlen dort. Der Warenkorb bleibt auf diesem Gerät, ohne Konto.",
+           ["Produkte hinzufügen", "Tippen Sie bei einem Produkt auf „In den Warenkorb“.", "Wir finden den günstigsten Shop", "Preise aller verglichenen Shops, für Ihr Land.",
+            "In jedem Shop bezahlen", "Öffnen Sie jeden Shop von hier und bezahlen Sie dort."]),
+}
+
+def build_basket():
+    for lang, (h1, intro, steps) in BASKET.items():
+        if lang != "en" and lang not in bs.I18N:
+            continue
+        how = "".join(f'<li><strong>{e(steps[i])}</strong><span>{e(steps[i + 1])}</span></li>' for i in range(0, 6, 2))
+        body = (f'<h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(h1)}</h1><p class="sub">{e(intro)}</p>'
+                f'<ol class="bhow">{how}</ol><div id="basket"></div>'
+                f'<p id="basket-empty" class="sub" hidden></p>')  # basket.js is added after extras.js on every page
+        path = bs.lpath(lang, "/basket.html")
+        page(path, f"{h1} | Butyfy", intro[:150], body, lang=lang, alts="/basket.html", index=False)
+        fp = "dist" + path
+        h = open(fp, encoding="utf-8").read()
+        empty = {"en": "Your basket is empty. Tap “Add to basket” on any product, then come back here.",
+                 "fr": "Votre panier est vide. Touchez « Ajouter au panier » sur un produit, puis revenez ici.",
+                 "es": "Tu cesta está vacía. Toca «Añadir a la cesta» en cualquier producto y vuelve aquí.",
+                 "de": "Ihr Warenkorb ist leer. Tippen Sie bei einem Produkt auf „In den Warenkorb“ und kommen Sie hierher zurück."}[lang]
+        home = "/" if lang == "en" else f"/{lang}/"
+        h = h.replace('<p id="basket-empty" class="sub" hidden></p>', f'<p id="basket-empty" class="sub" hidden>{e(empty)} <a href="{home}">Butyfy</a></p>', 1)
+        open(fp, "w", encoding="utf-8").write(h)
+
 # ---------- 6. seasonal pages ----------
 def under(p, cap):
     return any(v[0] <= cap for rg, v in price_map(p).items())
@@ -556,6 +596,10 @@ def close_div(h, start):
 def heart(pid):
     return f'<button type="button" class="xheart" data-id="{e(pid)}" aria-pressed="false" aria-label="Save this product">♡ <span>Save</span></button>'
 
+def basket_btn(pid):
+    """Add-to-basket button (static/basket.js): the basket finds the cheapest store for each product."""
+    return f'<button type="button" class="xbasket" data-id="{e(pid)}" aria-pressed="false">🛒 Add to basket</button>'
+
 def enhance_products():
     n = 0
     for p in PRODS:
@@ -565,7 +609,7 @@ def enhance_products():
         h = open(fp, encoding="utf-8").read()
         h1 = h.find("</h1>")
         if h1 > 0:
-            h = h[:h1 + 5] + f'\n<div class="xrow">{heart(p["id"])}</div>\n{badges_html(p)}' + h[h1 + 5:]
+            h = h[:h1 + 5] + f'\n<div class="xrow">{heart(p["id"])}{basket_btn(p["id"])}</div>\n{badges_html(p)}' + h[h1 + 5:]
         hist = history_html(p)
         rs = h.find('<div id="regions"')
         if hist and rs > 0:
@@ -823,6 +867,7 @@ STRIP = {"en": [("/price-drops.html", "Today’s price drops"), ("/coupons.html"
          "fr": ["Baisses de prix du jour", "Codes promo", "Ma routine idéale", "Comparer des produits", "Cadeaux Saint-Valentin", "Cadeaux à moins de 25 €", "Soldes de janvier", "♡ Mes favoris"],
          "es": ["Bajadas de precio de hoy", "Cupones y códigos", "Mi rutina ideal", "Comparar productos", "Regalos San Valentín", "Regalos por menos de 25 €", "Rebajas de enero", "♡ Guardados"],
          "de": ["Preissenkungen heute", "Gutscheine & Codes", "Meine Pflegeroutine", "Produkte vergleichen", "Valentinstag-Geschenke", "Geschenke unter 25 €", "Januar-Sale", "♡ Gemerkt"]}
+BWORD = {"en": "My basket", "fr": "Mon panier", "es": "Mi cesta", "de": "Mein Warenkorb"}
 CWORD = {"en": "Coupons", "fr": "Codes promo", "es": "Cupones", "de": "Gutscheine"}
 NAVWORD = {"en": "Price drops", "fr": "Baisses de prix", "es": "Bajadas de precio", "de": "Preissenkungen"}
 
@@ -840,12 +885,13 @@ def links_everywhere():
             h = re.sub(r'(<nav aria-label="Main">)', r'\1<a href="/price-drops.html">' + NAVWORD.get(lang, NAVWORD["en"]) + "</a>", h, count=1)
             h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a>'
                        + f'<a href="{bs.lpath(lang, "/coupons.html") if lang in bs.I18N else "/coupons.html"}">{e(CWORD.get(lang, CWORD["en"]))}</a><a href="/compare/">Compare</a>'
-                       '<a href="/routine.html">Routine quiz</a><a href="/saved.html">Saved</a></nav>', h, count=1, flags=re.S)
+                       '<a href="/routine.html">Routine quiz</a><a href="/saved.html">Saved</a>'
+                       + f'<a href="{bs.lpath(lang, "/basket.html") if lang in bs.I18N else "/basket.html"}">{e(BWORD.get(lang, BWORD["en"]))}</a></nav>', h, count=1, flags=re.S)
             if fn == "index.html" and '<div id="grid"' in h:
                 labels = [t for _, t in STRIP["en"]] if lang not in STRIP or lang == "en" else STRIP[lang]
                 strip = '<nav class="xstrip" aria-label="Shortcuts">' + "".join(f'<a href="{bs.lpath(lang, u) if u == "/coupons.html" and lang in bs.I18N else u}">{e(t)}</a>' for (u, _), t in zip(STRIP["en"], labels)) + "</nav>"
                 h = h.replace('<div id="grid"', strip + '<div id="grid"', 1)
-            h = h.replace("</body>", '<script src="/extras.js" defer></script>\n</body>', 1)
+            h = h.replace("</body>", '<script src="/extras.js" defer></script>\n<script src="/basket.js" defer></script>\n</body>', 1)
             open(fp, "w", encoding="utf-8").write(h)
 
 def skimlinks(paths):
@@ -878,6 +924,7 @@ def main():
     pairs = build_compare()
     build_routine()
     build_saved()
+    build_basket()
     build_seasonal()
     nh = enhance_products()
     nc = build_coupons()
