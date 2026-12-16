@@ -476,7 +476,7 @@ def main():
     cat_url = lambda c, sub="": f"/c/{c}.html" if not sub else f"/c/{c}-{hslug(sub)}.html"
     # One page per product, prices for every region as plain HTML tables plus Product schema.
     for p in prods:
-        sections, offers_ld = [], []
+        sections, offers_ld, eu_ld = [], [], []
         for rg, (rname, cur, _) in REGIONS.items():
             offs = sorted(p["offers"].get(rg, []), key=lambda o: (o.get("price") is None, o.get("price") or 0, store_rank(o["source"])))[:5]  # Emad: 5 cheapest only
             if not offs:
@@ -493,13 +493,24 @@ def main():
             sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}{wait_html((p.get("wait") or {}).get(rg))}'
                             f'<ul class="offers">{rows}</ul></section>')
             if priced:
-                offers_ld.append({"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
-                                  "highPrice": priced[-1]["price"], "offerCount": len(priced), "areaServed": rname})
+                ao = {"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
+                      "highPrice": priced[-1]["price"], "offerCount": len(priced)}
+                if rg == "EU":
+                    eu_ld = [ao]  # "Other Europe" is no country; used only when no named country has a price
+                else:
+                    ao["areaServed"] = {"@type": "Country", "name": "GB" if rg == "UK" else rg}
+                    offers_ld.append(ao)
         cat = CATS.get(p["cat"], "Beauty")
         ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": p["brand"]},
               "category": cat, "url": f'{SITE}/p/{p["id"]}.html'}
+        offers_ld = offers_ld or eu_ld
         if offers_ld:
-            ld["offers"] = offers_ld
+            # Product snippet in Google ("$X to $Y from N stores"): AggregateOffer is Google's markup for
+            # comparison sites. US first, since Google shows the first offer on English results.
+            ld["offers"] = offers_ld if len(offers_ld) > 1 else offers_ld[0]
+        code = re.sub(r"\D", "", str(p.get("upc") or p.get("ean") or ""))
+        if len(code) in (8, 12, 13, 14):  # barcode from the Walmart / Awin match
+            ld[f"gtin{len(code)}"] = code
         prv = (reviews.get(p["id"]) or [])[:5]
         if p.get("reviews") and prv:
             ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": p["rating"], "reviewCount": p["reviews"]}
@@ -523,6 +534,8 @@ def main():
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
+        if ld.get("@graph") and ld["@graph"][0].get("@type") == "Product":
+            ld["@graph"][0]["description"] = d
         page = (head(f'{p["brand"]} {p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
                      fonts + "\n" + style + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
