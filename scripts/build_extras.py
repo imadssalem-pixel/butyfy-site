@@ -714,7 +714,7 @@ def offer_card(o, t, show_store=True):
             pass
     code = (f'<span class="ccode"><b>{e(o["code"])}</b><button type="button" class="ccopy" data-code="{e(o["code"])}" data-done="{t["copied"]}">{t["copy"]}</button></span>'
             if o.get("code") else "")
-    excl = f'<span class="cx">{t["excl"]}</span>' if o.get("source") == "store" else ""
+    excl = f'<span class="cx">{t["excl"]}</span>' if o.get("exclusive") else ""
     terms = f'<span class="cterms">{e(o["terms"][:220])}</span>' if o.get("terms") else ""
     title = o.get("title") or o.get("desc") or ""
     msg = f'{o["store"]}: {html.unescape(title[:120])}' + (f' – code {o["code"]}' if o.get("code") else "")

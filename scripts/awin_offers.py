@@ -6,7 +6,8 @@ Needs AWIN_API_TOKEN (create it at https://ui.awin.com/awin-api). This is not th
 Without the token the script keeps the previous file (or writes an empty one) and the build goes on.
 
 Also reads data/coupons-manual.csv: codes a store gave us directly (for example an exclusive code
-from skinChemists). Columns: store,code,title,url,regions,end,terms. Only real codes from the store.
+from skinChemists, or codes from a store's affiliate newsletter). Columns: store,code,title,url,regions,end,terms,exclusive
+(regions: space-separated, e.g. "UK IE"; empty = all; end: YYYY-MM-DD; exclusive: yes for a Butyfy-only code).
 """
 import csv, json, os, sys, urllib.error, urllib.request
 from datetime import date
@@ -82,7 +83,7 @@ def manual():
         if not (r.get("store") and (r.get("code") or r.get("title")) and r.get("url")):
             continue
         out.append({"id": f"manual-{i}", "store": r["store"].strip(), "type": "code" if r.get("code") else "offer",
-                    "code": (r.get("code") or "").strip() or None, "exclusive": True, "title": (r.get("title") or "").strip(),
+                    "code": (r.get("code") or "").strip() or None, "exclusive": (r.get("exclusive") or "").strip().lower() in ("yes", "true", "1"), "title": (r.get("title") or "").strip(),
                     "desc": "", "terms": (r.get("terms") or "").strip(), "start": "", "end": (r.get("end") or "").strip(),
                     "url": r["url"].strip(), "regions": [x.strip() for x in (r.get("regions") or "").split()] or list(ALL),
                     "source": "store"})
