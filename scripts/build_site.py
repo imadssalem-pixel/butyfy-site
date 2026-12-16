@@ -496,12 +496,13 @@ def main():
             if not offs:
                 continue
             priced = [o for o in offs if o.get("price") is not None]
-            rows = "".join(f'<li><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
+            rows = "".join(f'<li{f' class="pr{i + 1}"' if o.get("price") is not None else ""}><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
                            + (f'<span class="sig">{unit_price(o["price"], p.get("size"), rg)}</span>' if o.get("price") is not None and p.get("size") else "")
                            + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + '</div>'
                            f'<div style="display:flex;align-items:center;gap:10px">'
                            + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
-                           + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a></div></li>' for i, o in enumerate(offs))
+                           + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a>'
+                           f'<button type="button" class="xbasket xbs" data-id="{e(p["id"])}" data-store="{e(o["source"])}" aria-label="Add to basket at {e(o["source"])}">🛒 Add</button></div></li>' for i, o in enumerate(offs))
             summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>{"lowest of " + str(len(priced)) + " stores, at " if len(priced) > 1 else "at "}{e(priced[0]["source"])}</span></p>'
                        if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
             sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}{wait_html((p.get("wait") or {}).get(rg))}'

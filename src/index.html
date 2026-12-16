@@ -150,6 +150,12 @@ span.best { margin-inline-start: 6px; }
 .offers a small { font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .offers li.best a { border-color: var(--best); }
 .offers li.best a small { color: var(--best); font-weight: 700; }
+/* Emad 2026-12-16: price buttons framed by price rank: 1 dark green, 2 green, 3 light pink, 4 pink, 5 dark pink ("See price" buttons stay neutral) */
+.offers li.pr1 { --rk: #0B7A3E; } .offers li.pr2 { --rk: #34B864; } .offers li.pr3 { --rk: #F4A6C6; } .offers li.pr4 { --rk: #E8669B; } .offers li.pr5 { --rk: #A81F5A; }
+.offers li[class*="pr"] > a:only-child { border: 2px solid var(--rk); }
+.offers li[class*="pr"]:has(> div) { border: 2px solid var(--rk); border-radius: 12px; padding: 8px 12px; }
+.offers li.pr1 > a small, .offers li.pr1 .price { color: var(--best); font-weight: 700; }
+.offers li.pr2 > a small, .offers li.pr2 .price { color: #2E9E57; font-weight: 700; }
 .info { display: contents; }
 .cat-tag { color: var(--muted); font-size: 12px; }
 .grid.list { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -402,8 +408,9 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var ul = el('ul', 'offers');
     r.offers.forEach(function (o, i) {
       var li = el('li'); if (i === 0 && r.priced && o.price != null) li.className = 'best';
+      if (o.price != null) li.className += ' pr' + (i + 1); // Emad 2026-12-16: frame colour by price rank
       var go = el('a'); go.href = o.url || '#'; go.rel = 'sponsored noopener'; go.target = '_blank'; go.setAttribute('aria-label', (o.price != null ? T('Buy ') : T('See price of ')) + r.p.name + T(' at ') + o.source);
-      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.className === 'best' && r.offers.filter(function (x) { return x.price != null; }).length > 1 ? T(' · Cheapest') : '') : T('See price')));
+      go.appendChild(el('span', null, o.source)); go.appendChild(el('small', o.price != null ? null : 'np', o.price != null ? money(o.price) + (li.classList.contains('best') && r.offers.filter(function (x) { return x.price != null; }).length > 1 ? T(' · Cheapest') : '') : T('See price')));
       li.appendChild(go); ul.appendChild(li);
     });
     c.appendChild(ul);
