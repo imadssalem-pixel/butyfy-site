@@ -88,6 +88,8 @@
   // Same tie-break as the product cards (src/index.html STORE_RANK): equal prices -> the bigger store first.
   var STORE_RANK = ['Celixi', 'Amazon', 'Amazon.ae', 'Amazon.sa', 'Amazon.eg', 'eBay', 'Walmart', 'Walmart.ca', 'Target', 'Sephora', 'Ulta', 'Lookfantastic', 'Cult Beauty', 'Boots', 'Superdrug', 'Notino', 'Douglas', 'Flaconi', 'bol', 'noon', 'Jumia', 'Miswag', 'iHerb'];
   function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }
+  // Emad 2026-12-16: on equal prices, stores that pay us (Amazon tag, eBay Partner Network, Awin, Sovrn, Celixi) go first.
+  function earns(o) { return /awin1\.com|[?&]campid=|[?&]tag=butyfy|sovrn\.co|celixi\.com/i.test(o.url || '') ? 1 : 0; }
   function isAmazon(s) { return /^amazon/i.test(s || ''); }
   var DATA = null;
   function offers(p, d) {
@@ -105,7 +107,7 @@
     l.forEach(function (it) {
       var p = by[it.id]; if (!p) return;
       var os = offers(p, d), q = Math.max(1, it.q || 1);
-      var priced = os.filter(function (o) { return o.price != null; }).sort(function (a, b) { return a.price - b.price || storeRank(a.source) - storeRank(b.source); });
+      var priced = os.filter(function (o) { return o.price != null; }).sort(function (a, b) { return a.price - b.price || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); });
       var pick = (it.s && os.filter(function (o) { return o.source === it.s; })[0]) || priced[0] || os.filter(function (o) { return isAmazon(o.source); })[0] || os[0] || null;
       var r = { it: it, p: p, os: os, priced: priced, pick: pick, q: q };
       rows.push(r); count += q;

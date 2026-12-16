@@ -299,6 +299,8 @@ footer a { color: var(--muted); }
   var data = null, $ = function (id) { return document.getElementById(id); };
 var STORE_RANK = ['Celixi','Amazon','Amazon.ae','Amazon.sa','Amazon.eg','eBay','Walmart','Walmart.ca','Target','Sephora','Ulta','Lookfantastic','Cult Beauty','Boots','Superdrug','Notino','Douglas','Flaconi','bol','noon','Jumia','Miswag','iHerb'];
 function storeRank(s) { var i = STORE_RANK.indexOf(s); return i < 0 ? 99 : i; }
+// Emad 2026-12-16: on equal prices, stores that pay us (Amazon tag, eBay Partner Network, Awin, Sovrn, Celixi) go first.
+function earns(o) { return /awin1\.com|[?&]campid=|[?&]tag=butyfy|sovrn\.co|celixi\.com/i.test(o.url || '') ? 1 : 0; }
 // Price per unit: per oz in the US and Canada, per 100 ml / 100 g elsewhere (size.v is in ml or g).
 function unitPrice(price, size) {
   if (!price || !size || !size.v) return '';
@@ -414,7 +416,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
       // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
       // without a price follow in STORE_RANK order (bigger and earning stores first).
-      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
+      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
       var priced = offers.filter(function (x) { return x.price != null; });
       var low = priced.length ? priced[0].price : 0;
       var unit = (low && p.size) ? low / p.size.v : 0;
