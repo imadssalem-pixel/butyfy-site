@@ -109,6 +109,6 @@
 .bchip { opacity: .6; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 .bchip:hover, .bchip:focus-visible { opacity: 1; }
 .bchip small { font-size: 12px; font-weight: 500; color: var(--muted); }
-.bchip.pr1 { border: 2px solid #0B7A3E; } .bchip.pr2 { border: 2px solid #34B864; } .bchip.pr3 { border: 2px solid #F4A6C6; } .bchip.pr4 { border: 2px solid #E8669B; } .bchip.pr5 { border: 2px solid #A81F5A; }
+.bchip.pr1 { border: 1px solid #0B7A3E; } .bchip.pr2 { border: 1px solid #34B864; } .bchip.pr3 { border: 1px solid #F4A6C6; } .bchip.pr4 { border: 1px solid #E8669B; } .bchip.pr5 { border: 1px solid #A81F5A; }
 
 .xbasket.xbs { min-height: 40px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
