@@ -83,7 +83,7 @@ def record(item, publisher):
         c["was"] = round(float(item["msrp"]), 2)
     img = item.get("largeImage") or item.get("mediumImage")
     if img:
-        c["image"] = img  # 450px
+        c["image"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=450&odnWidth=450", img)  # card size
         c["image_large"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=1000&odnWidth=1000", img)
     return c
 
@@ -112,8 +112,9 @@ def discover(headers, data, publisher, budget, today):
     cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 14 * 86400))
     brands = sorted((b for b in count if seen.get(b, "") <= cutoff), key=lambda b: (seen.get(b, ""), -count[b]))
     calls = added = 0
+    stop_brands = time.time() + 60 * 15  # brand search gets at most 15 minutes
     for b in brands:
-        if calls >= budget:
+        if calls >= budget or time.time() > stop_brands:
             break
         calls += 1
         try:
@@ -173,6 +174,9 @@ def add_new(data):
     for p in new:
         b = p["brand"].lower(); pos[b] = pos.get(b, 0) + 1
         p["rank"] = min(best.get(b, 9999), 9000) + pos[b]
+    for p in new:  # card-size photo (the API's largeImage is 2000px)
+        if p.get("image"):
+            p["image"] = re.sub(r"odnHeight=\d+&odnWidth=\d+", "odnHeight=450&odnWidth=450", p["image"])
     data["products"].extend(new)
     return len(new)
 
@@ -181,8 +185,8 @@ def apply(data, cache):
     added = photos = 0
     for p in data["products"]:
         c = cache.get(p["id"])
-        if not c or "price" not in c:
-            continue  # keep the plain Walmart search link
+        if not c or "price" not in c or c.get("v") != 2:
+            continue  # keep the plain Walmart search link (v1 = cheapest-by-brand, not trusted)
         us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "Walmart"]
         o = {"source": "Walmart", "price": c["price"], "url": c["url"]}
         if c.get("was"):
@@ -235,11 +239,18 @@ def main():
     # Emad 2026-12-15: build real comparisons first: products that already have an eBay price go first.
     has_eb = lambda p: any(o.get("source") == "eBay" and o.get("price") is not None for o in p["offers"].get("US", []))
     ebay = json.load(open("data/ebay.json", encoding="utf-8")) if os.path.exists("data/ebay.json") else {}
-    todo = sorted(data["products"], key=lambda p: (p["id"] in cache, not (has_eb(p) or "price" in ebay.get(p["id"], {})), rank(p)))
+    todo = sorted(data["products"], key=lambda p: (cache.get(p["id"], {}).get("v") == 2, not (has_eb(p) or "price" in ebay.get(p["id"], {})), rank(p)))
     calls = fails = 0
+    # Time limit: a long run holds up every other site update (they queue behind it), and saving
+    # progress now and then means a cancelled run keeps what it found.
+    stop_at = time.time() + 60 * float(os.environ.get("WALMART_MAX_MINUTES", "45"))
     for p in todo:
         if calls >= limit:
             print(f"Stopped at {limit} searches (daily quota)"); break
+        if time.time() > stop_at:
+            print(f"Stopped after {os.environ.get('WALMART_MAX_MINUTES', '45')} minutes ({calls} searches); the next run continues"); break
+        if calls and calls % 300 == 0:
+            json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         calls += 1
         try:
             items = search(headers, f'{p["brand"]} {p["name"]}', publisher)
@@ -252,10 +263,14 @@ def main():
         good = [i for i in items if i.get("salePrice") and i.get("stock", "Available") == "Available"
                 and (norm(i.get("brandName")) == brand or norm(i.get("name")).startswith(brand))]
         if not good:
-            cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
+            cache[p["id"]] = {"none": today, "v": 2}  # no match: don't search it again before the others
             continue
-        best = min(good, key=lambda i: float(i["salePrice"]))
-        cache[p["id"]] = record(best, publisher)
+        from match import best as best_match
+        best = best_match(p["brand"], p["name"], good, lambda i: i.get("name"), lambda i: float(i["salePrice"]))
+        if best is None:
+            cache[p["id"]] = {"none": today, "v": 2}
+            continue
+        cache[p["id"]] = {**record(best, publisher), "v": 2, "title": (best.get("name") or "")[:120]}
         time.sleep(0.6)
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     a, ph = apply(data, cache); n = add_new(data); save()
