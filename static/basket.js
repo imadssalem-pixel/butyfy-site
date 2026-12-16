@@ -163,7 +163,9 @@
       if (isAmazon(key)) {
         var withAsin = rs.filter(function (r) { return asin(r.pick.url); });
         if (withAsin.length > 1) {
-          var u = 'https://' + (AMZ[RG] || AMZ.US) + '/gp/aws/cart/add.html?AssociateTag=' + TAG;
+          // amazon.com in every region: our tag (butyfy-20) is a US tag and earns abroad through Amazon Global Earning;
+          // on amazon.co.uk, .de etc. it would not be credited. Product links use amazon.com too.
+          var u = 'https://' + AMZ.US + '/gp/aws/cart/add.html?AssociateTag=' + TAG;
           withAsin.forEach(function (r, i) { u += '&ASIN.' + (i + 1) + '=' + asin(r.pick.url) + '&Quantity.' + (i + 1) + '=' + r.q; });
           h += '<a class="xbtn bamz" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-amz="1">' + esc(F(T.amzcart, { n: withAsin.length })) + '</a>';
         } else if (rs.length > 1) h += '<p class="bnote">' + esc(T.amzone) + '</p>';
