@@ -6,25 +6,25 @@
   var KEY = 'butyfy-basket', TAG = 'butyfy-20';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   var TX = {
-    en: { seep: 'See price', noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
+    en: { addshort: 'Add', inb: 'In basket', seep: 'See price', noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
       total: 'Total at the cheapest stores', save: 'You save {v} compared with the highest price we found for each product.',
       one: 'That is {v} less than buying everything at {s}.', noprice: '{n} more at Amazon or other stores that don’t share prices: you see the price there.',
       buy: 'Buy at {s}', see: 'See price at {s}', change: 'Store', remove: 'Remove', qty: 'Quantity', cheapest: 'Cheapest',
       amzcart: 'Add all {n} to one Amazon cart', amzone: 'Amazon opens one product at a time', empty: 'Your basket is empty. Tap “Add to basket” on any product, then come back here.',
       notsold: 'Not sold in your country yet', of: 'lowest of {n} stores', clear: 'Empty basket', tip: 'Tip: open each store, add the product to its cart and pay there. Prices can change; the store shows the final price.' },
-    fr: { seep: 'Voir le prix', noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
+    fr: { addshort: 'Ajouter', inb: 'Au panier', seep: 'Voir le prix', noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
       total: 'Total dans les magasins les moins chers', save: 'Vous économisez {v} par rapport au prix le plus élevé trouvé pour chaque produit.',
       one: 'C’est {v} de moins que de tout acheter chez {s}.', noprice: '{n} de plus chez Amazon ou d’autres magasins qui ne partagent pas leurs prix : vous verrez le prix sur leur site.',
       buy: 'Acheter chez {s}', see: 'Voir le prix chez {s}', change: 'Magasin', remove: 'Retirer', qty: 'Quantité', cheapest: 'Le moins cher',
       amzcart: 'Ajouter les {n} au même panier Amazon', amzone: 'Amazon s’ouvre produit par produit', empty: 'Votre panier est vide. Touchez « Ajouter au panier » sur un produit, puis revenez ici.',
       notsold: 'Pas encore vendu dans votre pays', of: 'le moins cher de {n} magasins', clear: 'Vider le panier', tip: 'Astuce : ouvrez chaque magasin, ajoutez le produit à son panier et payez sur place. Les prix peuvent changer ; le magasin affiche le prix final.' },
-    es: { seep: 'Ver precio', noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
+    es: { addshort: 'Añadir', inb: 'En la cesta', seep: 'Ver precio', noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
       total: 'Total en las tiendas más baratas', save: 'Ahorras {v} frente al precio más alto que encontramos para cada producto.',
       one: 'Son {v} menos que comprarlo todo en {s}.', noprice: '{n} más en Amazon u otras tiendas que no comparten precios: verás el precio en su web.',
       buy: 'Comprar en {s}', see: 'Ver precio en {s}', change: 'Tienda', remove: 'Quitar', qty: 'Cantidad', cheapest: 'Más barato',
       amzcart: 'Añadir los {n} a un solo carrito de Amazon', amzone: 'Amazon se abre producto a producto', empty: 'Tu cesta está vacía. Toca «Añadir a la cesta» en cualquier producto y vuelve aquí.',
       notsold: 'Aún no se vende en tu país', of: 'el más barato de {n} tiendas', clear: 'Vaciar la cesta', tip: 'Consejo: abre cada tienda, añade el producto a su carrito y paga allí. Los precios pueden cambiar; la tienda muestra el precio final.' },
-    de: { seep: 'Preis ansehen', noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
+    de: { addshort: 'Hinzufügen', inb: 'Im Warenkorb', seep: 'Preis ansehen', noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
       total: 'Summe bei den günstigsten Shops', save: 'Sie sparen {v} gegenüber dem höchsten Preis, den wir für jedes Produkt gefunden haben.',
       one: 'Das sind {v} weniger, als alles bei {s} zu kaufen.', noprice: '{n} weitere bei Amazon oder Shops, die keine Preise teilen: den Preis sehen Sie dort.',
       buy: 'Bei {s} kaufen', see: 'Preis bei {s} ansehen', change: 'Shop', remove: 'Entfernen', qty: 'Menge', cheapest: 'Günstigster',
@@ -42,8 +42,10 @@
 
   // Buttons on cards and product pages
   function paint(b) {
-    var on = has(b.getAttribute('data-id'));
-    var t = on ? T.added : '🛒 ' + T.add;
+    var st = b.getAttribute('data-store'), l = get(), i = find(l, b.getAttribute('data-id'));
+    // Store buttons (product page "Where to buy"): on when the basket holds this product at this store.
+    var on = st ? i !== -1 && l[i].s === st : i !== -1;
+    var t = st ? (on ? '✓ ' + T.inb : '🛒 ' + T.addshort) : on ? T.added : '🛒 ' + T.add;
     // Only touch the DOM when something changed: the grid's MutationObserver would loop otherwise.
     if (b.getAttribute('aria-pressed') !== (on ? 'true' : 'false')) b.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (b.textContent !== t) b.textContent = t;
@@ -51,8 +53,12 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.xbasket'); if (!b) return;
     ev.preventDefault(); ev.stopPropagation();
-    var id = b.getAttribute('data-id'), l = get(), i = find(l, id);
-    if (i === -1) { l.unshift({ id: id, q: 1 }); ga('add_to_cart', id); } else { l.splice(i, 1); ga('remove_from_cart', id); }
+    var id = b.getAttribute('data-id'), st = b.getAttribute('data-store'), l = get(), i = find(l, id);
+    if (st) {  // add (or move) the product to this store; tap again to take it out
+      if (i !== -1 && l[i].s === st) { l.splice(i, 1); ga('remove_from_cart', id); }
+      else if (i !== -1) l[i].s = st;
+      else { l.unshift({ id: id, q: 1, s: st }); ga('add_to_cart', id); }
+    } else if (i === -1) { l.unshift({ id: id, q: 1 }); ga('add_to_cart', id); } else { l.splice(i, 1); ga('remove_from_cart', id); }
     put(l);
     [].forEach.call(document.querySelectorAll('.xbasket[data-id="' + id + '"]'), paint);
   }, true);
