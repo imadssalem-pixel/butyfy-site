@@ -58,7 +58,7 @@ jobs:
         run: |
           # A queued run checks out an old commit: load the newest saved eBay results first, so this
           # run adds to them instead of overwriting them (that wiped 4,000 results on 2026-12-11).
-          if [ "$EBAY_MODE" = live ]; then git fetch -q origin main && git checkout origin/main -- data/ebay.json || true; fi
+          if [ "$EBAY_MODE" = live ]; then git fetch -q origin main && git checkout origin/main -- data/ebay.json data/ebay-suspect.json 2>/dev/null || git checkout origin/main -- data/ebay.json || true; fi
           python scripts/ebay_enrich.py
           if [ "$EBAY_MODE" = live ] && [ -f data/ebay.json ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -75,10 +75,11 @@ jobs:
         run: python scripts/awin_offers.py
       - name: Smart prices (price per unit, price history, fake-discount check, buy now or wait, seller trust)
         run: |
+          python scripts/price_sanity.py   # drop eBay prices far below every other store (Emad 2026-12-16)
           python scripts/smart_prices.py
           if [ "${{ github.event_name }}" != push ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/price-history.json && git commit -m "Price history [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push || true
+            git add data/price-history.json data/ebay-suspect.json && git commit -m "Price history [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push || true
           fi
       - name: Price-drop emails for "Notify me" alerts (Supabase + Resend, docs/price-alerts.md)
         if: github.event_name != 'push'
