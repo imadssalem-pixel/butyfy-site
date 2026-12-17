@@ -523,6 +523,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var has = {}; r.offers.forEach(function (x) { if (x.price != null) has[x.source] = 1; });
       return !!(has.Walmart && has.eBay);
     }
+    function wm(r) { return r.offers.some(function (x) { return x.source === 'Walmart' && x.price != null; }); }
     function tier(r) {
       var n = r.offers.filter(function (x) { return x.price != null; }).length, img = r.p.image || '';
       var pro = img && img.indexOf('ebayimg') === -1 ? 0 : 1;
@@ -531,8 +532,11 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var amz = (r.p.rank || 9999) <= 100 && r.offers.length > 0;
       // Emad 2026-12-16 (latest): first the best-100 sheet products ("Amazon direct links") that have real
       // Walmart AND eBay prices, then the rest of the best 100, then other Walmart + eBay products.
-      if (r.p.top) return both(r) ? -3 : -2;
-      if (both(r)) return -1;
+      // Emad 2026-12-17: Walmart first (more professional) until Target/Amazon prices arrive:
+      // inside each group, products with a real Walmart price come before eBay-only ones.
+      if (r.p.top) return both(r) ? -6 : wm(r) ? -5 : -4;
+      if (both(r)) return -3;
+      if (wm(r)) return -2;
       return (n >= 2 || amz ? 0 : n === 1 ? 2 : 4) + (amz ? 0 : pro);
     }
     rows.sort(function (a, b) {
@@ -560,10 +564,13 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       // Best-100 with Walmart + eBay prices, rest of the best 100, other Walmart + eBay products, the rest;
       // each group gets its own brand rounds so it stays ahead of the next.
       function grp(f) { return byRounds(list.filter(f)); }
+      // Emad 2026-12-17: Walmart-priced products before eBay-only ones inside each part.
       var queue = state.sort === 'pop' ? grp(function (r) { return r.p.top && both(r); })
-        .concat(grp(function (r) { return r.p.top && !both(r); }))
+        .concat(grp(function (r) { return r.p.top && !both(r) && wm(r); }))
+        .concat(grp(function (r) { return r.p.top && !wm(r); }))
         .concat(grp(function (r) { return !r.p.top && both(r); }))
-        .concat(grp(function (r) { return !r.p.top && !both(r); })) : byRounds(list);
+        .concat(grp(function (r) { return !r.p.top && !both(r) && wm(r); }))
+        .concat(grp(function (r) { return !r.p.top && !wm(r); })) : byRounds(list);
       // Emad rule: Celixi products go 3rd, 7th, 11th, 15th... (3 other brands between each).
       var cx = queue.filter(function (r) { return r.p.brand === 'Celixi'; });
       queue = queue.filter(function (r) { return r.p.brand !== 'Celixi'; });
