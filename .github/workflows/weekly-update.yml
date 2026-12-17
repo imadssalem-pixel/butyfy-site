@@ -84,7 +84,7 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://nzxqsdracoyvawwwfgdo.supabase.co' }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_FROM: ${{ vars.ALERT_FROM }}
@@ -98,8 +98,8 @@ jobs:
       - name: Extra pages (comparisons, price drops, coupons, price history, routine quiz, ingredient badges, saved list, seasonal pages)
         continue-on-error: true
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}            # public project URL (price alerts sign-in)
-          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}  # public "anon" key: safe in the page, the table is protected by row level security
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://nzxqsdracoyvawwwfgdo.supabase.co' }}            # public project URL (price alerts sign-in)
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_ogFfkSANkrYfh9rhH8a-9w_ztRNQCzY' }}  # public "anon" key: safe in the page, the table is protected by row level security
         run: python scripts/build_extras.py
       - name: Price list for the Butyfy Chrome extension (dist/ext/v1/prices.json)
         continue-on-error: true
