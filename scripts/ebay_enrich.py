@@ -89,7 +89,9 @@ def main():
     # Emad 2026-12-15: build real comparisons first, so products with a Walmart price come first.
     has_wm = lambda p: any(o.get("source") == "Walmart" and o.get("price") is not None for o in p["offers"].get("US", []))
     # Results from before the name check (no "v": 2) are re-checked first; they stay on the site meanwhile.
-    todo = sorted(data["products"], key=lambda p: (cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
+    # Emad 2026-12-16: eBay prices removed as far too cheap (scripts/price_sanity.py) are searched again first.
+    sus = json.load(open("data/ebay-suspect.json", encoding="utf-8")) if os.path.exists("data/ebay-suspect.json") else {}
+    todo = sorted(data["products"], key=lambda p: (p["id"] not in sus, cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     # Time limit: a long run holds up every other site update (they queue behind it), and saving
@@ -119,6 +121,9 @@ def main():
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
         from match import best as best_match  # same product, not just the same brand (2026-12-15)
+        others = [o["price"] for o in p["offers"].get("US", []) if o.get("source") != "eBay" and o.get("price")]
+        if others:  # skip listings far below the other stores (scam or a different/smaller product)
+            good = [i for i in good if float(i["price"]["value"]) >= 0.5 * min(others)]
         best = best_match(p["brand"], p["name"], good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}
