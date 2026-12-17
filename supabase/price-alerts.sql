@@ -35,3 +35,7 @@ begin
 end $$;
 drop trigger if exists price_alerts_limit on public.price_alerts;
 create trigger price_alerts_limit before insert on public.price_alerts for each row execute function public.price_alerts_limit();
+
+-- Needed when the project was made with "Grant API access to new tables automatically" off.
+grant select, insert, update, delete on public.price_alerts to authenticated;
+grant all on public.price_alerts to service_role;
