@@ -1,5 +1,5 @@
 {
-  "_about": "Shipping and seller type per store, used for the 'At your door' price and seller trust. free_from = order total for free standard shipping (0 = always free), fee = standard shipping below that (null = unknown, the site then says '+ shipping'). type: retailer = sells its own stock; marketplace = third-party sellers. Checked 2026-12-11; stores change these, so re-check now and then. Keys are REGION|Store.",
+  "_about": "Shipping and seller type per store, used for the 'At your door' price and seller trust. free_from = order total for free standard shipping (0 = always free), fee = standard shipping below that (null = unknown, the site then says '+ shipping'). type: retailer = sells its own stock; marketplace = third-party sellers. Checked 2026-12-11; stores change these, so re-check now and then. Keys are REGION|Store. Optional, only from the store's own published policy: days = usual standard delivery time like \"2-5\" (fast = 2 days or less), returns = number of days of free returns.",
   "US|Amazon": {"free_from": 35, "fee": null, "type": "marketplace", "note": "Free for Prime members"},
   "US|Walmart": {"free_from": 35, "fee": null, "type": "marketplace", "note": "Free for Walmart+ members"},
   "US|Target": {"free_from": 35, "fee": null, "type": "retailer", "note": "Free with a Target Circle Card"},

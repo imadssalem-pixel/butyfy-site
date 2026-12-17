@@ -165,6 +165,87 @@ def history_html(p):
                    f'<strong style="color:var(--best)">{e(bs.money(lo, rg))}</strong> on {e(lo_d)}. {verdict}</p>{chart_svg(pts, rg)}</section>')
     return "".join(out)
 
+# ---------- 2b. price box at the top of product pages (Emad 2026-12-16, idealo style) ----------
+SB_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SB_KEY = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+ALERTS_ON = bool(SB_URL and SB_KEY)  # price alerts switch on once the Supabase project exists (docs/price-alerts.md)
+RANGES = [("3M", 90), ("6M", 182), ("1Y", 365)]
+BAR = ["#0B7A3E", "#34B864", "#F4A6C6", "#E8669B", "#A81F5A"]  # same colours as the store price ranks
+
+def alert_btn(pid, rg, price, big=False):
+    if not ALERTS_ON:
+        return ""
+    return (f'<button type="button" class="xalert{" big" if big else ""}" data-id="{e(pid)}" data-rg="{rg}" data-price="{"" if price is None else price}">'
+            f'<span aria-hidden="true">🔔</span> <span>{"Set a price alert" if price is not None else "Tell me when there is a price"}</span></button>')
+
+def notify_btn(pid):
+    return (f'<button type="button" class="xnotify" data-id="{e(pid)}" aria-pressed="false"><span aria-hidden="true">🔔</span> <span>Notify me</span></button>'
+            if ALERTS_ON else "")
+
+def price_bar(pts):
+    """Where today's lowest price sits between the lowest and highest of the last 90 days (Emad's Low/Medium/High bar)."""
+    if len(pts) < 2:
+        return ""
+    cut = (date.fromisoformat(pts[-1][0]) - timedelta(days=90)).isoformat()
+    vals = [v for d, v in pts if d >= cut]
+    lo, hi, now = min(vals), max(vals), vals[-1]
+    if hi <= lo * 1.02:
+        return ""
+    pos = max(0.0, min(1.0, (now - lo) / (hi - lo)))
+    word, note = (("Low", "a low price") if pos < 0.34 else ("Usual", "a usual price") if pos < 0.67 else ("High", "a high price"))
+    segs = "".join(f'<i style="background:{c}"></i>' for c in BAR)
+    return (f'<div class="xbar" role="img" aria-label="Price today: {word.lower()} compared with the last 90 days">'
+            f'<p><strong>Price today: {word}</strong> <span>{note} compared with the last 90 days</span></p>'
+            f'<div class="xbar-track">{segs}<b style="left:{pos * 100:.0f}%"></b></div>'
+            '<div class="xbar-lbl"><span>Low</span><span>Usual</span><span>High</span></div></div>')
+
+def history_block(pid, rg, pts):
+    if len(pts) < 2:
+        return ""
+    last = date.fromisoformat(pts[-1][0])
+    tabs, svgs = [], []
+    for i, (lab, days) in enumerate(RANGES):
+        cut = (last - timedelta(days=days)).isoformat()
+        sel = [x for x in pts if x[0] >= cut]
+        if len(sel) < 2:
+            sel = pts[-2:]
+        tabs.append(f'<button type="button" data-r="{lab}" aria-pressed="{"true" if i == 0 else "false"}">{lab}</button>')
+        svgs.append(f'<div data-rv="{lab}"{"" if i == 0 else " hidden"}>{chart_svg(sel, rg)}</div>')
+    vals = [v for _, v in pts]
+    lo = min(vals); lo_d = [d for d, v in pts if v == lo][-1]
+    verdict = ("Today's price is the lowest we have seen." if vals[-1] <= lo
+               else f"Today it is {round((vals[-1] / lo - 1) * 100)}% above the lowest we have seen.")
+    return (f'<div class="xhist"><div class="xhist-h"><h2>Price history</h2><div class="xtabs" role="group" aria-label="Time range">{"".join(tabs)}</div></div>'
+            f'{"".join(svgs)}<p class="sub" style="font-size:13px;margin:0">Lowest since we started tracking on {e(pts[0][0])}: '
+            f'<strong style="color:var(--best)">{e(bs.money(lo, rg))}</strong> on {e(lo_d)}. {verdict}</p></div>')
+
+def top_html(p):
+    out = []
+    for rg in bs.REGIONS:
+        offs = (p.get("offers") or {}).get(rg) or []
+        if not offs:
+            continue
+        pr = priced(p, rg)
+        pts = series(p["id"], rg)
+        body = ""
+        if pr:
+            lo, hi = pr[0]["price"], max(o["price"] for o in pr)
+            body += (f'<p class="xlbl">Lowest price today</p><p class="xbig"><strong>{e(bs.money(lo, rg))}</strong> <span>at {e(pr[0]["source"])}</span></p>')
+            pct = round((hi - lo) / hi * 100) if hi else 0
+            if len(pr) > 1 and pct >= 1:
+                body += (f'<p class="xsave">You save {e(bs.money(hi - lo, rg))} (&minus;{pct}%) '
+                         f'<span>compared with the most expensive of {len(pr)} stores</span></p>')
+            body += price_bar(pts)
+        else:
+            body += f'<p class="xlbl">Compare today&rsquo;s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</p>'
+        body += alert_btn(p["id"], rg, pr[0]["price"] if pr else None, big=True)
+        if ALERTS_ON:
+            body += '<p class="xnote">Free. We email you when the price drops. Stop anytime.</p>'
+        body += history_block(p["id"], rg, pts)
+        if pr or ALERTS_ON or len(pts) >= 2:
+            out.append(f'<section class="card xhero" data-hregion="{rg}">{body}</section>')
+    return "".join(out)
+
 def drop_of(pid, rg):
     """(drop %, now, before) when the latest lowest price is 5%+ under the highest of the 30 days before it."""
     pts = series(pid, rg)
@@ -538,6 +619,29 @@ def build_basket():
         open(fp, "w", encoding="utf-8").write(h)
 
 # ---------- 6. seasonal pages ----------
+def build_alerts():
+    """Price alerts (2026-12-16): fill the Supabase settings into alerts.js and make /alerts.html ("My alerts").
+    Off until SUPABASE_URL and SUPABASE_ANON_KEY are set (docs/price-alerts.md)."""
+    if not ALERTS_ON:
+        if os.path.exists("dist/alerts.js"):
+            os.remove("dist/alerts.js")
+        return
+    js = open("static/alerts.js", encoding="utf-8").read().replace("__SB_URL__", SB_URL).replace("__SB_KEY__", SB_KEY)
+    open("dist/alerts.js", "w", encoding="utf-8").write(js)
+    VER["alerts.js"] = _hl.md5(js.encode()).hexdigest()[:8]
+    body = ('<h1 class="display" style="font-size:clamp(28px,4vw,44px)">My price alerts</h1>'
+            '<p class="sub">We email you when a product you follow gets cheaper. Tap a bell to stop an alert.</p>'
+            '<p class="sub" id="xwho" style="font-weight:700;color:var(--ink)"></p>'
+            '<form id="xnewpass" class="card" hidden style="display:grid;gap:8px;max-width:380px"><strong>Choose a new password</strong>'
+            '<input type="password" minlength="6" autocomplete="new-password" placeholder="New password (6+ characters)" style="min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:inherit">'
+            '<button type="submit" class="xalert">Save password</button></form>'
+            '<ul id="xlist" class="xalist"></ul><p id="xnone" class="sub" hidden>No alerts yet. Tap &ldquo;Notify me&rdquo; on any product.</p>'
+            '<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="xlogin" class="xalert" hidden>Log in</button>'
+            '<button type="button" id="xlogout" class="xalert" hidden>Log out</button></p>'
+            '<p class="sub" style="font-size:13px">Your email is used only for price alerts. Delete your alerts here anytime; to delete your account, '
+            'email us from the address you signed up with. <a href="/privacy.html#alerts">Privacy</a></p>')
+    page("/alerts.html", "My price alerts | Butyfy", "Your Butyfy price drop alerts.", body, index=False)
+
 def under(p, cap):
     return any(v[0] <= cap for rg, v in price_map(p).items())
 
@@ -611,14 +715,11 @@ def enhance_products():
         h = open(fp, encoding="utf-8").read()
         h1 = h.find("</h1>")
         if h1 > 0:
-            h = h[:h1 + 5] + f'\n<div class="xrow">{heart(p["id"])}{basket_btn(p["id"])}</div>\n{badges_html(p)}' + h[h1 + 5:]
-        hist = history_html(p)
-        rs = h.find('<div id="regions"')
-        if hist and rs > 0:
-            end = close_div(h, rs)
-            if end > 0:
-                h = h[:end] + f'\n<div id="xhistory" style="display:grid;gap:16px;margin-top:16px">{hist}</div>' + h[end:]
-                n += 1
+            h = h[:h1 + 5] + f'\n<div class="xrow">{heart(p["id"])}{notify_btn(p["id"])}{basket_btn(p["id"])}</div>\n{badges_html(p)}' + h[h1 + 5:]
+        top = top_html(p)
+        if top and '<div id="xtop"></div>' in h:
+            h = h.replace('<div id="xtop"></div>', f'<div id="xtop">{top}</div>', 1)
+            n += 1
         open(fp, "w", encoding="utf-8").write(h)
     return n
 
@@ -898,7 +999,8 @@ def links_everywhere():
                 labels = [t for _, t in STRIP["en"]] if lang not in STRIP or lang == "en" else STRIP[lang]
                 strip = '<nav class="xstrip" aria-label="Shortcuts">' + "".join(f'<a href="{bs.lpath(lang, u) if u == "/coupons.html" and lang in bs.I18N else u}">{e(t)}</a>' for (u, _), t in zip(STRIP["en"], labels)) + "</nav>"
                 h = h.replace('<div id="grid"', strip + '<div id="grid"', 1)
-            h = h.replace("</body>", f'<script src="/extras.js?v={VER["extras.js"]}" defer></script>\n<script src="/basket.js?v={VER["basket.js"]}" defer></script>\n</body>', 1)
+            h = h.replace("</body>", f'<script src="/extras.js?v={VER["extras.js"]}" defer></script>\n<script src="/basket.js?v={VER["basket.js"]}" defer></script>\n'
+                          + (f'<script src="/alerts.js?v={VER["alerts.js"]}" defer></script>\n' if "alerts.js" in VER else "") + '</body>', 1)
             open(fp, "w", encoding="utf-8").write(h)
 
 def skimlinks(paths):
@@ -938,12 +1040,13 @@ def main():
     build_basket()
     build_seasonal()
     nh = enhance_products()
+    build_alerts()
     nc = build_coupons()
     npc = coupons_on_products()
     skimlinks(list(NEW_URLS) + [SITE + "/saved.html"])
     links_everywhere()
     sitemap()
-    print(f"Extras: {len(pairs)} comparison pages, {nd} price drops, {nh} price-history charts, "
+    print(f"Extras: {len(pairs)} comparison pages, {nd} price drops, {nh} product price boxes, "
           f"{sum(1 for p in PRODS if any(badges(p)))} products with ingredient badges, quiz, saved list, 3 seasonal pages")
     print(f"Coupons: {nc[0]} codes/offers from {nc[1]} stores, {nc[2]} real discounts, {nc[3]} Walmart Rollback/Clearance, "
           f"codes on {npc} product pages" + ("" if nc[0] >= MIN_INDEX else " (page not indexed yet: too few codes)"))
