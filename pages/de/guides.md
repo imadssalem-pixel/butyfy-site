@@ -3,6 +3,7 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-dry-shampoos.html"><small>Haare</small><strong>Die besten Trockenshampoos</strong><span>Günstig, sanft und Luxus</span></a>
 <a class="guide" href="guide-the-ordinary-beginners.html"><small>Marken-Guide</small><strong>The Ordinary für Einsteiger</strong><span>Welche Seren zuerst</span></a>
 <a class="guide" href="guide-cerave-vs-cetaphil.html"><small>Vergleich</small><strong>CeraVe oder Cetaphil?</strong><span>Welche sanfte Marke zu deiner Haut passt</span></a>
 <a class="guide" href="guide-lip-balms.html"><small>Lippen</small><strong>Die besten Lippenpflegen</strong><span>Nachtmasken und Balsame</span></a>
