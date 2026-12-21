@@ -17,12 +17,20 @@
   {
    "slug": "tip-moisturizer-damp-skin",
    "title": "Lock in moisture in 60 seconds"
+  },
+  {
+   "slug": "tip-hydrate-in-winter",
+   "title": "Winter-proof your skin"
   }
  ],
  "guide-hyaluronic-acid-serums": [
   {
    "slug": "tip-hyaluronic-damp-skin",
    "title": "Make hyaluronic acid actually hydrate"
+  },
+  {
+   "slug": "tip-eye-cream-ring-finger",
+   "title": "Apply eye cream the gentle way"
   }
  ],
  "guide-face-sunscreens": [
@@ -33,6 +41,10 @@
   {
    "slug": "tip-sunscreen-under-makeup",
    "title": "Sunscreen under makeup, no pilling"
+  },
+  {
+   "slug": "tip-sunscreen-expiry",
+   "title": "Is your sunscreen still good?"
   }
  ],
  "guide-micellar-water": [
@@ -63,6 +75,10 @@
   {
    "slug": "tip-perfume-where-to-spray",
    "title": "Where to spray perfume"
+  },
+  {
+   "slug": "tip-perfume-layering",
+   "title": "Layer scents like a pro"
   }
  ],
  "guide-drugstore-foundations": [
@@ -87,6 +103,10 @@
   {
    "slug": "tip-air-dry-no-frizz",
    "title": "Air-dry your hair without frizz"
+  },
+  {
+   "slug": "tip-curls-humidity",
+   "title": "Keep curls defined in humidity"
   }
  ],
  "guide-damaged-hair": [
@@ -97,6 +117,10 @@
   {
    "slug": "tip-dry-shampoo",
    "title": "Dry shampoo that actually works"
+  },
+  {
+   "slug": "tip-cold-rinse-shine",
+   "title": "A cool rinse for shinier hair"
   }
  ],
  "guide-body-lotions-dry-skin": [
@@ -107,6 +131,10 @@
   {
    "slug": "tip-rough-elbows",
    "title": "Smooth rough elbows and knees"
+  },
+  {
+   "slug": "tip-body-lotion-dry-patches",
+   "title": "Fix dry patches on knees and shins"
   }
  ],
  "guide-drugstore-mascaras": [
@@ -163,6 +191,10 @@
   {
    "slug": "tip-spot-treatment",
    "title": "Use spot treatment the smart way"
+  },
+  {
+   "slug": "tip-pillowcase-skin",
+   "title": "Change your pillowcase for clearer skin"
   }
  ],
  "guide-hair-oils": [
@@ -175,6 +207,10 @@
   {
    "slug": "tip-deodorant-night",
    "title": "Why to put antiperspirant on at night"
+  },
+  {
+   "slug": "tip-deodorant-switch",
+   "title": "Switching to natural deodorant"
   }
  ],
  "guide-sunscreen-hot-weather": [
@@ -187,6 +223,10 @@
   {
    "slug": "tip-perfume-storage",
    "title": "Store perfume so it lasts years"
+  },
+  {
+   "slug": "tip-oud-how-much",
+   "title": "How much oud to wear"
   }
  ],
  "guide-cerave-vs-cetaphil": [
@@ -215,6 +255,28 @@
   {
    "slug": "tip-moisturizer-skin-type",
    "title": "Pick a moisturizer for your skin type"
+  },
+  {
+   "slug": "tip-cleanser-vs-cream",
+   "title": "Foaming or cream cleanser?"
+  }
+ ],
+ "guide-setting-sprays-powders": [
+  {
+   "slug": "tip-setting-spray-x",
+   "title": "Make makeup last all day"
+  }
+ ],
+ "guide-the-ordinary-beginners": [
+  {
+   "slug": "tip-ordinary-first-routine",
+   "title": "A first routine with The Ordinary"
+  }
+ ],
+ "guide-dry-shampoos": [
+  {
+   "slug": "tip-dry-shampoo-volume",
+   "title": "Dry shampoo for instant volume"
   }
  ]
 }

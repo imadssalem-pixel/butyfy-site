@@ -614,5 +614,215 @@
    "Use a thicker cream on rough spots",
    "Give it 2 weeks of daily care"
   ]
+ },
+ {
+  "slug": "tip-setting-spray-x",
+  "guide": "guide-setting-sprays-powders",
+  "art": "face",
+  "color": "#7A2E8E",
+  "tag": "Makeup trick",
+  "title": "Make makeup last all day",
+  "steps": [
+   "Prime only where you get oily",
+   "Thin layers of foundation",
+   "Press powder on T-zone only",
+   "Mist setting spray in an X and a T",
+   "Let it dry, don't touch your face"
+  ]
+ },
+ {
+  "slug": "tip-ordinary-first-routine",
+  "guide": "guide-the-ordinary-beginners",
+  "art": "drop",
+  "color": "#1F1B2E",
+  "tag": "Skincare tip",
+  "title": "A first routine with The Ordinary",
+  "steps": [
+   "Gentle cleanser",
+   "Hyaluronic acid on damp skin",
+   "Niacinamide for oil and pores",
+   "Natural Moisturizing Factors cream",
+   "Sunscreen every morning"
+  ]
+ },
+ {
+  "slug": "tip-dry-shampoo-volume",
+  "guide": "guide-dry-shampoos",
+  "art": "hair",
+  "color": "#C42563",
+  "tag": "Hair trick",
+  "title": "Dry shampoo for instant volume",
+  "steps": [
+   "Flip your head upside down",
+   "Spray roots in short bursts",
+   "Wait 2 minutes",
+   "Massage with fingertips",
+   "Flip back and tousle"
+  ]
+ },
+ {
+  "slug": "tip-pillowcase-skin",
+  "guide": "guide-acne-treatments",
+  "art": "face",
+  "color": "#0F6E5C",
+  "tag": "Skin trick",
+  "title": "Change your pillowcase for clearer skin",
+  "steps": [
+   "Swap it every 2–3 days",
+   "Silk or satin is gentler",
+   "Wash with fragrance-free detergent",
+   "Tie hair back at night",
+   "Clean your phone screen too"
+  ]
+ },
+ {
+  "slug": "tip-cold-rinse-shine",
+  "guide": "guide-damaged-hair",
+  "art": "hair",
+  "color": "#D9822B",
+  "tag": "Hair tip",
+  "title": "A cool rinse for shinier hair",
+  "steps": [
+   "Shampoo and condition as usual",
+   "Finish with cool water for 30 sec",
+   "It smooths the hair surface",
+   "Squeeze, don't rub, with a towel",
+   "Use a microfiber towel if you can"
+  ]
+ },
+ {
+  "slug": "tip-hydrate-in-winter",
+  "guide": "guide-drugstore-moisturizers",
+  "art": "drop",
+  "color": "#1F1B2E",
+  "tag": "Winter tip",
+  "title": "Winter-proof your skin",
+  "steps": [
+   "Switch to a cream cleanser",
+   "Use a richer moisturizer at night",
+   "Lukewarm showers, not hot",
+   "Run a humidifier while you sleep",
+   "Still wear sunscreen"
+  ]
+ },
+ {
+  "slug": "tip-perfume-layering",
+  "guide": "guide-best-selling-perfumes",
+  "art": "perfume",
+  "color": "#C42563",
+  "tag": "Fragrance trick",
+  "title": "Layer scents like a pro",
+  "steps": [
+   "Start with unscented lotion",
+   "Apply the heavier scent first",
+   "Add a lighter scent on top",
+   "Pair woods with florals or citrus",
+   "Test on a card before skin"
+  ]
+ },
+ {
+  "slug": "tip-oud-how-much",
+  "guide": "guide-arabic-perfumes",
+  "art": "perfume",
+  "color": "#7A2E8E",
+  "tag": "Fragrance tip",
+  "title": "How much oud to wear",
+  "steps": [
+   "Oud is strong: start with 1 spray",
+   "Chest or neck, not your face",
+   "Oils: one dab on each wrist",
+   "Indoors needs less than outdoors",
+   "Wait 30 min before adding more"
+  ]
+ },
+ {
+  "slug": "tip-sunscreen-expiry",
+  "guide": "guide-face-sunscreens",
+  "art": "sun",
+  "color": "#D9822B",
+  "tag": "Sun tip",
+  "title": "Is your sunscreen still good?",
+  "steps": [
+   "Check the expiry date",
+   "Most last about 12 months open",
+   "Separated or grainy? Throw it out",
+   "Don't keep it in a hot car",
+   "Mark the opening date on the tube"
+  ]
+ },
+ {
+  "slug": "tip-eye-cream-ring-finger",
+  "guide": "guide-hyaluronic-acid-serums",
+  "art": "eye",
+  "color": "#0F6E5C",
+  "tag": "Skincare trick",
+  "title": "Apply eye cream the gentle way",
+  "steps": [
+   "Use a rice-grain amount",
+   "Dot along the orbital bone",
+   "Tap with your ring finger",
+   "Never drag the skin",
+   "Morning and night"
+  ]
+ },
+ {
+  "slug": "tip-body-lotion-dry-patches",
+  "guide": "guide-body-lotions-dry-skin",
+  "art": "drop",
+  "color": "#C42563",
+  "tag": "Body tip",
+  "title": "Fix dry patches on knees and shins",
+  "steps": [
+   "Exfoliate gently twice a week",
+   "Apply lotion on damp skin",
+   "Use urea or lactic acid lotion",
+   "Add an ointment on rough spots",
+   "Wear soft fabrics"
+  ]
+ },
+ {
+  "slug": "tip-curls-humidity",
+  "guide": "guide-frizzy-hair-humidity",
+  "art": "hair",
+  "color": "#1F1B2E",
+  "tag": "Hair trick",
+  "title": "Keep curls defined in humidity",
+  "steps": [
+   "Apply styler on soaking wet hair",
+   "Scrunch, don't rake",
+   "Use a gel with hold",
+   "Diffuse or air dry, hands off",
+   "Scrunch out the crunch when dry"
+  ]
+ },
+ {
+  "slug": "tip-deodorant-switch",
+  "guide": "guide-deodorants",
+  "art": "drop",
+  "color": "#0F6E5C",
+  "tag": "Body tip",
+  "title": "Switching to natural deodorant",
+  "steps": [
+   "Expect 1–2 weeks to adjust",
+   "Wash underarms with a gentle soap",
+   "Apply to fully dry skin",
+   "Reapply after workouts",
+   "Baking soda stings? Pick a soda-free one"
+  ]
+ },
+ {
+  "slug": "tip-cleanser-vs-cream",
+  "guide": "guide-cerave-vs-la-roche-posay",
+  "art": "face",
+  "color": "#D9822B",
+  "tag": "Skincare tip",
+  "title": "Foaming or cream cleanser?",
+  "steps": [
+   "Oily or acne-prone: foaming",
+   "Dry or sensitive: cream or lotion",
+   "Combination: gel cleanser",
+   "Skin tight after? Too strong",
+   "Same rule for morning and night"
+  ]
  }
 ]
