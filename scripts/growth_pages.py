@@ -59,6 +59,8 @@ VIRAL = [
 def store_prices(p):
     best = {}
     for o in (p.get("offers") or {}).get(RG, []):
+        if (o.get("trust") or {}).get("check"):
+            continue  # seller or price flagged by smart_prices.py
         if o.get("price") is not None and o["price"] > 0:
             s = o["source"]
             best[s] = min(o["price"], best.get(s, 1e9))
@@ -217,10 +219,10 @@ def posts(x, rows, picks, idx):
     bs, out = x.bs, []
     tags = {"skin": "#skincare", "makeup": "#makeup", "hair": "#haircare", "frag": "#perfume", "body": "#bodycare"}
     seen = set()
-    for r in sorted(rows, key=lambda r: (0 if r["p"].get("rank") else 1, -r["save"])):
+    for r in sorted(rows, key=lambda r: (0 if r["p"].get("image") else 1, 0 if r["p"].get("rank") else 1, -r["save"])):
         p = r["p"]
-        if p["brand"].lower() in seen or not x.english(p) or r["pct"] < 15:
-            continue
+        if p["brand"].lower() in seen or not x.english(p) or r["pct"] < 15 or r["hi"] > 120 or re.search(r"\bpack\b|\bset of\b|\blot\b|\bbundle\b|\d+\s*-?\s*(ct|count)\b", p["name"], re.I):
+            continue  # multi-packs and bundles: stores often sell different counts under one name
         seen.add(p["brand"].lower())
         name = bs.sizes(p["name"])
         name = name if len(name) <= 70 else name[:67].rsplit(" ", 1)[0] + "…"
@@ -228,7 +230,7 @@ def posts(x, rows, picks, idx):
         out.append({"kind": "gap", "text": f'Same product, different price today:\n{p["brand"]} {name}\n{usd(r["lo"])} at {r["cheap"]}{note} vs {usd(r["hi"])} at {r["dear"]}\n'
                     f'{tags.get(p.get("cat"), "#beauty")} #beautydeals',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices', "desc": "Today's prices at every store, side by side.",
-                    "image": p.get("image") or ""})
+                    "image": p.get("image") or "", "brand": p["brand"], "name": name, "stores": r["stores"]})
         if len(out) >= 40:
             break
     for p, label, why in picks:
@@ -239,7 +241,8 @@ def posts(x, rows, picks, idx):
         name = name if len(name) <= 80 else name[:77].rsplit(" ", 1)[0] + "…"
         note = " (check the seller rating)" if pm[1] == "eBay" else ""
         out.append({"kind": "viral", "text": f'Viral pick: {name}\n{why}\nCheapest today: {usd(pm[0])} at {pm[1]}{note}\n#TikTokMadeMeBuyIt #beauty',
-                    "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f"{label}: cheapest price today", "desc": why, "image": p.get("image") or ""})
+                    "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f"{label}: cheapest price today", "desc": why, "image": p.get("image") or "",
+                    "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
     if idx:
         out.insert(0, {"kind": "index", "text": f'We compared {idx["n"]:,} beauty products across US stores today.\nMedian price gap for the exact same product: {pct(idx["med"])}.\n'
                        f'{pct(idx["big"])} are 20%+ cheaper at one store. #beauty #skincare #data',
