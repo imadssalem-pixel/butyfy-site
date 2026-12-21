@@ -42,7 +42,7 @@ e = html.escape
 def pin_img(slug, title):
     """Pinterest-size image at the end of an English guide, so the guide can be saved to Pinterest."""
     if not os.path.exists(f"static/pin-{slug}.jpg"):
-        return ""
+        return tip_imgs(slug)  # newer guides have no guide pin yet, but their tip pins must still show
     return (f'<figure style="margin:32px 0;text-align:center"><img src="/pin-{slug}.jpg" alt="{e(title)} - Butyfy" '
             f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>') + tip_imgs(slug)
 
