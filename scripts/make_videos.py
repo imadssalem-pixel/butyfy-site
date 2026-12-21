@@ -243,6 +243,11 @@ def main():
             print(f"  video {n} failed: {ex}")
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page(made))
     print(f"Videos: {len(made)} made in {OUT}/ (download page /videos/)")
+    # Copy of today's files + captions in the log, so the daily "send me links" task can read them (Emad 2026-12-21)
+    print("=====VIDEOS-BEGIN=====")
+    print(json.dumps([{"file": f"https://butyfy.com/videos/{n}", "cover": f"https://butyfy.com/videos/{n.replace('.mp4', '-cover.jpg')}",
+                       "brand": it["brand"], "caption": caption(it)} for n, it in made], ensure_ascii=False))
+    print("=====VIDEOS-END=====")
 
 if __name__ == "__main__":
     main()
