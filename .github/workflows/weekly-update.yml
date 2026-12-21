@@ -113,6 +113,9 @@ jobs:
           python scripts/make_catalog.py || true   # Pinterest product catalog feed: dist/catalog/pinterest.csv
           # Copy of the scheduled-pins CSV in the log, so the daily task can read it for Pinterest's CSV import
           echo "=====PINS-CSV-BEGIN====="; cat dist/pins/upcoming.csv || true; echo "=====PINS-CSV-END====="
+      - name: Daily short videos for TikTok / YouTube Shorts (dist/videos/, download page butyfy.com/videos/)
+        continue-on-error: true
+        run: python scripts/make_videos.py
       - name: Daily Bluesky posts from real prices (scripts/bluesky_post.py, needs BLUESKY_HANDLE + BLUESKY_APP_PASSWORD secrets)
         if: github.event_name == 'schedule'
         continue-on-error: true
