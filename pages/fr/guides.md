@@ -3,6 +3,7 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-setting-sprays-powders.html"><small>Maquillage</small><strong>Sprays et poudres fixateurs</strong><span>Petits prix ou haut de gamme</span></a>
 <a class="guide" href="guide-dry-shampoos.html"><small>Cheveux</small><strong>Meilleurs shampooings secs</strong><span>Petits prix, sensibles, haut de gamme</span></a>
 <a class="guide" href="guide-the-ordinary-beginners.html"><small>Guide marque</small><strong>The Ordinary pour débutants</strong><span>Quels sérums acheter en premier</span></a>
 <a class="guide" href="guide-cerave-vs-cetaphil.html"><small>Comparatif</small><strong>CeraVe ou Cetaphil ?</strong><span>Quelle marque douce pour votre peau</span></a>
