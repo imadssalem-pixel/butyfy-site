@@ -7,9 +7,9 @@ and writes:
   dist/videos/index.html    private download page (noindex, not in the sitemap) with a caption to copy for each video
 
 1080x1920, 30 fps, about 12 seconds, silent audio track: add a trending sound inside TikTok / YouTube when uploading
-(that helps reach more than a fixed music bed, and avoids music licensing). Needs ffmpeg (preinstalled on GitHub runners).
+(that helps reach more than a fixed music bed, and avoids music licensing). Needs ffmpeg (system ffmpeg, or pip package imageio-ffmpeg).
 """
-import html, json, os, subprocess, sys, urllib.request
+import html, json, os, shutil, subprocess, sys, urllib.request
 from datetime import date
 from io import BytesIO
 
@@ -22,6 +22,14 @@ W, H, FPS = 1080, 1920, 30
 PINK, INK, CREAM, GREEN, MUTED = "#C42563", "#1F1A17", "#F7EFE8", "#1E8E4E", "#7A6E66"
 OUT = "dist/videos"
 MAX_RATIO = 2.5
+
+def ffmpeg_exe():
+    """System ffmpeg, else the static build from the imageio-ffmpeg pip package (GitHub's ubuntu-latest has no ffmpeg)."""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
 
 def ease(t):
     t = max(0.0, min(1.0, t))
@@ -190,7 +198,7 @@ class Video:
 
     def render(self, path):
         n = int(self.scenes * FPS)
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        cmd = [ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", path]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
