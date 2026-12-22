@@ -22,6 +22,8 @@ jobs:
       # "Butyfy – Amazon direct links (top 100)" sheet, File > Share > Publish to web > CSV. Set the repo
       # variable AMAZON_SHEET_CSV_URL to that link (no secret needed: it only holds product links).
       AMAZON_SHEET_CSV_URL: ${{ vars.AMAZON_SHEET_CSV_URL }}
+      # "Butyfy – USA prices from Target, Ulta, Amazon" sheet (tab Prices), Publish to web > CSV.
+      USA_PRICES_CSV_URL: ${{ vars.USA_PRICES_CSV_URL }}
       SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL || vars.SHEET_CSV_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLo9VtYK_3YP7c70bwqcWnwesg7Oqi5Ufd1eWvqpBN0wpYw9k28JqniNuYSRhfy_RZfMsKb7G_DFE7/pub?gid=0&single=true&output=csv' }}
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +34,9 @@ jobs:
         run: |
           python scripts/amazon_asins.py || true   # direct Amazon links Emad pasted in the "Amazon direct links" sheet
           python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv
-          if [ -n "$SHEET_CSV_URL" ]; then python scripts/update_listings.py data/listings.csv data/link-overrides.csv "$SHEET_CSV_URL"; else python scripts/update_listings.py data/listings.csv data/link-overrides.csv; fi
+          python scripts/usa_sheet.py || true   # Target/Ulta prices + Amazon links Emad types in the "USA prices" sheet
+          EXTRA=""; [ -s data/usa-sheet-rows.csv ] && EXTRA=data/usa-sheet-rows.csv
+          if [ -n "$SHEET_CSV_URL" ]; then python scripts/update_listings.py data/listings.csv data/link-overrides.csv "$SHEET_CSV_URL" $EXTRA; else python scripts/update_listings.py data/listings.csv data/link-overrides.csv $EXTRA; fi
       - name: Add Walmart prices and photos (walmart.io Affiliate API)
         env:
           WALMART_CONSUMER_ID: ${{ secrets.WALMART_CONSUMER_ID || 'd654da9d-4a4d-4e9c-9877-3d144eb4cb9c' }}   # walmart.io app "Butyfy" (not secret)

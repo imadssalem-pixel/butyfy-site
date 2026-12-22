@@ -29,6 +29,8 @@ def merged_rows(sources):
             if not (row.get("price") or "").strip() and not (row.get("url") or "").strip():
                 continue
             key = ((row.get("id") or "").strip(), (row.get("country") or "").strip().upper(), (row.get("source") or "").strip().lower())
+            if (row.get("url") or "").strip().upper() == "NO":
+                rows.pop(key, None); continue  # Emad typed NO: that store doesn't sell this product
             old = rows.get(key)
             if old and not (row.get("url") or "").strip():
                 row = {**row, "url": old.get("url", "")}  # price typed without a link: keep the store link
