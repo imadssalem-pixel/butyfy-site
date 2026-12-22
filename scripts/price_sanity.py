@@ -1,4 +1,4 @@
-"""Drop eBay prices that are far below every other store's price for the same product.
+"""Drop eBay prices that are far below Walmart (or every other store)'s price for the same product.
 
 Emad 2026-12-16: "When the prices are hugely different like this on eBay, it means it's a scam
 (or not the same product): remove eBay from that product's comparison." An eBay price below
@@ -8,7 +8,9 @@ Runs after every store step, before smart_prices.py.
 """
 import json, os
 
-RATIO = float(os.environ.get("EBAY_MIN_RATIO", "0.5"))
+# Emad 2026-12-22: Walmart (then Amazon) is the reference price. An eBay price more than 30% below it (or below the
+# cheapest other store when Walmart has no price) is not shown.
+RATIO = float(os.environ.get("EBAY_MIN_RATIO", "0.7"))
 
 
 def main():
@@ -20,9 +22,11 @@ def main():
             others = [o["price"] for o in offers if o.get("source") != "eBay" and o.get("price")]
             if not eb or not others:
                 continue
-            if eb[0]["price"] < RATIO * min(others):
+            wm = [o["price"] for src in ("Walmart", "Amazon") for o in offers if o.get("source") == src and o.get("price")]
+            ref = wm[0] if wm else min(others)
+            if eb[0]["price"] < RATIO * ref:
                 p["offers"][rg] = [o for o in offers if o.get("source") != "eBay"]
-                suspect[p["id"]] = {"ebay": eb[0]["price"], "others_min": min(others)}
+                suspect[p["id"]] = {"ebay": eb[0]["price"], "ref": ref}
                 if "ebayimg" in (p.get("image") or ""):
                     p["image"] = None; p.pop("image_large", None)  # the photo came from that listing
     json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

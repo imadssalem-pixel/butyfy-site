@@ -12,6 +12,9 @@ import re, base64, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://api.ebay.com"
 
+BAD_WORDS = ("used", "open box", "tester", "sample", "mini", "travel", "lot of", "empty", "pre-owned", "damaged", "no box", "bundle", "set of", "pack of")
+
+
 def token(cid, secret):
     req = urllib.request.Request(f"{API}/identity/v1/oauth2/token",
         data=urllib.parse.urlencode({"grant_type": "client_credentials",
@@ -121,10 +124,17 @@ def main():
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
         from match import best as best_match  # same product, not just the same brand (2026-12-15)
-        others = [o["price"] for o in p["offers"].get("US", []) if o.get("source") != "eBay" and o.get("price")]
-        if others:  # skip listings far below the other stores (scam or a different/smaller product)
-            good = [i for i in good if float(i["price"]["value"]) >= 0.5 * min(others)]
-        best = best_match(p["brand"], p["name"], good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
+        us = p["offers"].get("US", [])
+        others = [o["price"] for o in us if o.get("source") != "eBay" and o.get("price")]
+        wm = [o["price"] for src in ("Walmart", "Amazon") for o in us if o.get("source") == src and o.get("price")]
+        if others:  # Emad 2026-12-22: skip listings >30% below Walmart, then Amazon (else the cheapest other store)
+            ref = wm[0] if wm else min(others)
+            good = [i for i in good if float(i["price"]["value"]) >= 0.7 * ref]
+        # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
+        nm = (p["name"] + " " + (p.get("size") or "")).lower()
+        good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
+                and not any(re.search(rf"\b{w}\b", (i.get("title") or "").lower()) and w not in nm for w in BAD_WORDS)]
+        best = best_match(p["brand"], p["name"] + (" " + p["size"] if p.get("size") else ""), good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}
             continue
