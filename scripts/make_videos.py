@@ -53,12 +53,32 @@ def centered(d, y, lines, f, fill):
         y += int(f.size * 1.18)
     return y
 
+SYM = "$"  # set per video (US $, UK £, Europe €)
+WHERE = {"US": "", "UK": " in the UK", "EU": " in Europe"}
+
 def money(v):
-    return f"${v:,.2f}"
+    return f"{SYM}{v:,.2f}"
+
+BG_DIR = "data/video-bg"  # AI lifestyle photos (ChatGPT, invented adults), named <cat>-NN.jpg: skin, makeup, hair, body, frag
+
+def lifestyle_bg(cat, seed):
+    """A lifestyle photo for the opening scene: same category first, else any. None if there are none."""
+    if not os.path.isdir(BG_DIR):
+        return None
+    files = sorted(f for f in os.listdir(BG_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+    pool = [f for f in files if f.startswith(f"{cat}-") or f.startswith("any-")]
+    if not pool:
+        return None
+    im = Image.open(os.path.join(BG_DIR, pool[seed % len(pool)])).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    return im.crop((x, y, x + W, y + H))
 
 class Video:
-    def __init__(self, item):
+    def __init__(self, item, seed=0):
         self.it = item
+        self.bg = lifestyle_bg(item.get("cat", ""), seed)
         sp = item["stores"]
         lo = min(sp.values())
         self.rows = sorted(((s, v) for s, v in sp.items() if v <= lo * MAX_RATIO), key=lambda t: t[1])[:4]
@@ -69,15 +89,30 @@ class Video:
 
     # ----- static layers, drawn once -----
     def hook(self):
-        im = Image.new("RGB", (W, H), PINK)
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if self.bg else Image.new("RGB", (W, H), PINK)
         d = ImageDraw.Draw(im)
+        where = WHERE.get(self.it.get("region", "US"), "")
         if self.it["kind"] == "viral":
-            top, big, sub = "TikTok made me buy it…", "but where is it cheapest?", self.it.get("label") or self.it["brand"]
+            top, big, sub = "TikTok made me buy it…", f"but where is it cheapest{where}?", self.it.get("label") or self.it["brand"]
+        elif self.it["kind"] == "pick":
+            top, big, sub = "Best seller.", f"Where is it cheapest{where}?", self.it["brand"]
         elif len(self.rows) > 1:
-            top, big, sub = "Same product.", f"{money(self.save)} difference.", "Which store would you pick?"
+            top, big, sub = f"Same product{where}.", f"{money(self.save)} difference.", "Which store would you pick?"
         else:
             top, big, sub = "Before you buy:", "check the price.", self.it["brand"]
-        y = 640
+        if self.bg:
+            # dark fade at the top so white text reads on the photo; text sits in the calm top third
+            fade = Image.new("L", (1, H))
+            for yy in range(H):
+                fade.putpixel((0, yy), int(170 * max(0.0, 1 - yy / (H * 0.55))))
+            shade = Image.new("RGBA", (W, H), (20, 10, 15, 255))
+            shade.putalpha(fade.resize((W, H)))
+            im.alpha_composite(shade)
+            d = ImageDraw.Draw(im)
+            y = 170
+            d.text((W - 40, H - 50), "AI-generated image", font=sans(26, "Medium"), fill=(255, 255, 255, 170), anchor="rs")
+        else:
+            y = 640
         y = centered(d, y, wrap(d, top, sans(70, "SemiBold"), W - 160, 2), sans(70, "SemiBold"), "#FFFFFF")
         y = centered(d, y + 30, wrap(d, big, serif(124, "Black"), W - 140, 3), serif(124, "Black"), "#FFFFFF")
         centered(d, y + 50, wrap(d, sub, sans(52, "Medium"), W - 200, 2), sans(52, "Medium"), "#FFE3EE")
@@ -153,7 +188,7 @@ class Video:
         self.L = {"hook": self.hook(), "product": self.product(), "prices": self.prices_bg(), "cta": self.cta(),
                   "rows": [self.row(i, s, v) for i, (s, v) in enumerate(self.rows)], "saving": self.saving()}
         n = len(self.rows)
-        self.t_hook, self.t_prod = 2.4, 2.8
+        self.t_hook, self.t_prod = (3.2 if self.bg else 2.4), 2.8
         self.t_price = 1.0 + 0.45 * n + 2.4
         self.t_cta = 2.6
         return self.t_hook + self.t_prod + self.t_price + self.t_cta
@@ -161,6 +196,17 @@ class Video:
     # ----- one frame -----
     def frame(self, t):
         L = self.L
+        if t < self.t_hook and self.bg:
+            s = 1.0 + 0.06 * (t / self.t_hook)  # slow push-in on the photo, text stays still
+            im = self.bg.resize((int(W * s), int(H * s)))
+            x, y = (im.width - W) // 2, (im.height - H) // 3
+            im = im.crop((x, y, x + W, y + H)).convert("RGBA")
+            txt = L["hook"].copy()
+            k = ease(t / 0.6)
+            if k < 1:
+                txt.putalpha(txt.getchannel("A").point(lambda a: int(a * k)))
+            im.alpha_composite(txt, (0, int((1 - k) * 40)))
+            return im.convert("RGB")
         if t < self.t_hook:
             s = 1.08 - 0.08 * ease(t / 0.5)
             im = L["hook"].resize((int(W * s), int(H * s)))
@@ -211,6 +257,7 @@ class Video:
 
 def caption(it):
     tags = "#beautytok #skincare #makeup #beautydeals #pricecheck" if it["kind"] == "gap" else "#tiktokmademebuyit #beautytok #viralbeauty #beautydeals"
+    tags += {"UK": " #beautyuk #ukbeauty", "EU": " #beautyeurope #skincareeurope"}.get(it.get("region"), "")
     lines = it["text"].split("\n")
     body = "\n".join(l for l in lines if not l.startswith("#"))
     return f"{body}\nCompare every store free at butyfy.com (search \u201c{it['brand']}\u201d)\n{tags}"
@@ -218,7 +265,7 @@ def caption(it):
 def page(made):
     e = html.escape
     cards = "".join(
-        f'<section><h2>Video {i + 1}: {e(it["brand"])}</h2><video src="{e(fn)}" controls playsinline preload="metadata" poster="{e(fn.replace(".mp4", "-cover.jpg"))}"></video>'
+        f'<section><h2>{e({"UK": "UK", "EU": "Europe"}.get(it.get("region"), "USA"))} · {e(it["brand"])}</h2><video src="{e(fn)}" controls playsinline preload="metadata" poster="{e(fn.replace(".mp4", "-cover.jpg"))}"></video>'
         f'<p><a class="btn" href="{e(fn)}" download>Download video</a> <a class="btn alt" href="{e(fn.replace(".mp4", "-cover.jpg"))}" download>Cover image</a></p>'
         f'<textarea readonly rows="7">{e(caption(it))}</textarea><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent=\'Copied\'">Copy caption</button></section>'
         for i, (fn, it) in enumerate(made))
@@ -236,25 +283,33 @@ def main():
     if not os.path.exists(fn):
         print("No posts.json: skipping videos"); return
     items = json.load(open(fn, encoding="utf-8"))
-    gaps = [i for i in items if i["kind"] == "gap" and i.get("stores")]
-    viral = [i for i in items if i["kind"] == "viral" and i.get("stores")]
     day = date.today().toordinal()
-    picks = ([gaps[day % len(gaps)]] if gaps else []) + ([viral[day % len(viral)]] if viral else [])
+    def pick(region, kinds):
+        pool = [i for i in items if i.get("region", "US") == region and i["kind"] in kinds and i.get("stores")]
+        return pool[day % len(pool)] if pool else None
+    # US: price gap + viral (same as Bluesky). UK and Europe: one each, a price gap if there is one, else a viral pick or best seller.
+    plan = [("1", pick("US", {"gap"})), ("2", pick("US", {"viral"})),
+            ("uk", pick("UK", {"gap"}) or pick("UK", {"viral", "pick"})), ("eu", pick("EU", {"gap"}) or pick("EU", {"viral", "pick"}))]
     os.makedirs(OUT, exist_ok=True)
     made = []
-    for n, it in enumerate(picks, 1):
-        name = f"{date.today().isoformat()}-{n}.mp4"
+    global SYM
+    for tag, it in plan:
+        if not it:
+            print(f"  no {tag} video today: not enough prices for that region")
+            continue
+        SYM = it.get("symbol", "$")
+        name = f"{date.today().isoformat()}-{tag}.mp4"
         try:
-            Video(it).render(os.path.join(OUT, name))
+            Video(it, day + len(made)).render(os.path.join(OUT, name))
             made.append((name, it))
         except Exception as ex:
-            print(f"  video {n} failed: {ex}")
+            print(f"  video {tag} failed: {ex}")
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page(made))
     print(f"Videos: {len(made)} made in {OUT}/ (download page /videos/)")
     # Copy of today's files + captions in the log, so the daily "send me links" task can read them (Emad 2026-12-21)
     print("=====VIDEOS-BEGIN=====")
     print(json.dumps([{"file": f"https://butyfy.com/videos/{n}", "cover": f"https://butyfy.com/videos/{n.replace('.mp4', '-cover.jpg')}",
-                       "brand": it["brand"], "caption": caption(it)} for n, it in made], ensure_ascii=False))
+                       "region": it.get("region", "US"), "brand": it["brand"], "caption": caption(it)} for n, it in made], ensure_ascii=False))
     print("=====VIDEOS-END=====")
 
 if __name__ == "__main__":

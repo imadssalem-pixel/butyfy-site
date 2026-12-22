@@ -56,9 +56,9 @@ VIRAL = [
     ("flawless filter", "Charlotte Tilbury Hollywood Flawless Filter", "The glow base that started the 'filter' category."),
 ]
 
-def store_prices(p):
+def store_prices(p, rg=RG):
     best = {}
-    for o in (p.get("offers") or {}).get(RG, []):
+    for o in (p.get("offers") or {}).get(rg, []):
         if (o.get("trust") or {}).get("check"):
             continue  # seller or price flagged by smart_prices.py
         if o.get("price") is not None and o["price"] > 0:
@@ -230,7 +230,7 @@ def posts(x, rows, picks, idx):
         out.append({"kind": "gap", "text": f'Same product, different price today:\n{p["brand"]} {name}\n{usd(r["lo"])} at {r["cheap"]}{note} vs {usd(r["hi"])} at {r["dear"]}\n'
                     f'{tags.get(p.get("cat"), "#beauty")} #beautydeals',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices', "desc": "Today's prices at every store, side by side.",
-                    "image": p.get("image") or "", "brand": p["brand"], "name": name, "stores": r["stores"]})
+                    "image": p.get("image") or "", "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "stores": r["stores"]})
         if len(out) >= 40:
             break
     for p, label, why in picks:
@@ -242,14 +242,73 @@ def posts(x, rows, picks, idx):
         note = " (check the seller rating)" if pm[1] == "eBay" else ""
         out.append({"kind": "viral", "text": f'Viral pick: {name}\n{why}\nCheapest today: {usd(pm[0])} at {pm[1]}{note}\n#TikTokMadeMeBuyIt #beauty',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f"{label}: cheapest price today", "desc": why, "image": p.get("image") or "",
-                    "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
+                    "cat": p.get("cat", ""), "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
     if idx:
         out.insert(0, {"kind": "index", "text": f'We compared {idx["n"]:,} beauty products across US stores today.\nMedian price gap for the exact same product: {pct(idx["med"])}.\n'
                        f'{pct(idx["big"])} are 20%+ cheaper at one store. #beauty #skincare #data',
                        "url": f"{bs.SITE}/beauty-price-index.html", "title": "Beauty Price Index", "desc": "Same product, different prices: free data, updated daily.", "image": ""})
+    out += regional_posts(x, picks)
     os.makedirs("dist/growth", exist_ok=True)
     with open("dist/growth/posts.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
+    return out
+
+# Videos for the UK and Europe (Emad 2026-12-22: "add videos targeting USA, UK, and Europe"): real prices in
+# pounds / euros. "Same product, different price" when 2+ stores sell it there, otherwise a viral product or a
+# best seller with today's cheapest store. Europe uses the first euro country with a price (Germany first).
+REGION_SETS = {"UK": ["UK"], "EU": ["DE", "FR", "NL", "IE", "ES", "IT", "EU"]}
+SYMBOL = {"US": "$", "UK": "£", "EU": "€"}
+WHERE = {"US": "the US", "UK": "the UK", "EU": "Europe"}
+
+def regional_posts(x, picks):
+    bs, out = x.bs, []
+    skip = re.compile(r"\bpack\b|\bset of\b|\blot\b|\bbundle\b|\d+\s*-?\s*(ct|count)\b", re.I)
+    viral_ids = {p["id"]: (label, why) for p, label, why in picks}
+    for reg, countries in REGION_SETS.items():
+        sym = SYMBOL[reg]
+        cands = []
+        for p in x.PRODS:
+            if not x.english(p) or skip.search(p["name"]):
+                continue
+            for c in countries:
+                sp = store_prices(p, c)
+                if not sp:
+                    continue
+                lo = min(sp.values())
+                sp = {k: v for k, v in sp.items() if lo >= MIN_PRICE and v <= lo * MAX_RATIO}
+                if sp and max(sp.values()) <= 120:
+                    cands.append((p, c, sp))
+                break
+        gaps = [(p, c, sp) for p, c, sp in cands if len(sp) >= 2 and (max(sp.values()) - min(sp.values())) / max(sp.values()) >= 0.15]
+        known = [(p, c, sp) for p, c, sp in cands if p["id"] in viral_ids or p.get("rank")]
+        known.sort(key=lambda t: (0 if t[0]["id"] in viral_ids else 1, 0 if t[0].get("image") else 1, x.RANK(t[0])))
+        gaps.sort(key=lambda t: (0 if t[0].get("image") else 1, 0 if t[0].get("rank") else 1, -(max(t[2].values()) - min(t[2].values()))))
+        seen = set()
+        for kind, pool in (("gap", gaps), ("pick", known)):
+            n = 0
+            for p, c, sp in pool:
+                if p["brand"].lower() in seen:
+                    continue
+                seen.add(p["brand"].lower())
+                name = bs.sizes(p["name"])
+                name = name if len(name) <= 70 else name[:67].rsplit(" ", 1)[0] + "…"
+                cheap = min(sp, key=sp.get)
+                note = " (check the seller rating)" if cheap == "eBay" else ""
+                label, why = viral_ids.get(p["id"], (None, None))
+                if kind == "gap":
+                    hi = max(sp, key=sp.get)
+                    text = (f'Same product, different price in {WHERE[reg]} today:\n{p["brand"]} {name}\n{sym}{sp[cheap]:,.2f} at {cheap}{note} vs '
+                            f'{sym}{sp[hi]:,.2f} at {hi}\n#beautydeals #beauty{"uk" if reg == "UK" else "europe"}')
+                else:
+                    text = (f'{"Viral pick" if label else "Best seller"}: {p["brand"]} {name}\n' + (f"{why}\n" if why else "")
+                            + f'Cheapest in {WHERE[reg]} today: {sym}{sp[cheap]:,.2f} at {cheap}{note}\n#beauty{"uk" if reg == "UK" else "europe"} #beautydeals')
+                out.append({"kind": kind if kind == "gap" else ("viral" if label else "pick"), "region": reg, "country": c, "symbol": sym,
+                            "text": text, "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices',
+                            "desc": "Today's prices at every store, side by side.", "image": p.get("image") or "",
+                            "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "label": label, "stores": sp})
+                n += 1
+                if n >= 20:
+                    break
     return out
 
 def build(x):
