@@ -158,7 +158,9 @@ class Video:
         if self.it["kind"] == "viral":
             top, big, sub = "TikTok made me buy it…", f"but where is it cheapest{where}?", self.it.get("label") or self.it["brand"]
         elif self.it["kind"] == "pick":
-            top, big, sub = "Best seller.", f"Where is it cheapest{where}?", self.it["brand"]
+            top = "Featured." if self.it.get("featured") else "Today's pick."
+            big = f"Where is it cheapest{where}?" if len(self.rows) > 1 else f"Today's price{where}"
+            sub = self.it["brand"]
         elif len(self.rows) > 1:
             top, big, sub = f"Same product{where}.", f"{money(self.save)} difference.", "Which store would you pick?"
         else:
@@ -220,7 +222,7 @@ class Video:
             d.text((W // 2, 40), f"Save {money(self.save)}", font=serif(120, "Black"), fill=PINK, anchor="ma")
             d.text((W // 2, 200), f"{pct}% less for the same product", font=sans(50, "Medium"), fill=INK, anchor="ma")
         else:
-            d.text((W // 2, 40), f"Cheapest: {self.rows[0][0]}", font=serif(96, "Black"), fill=PINK, anchor="ma")
+            d.text((W // 2, 40), f"Today at {self.rows[0][0]}", font=serif(96, "Black"), fill=PINK, anchor="ma")
         if self.rows[0][0] == "eBay":
             d.text((W // 2, 275), "Marketplace seller: check the rating", font=sans(38, "Regular"), fill=MUTED, anchor="ma")
         return im
@@ -327,9 +329,18 @@ class Video:
         pr.wait()
         self.L["product"].save(path.replace(".mp4", "-cover.jpg"), quality=85)  # cover image for uploads
 
+CAT_TAG = {"skin": "#skincare", "makeup": "#makeup", "hair": "#haircare", "body": "#bodycare", "frag": "#perfume"}
+REGION_TAG = {"UK": " #beautyuk #ukbeauty", "EU": " #beautyeurope"}
+
 def caption(it):
-    tags = "#beautytok #skincare #makeup #beautydeals #pricecheck" if it["kind"] == "gap" else "#tiktokmademebuyit #beautytok #viralbeauty #beautydeals"
-    tags += {"UK": " #beautyuk #ukbeauty", "EU": " #beautyeurope #skincareeurope"}.get(it.get("region"), "")
+    cat = CAT_TAG.get(it.get("cat"), "#beauty")
+    if it["kind"] == "viral":
+        tags = f"#tiktokmademebuyit #beautytok #viralbeauty {cat} #beautydeals"
+    elif it["kind"] == "gap":
+        tags = f"#beautytok {cat} #beautydeals #pricecheck"
+    else:
+        tags = f"#beautytok {cat} #beautydeals"
+    tags += REGION_TAG.get(it.get("region"), "")
     lines = it["text"].split("\n")
     body = "\n".join(l for l in lines if not l.startswith("#"))
     return f"{body}\nCompare every store free at butyfy.com (search \u201c{it['brand']}\u201d)\n{tags}"

@@ -56,13 +56,23 @@ VIRAL = [
     ("flawless filter", "Charlotte Tilbury Hollywood Flawless Filter", "The glow base that started the 'filter' category."),
 ]
 
+def sname(s):
+    """Store name for posts and videos: 'iHerb GBP' -> 'iHerb'."""
+    return re.sub(r"\s+\(?(GBP|USD|EUR|CAD|UK|US)\)?$", "", s).strip()
+
+def tidy(name):
+    """Clean feed names for captions: stray ' , ' and empty brackets."""
+    name = re.sub(r"\s+,", ",", name)
+    name = re.sub(r",\s*,", ",", name)
+    return re.sub(r"\s{2,}", " ", name).strip(" ,")
+
 def store_prices(p, rg=RG):
     best = {}
     for o in (p.get("offers") or {}).get(rg, []):
         if (o.get("trust") or {}).get("check"):
             continue  # seller or price flagged by smart_prices.py
         if o.get("price") is not None and o["price"] > 0:
-            s = o["source"]
+            s = sname(o["source"])
             best[s] = min(o["price"], best.get(s, 1e9))
     return best
 
@@ -153,7 +163,7 @@ def build_index(x, rows):
         + tbl(["Category", "Products", "Median gap", "Average saving"], cat_rows)
         + ('<h2 class="display" style="font-size:24px">Brands where comparing pays off most</h2><p class="sub" style="font-size:15px">Brands with 8+ products sold at more than one store, by median price gap.</p>'
            + tbl(["Brand", "Products", "Median gap"], brand_rows) if brand_rows else "")
-        + '<h2 class="display" style="font-size:24px">Best sellers with the biggest gaps today</h2>'
+        + '<h2 class="display" style="font-size:24px">Popular products with the biggest gaps today</h2>'
         + ex_tiles
         + '<h2 class="display" style="font-size:24px;margin-top:28px">How we measure it</h2>'
         '<p>For every product we take the lowest current price at each store in the United States. The gap is the difference between the cheapest '
@@ -224,7 +234,7 @@ def posts(x, rows, picks, idx):
         if p["brand"].lower() in seen or not x.english(p) or r["pct"] < 15 or r["hi"] > 120 or re.search(r"\bpack\b|\bset of\b|\blot\b|\bbundle\b|\d+\s*-?\s*(ct|count)\b", p["name"], re.I):
             continue  # multi-packs and bundles: stores often sell different counts under one name
         seen.add(p["brand"].lower())
-        name = bs.sizes(p["name"])
+        name = tidy(bs.sizes(p["name"]))
         name = name if len(name) <= 70 else name[:67].rsplit(" ", 1)[0] + "…"
         note = " (check the seller rating)" if r["cheap"] == "eBay" else ""
         out.append({"kind": "gap", "text": f'Same product, different price today:\n{p["brand"]} {name}\n{usd(r["lo"])} at {r["cheap"]}{note} vs {usd(r["hi"])} at {r["dear"]}\n'
@@ -240,7 +250,8 @@ def posts(x, rows, picks, idx):
         name = f'{p["brand"]} {bs.sizes(p["name"])}'
         name = name if len(name) <= 80 else name[:77].rsplit(" ", 1)[0] + "…"
         note = " (check the seller rating)" if pm[1] == "eBay" else ""
-        out.append({"kind": "viral", "text": f'Viral pick: {name}\n{why}\nCheapest today: {usd(pm[0])} at {pm[1]}{note}\n#TikTokMadeMeBuyIt #beauty',
+        lead = "Cheapest today" if len(store_prices(p)) >= 2 else "Price today"  # "cheapest" only when 2+ stores were compared
+        out.append({"kind": "viral", "text": f'Viral pick: {name}\n{why}\n{lead}: {usd(pm[0])} at {pm[1]}{note}\n#TikTokMadeMeBuyIt #beauty',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f"{label}: cheapest price today", "desc": why, "image": p.get("image") or "",
                     "cat": p.get("cat", ""), "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
     if idx:
@@ -290,7 +301,7 @@ def regional_posts(x, picks):
                 if p["brand"].lower() in seen:
                     continue
                 seen.add(p["brand"].lower())
-                name = bs.sizes(p["name"])
+                name = tidy(bs.sizes(p["name"]))
                 name = name if len(name) <= 70 else name[:67].rsplit(" ", 1)[0] + "…"
                 cheap = min(sp, key=sp.get)
                 note = " (check the seller rating)" if cheap == "eBay" else ""
@@ -300,12 +311,16 @@ def regional_posts(x, picks):
                     text = (f'Same product, different price in {WHERE[reg]} today:\n{p["brand"]} {name}\n{sym}{sp[cheap]:,.2f} at {cheap}{note} vs '
                             f'{sym}{sp[hi]:,.2f} at {hi}\n#beautydeals #beauty{"uk" if reg == "UK" else "europe"}')
                 else:
-                    text = (f'{"Viral pick" if label else "Best seller"}: {p["brand"]} {name}\n' + (f"{why}\n" if why else "")
-                            + f'Cheapest in {WHERE[reg]} today: {sym}{sp[cheap]:,.2f} at {cheap}{note}\n#beauty{"uk" if reg == "UK" else "europe"} #beautydeals')
+                    # No sales ranking backs these picks in the UK/Europe, so never call them "best seller" (2026-12-22).
+                    head = "Viral pick" if label else ("Featured" if p["brand"] == bs.FEATURED_BRAND else "Today's pick")
+                    lead = f"Cheapest in {WHERE[reg]} today" if len(sp) >= 2 else f"Price in {WHERE[reg]} today"
+                    text = (f'{head}: {p["brand"]} {name}\n' + (f"{why}\n" if why else "")
+                            + f'{lead}: {sym}{sp[cheap]:,.2f} at {cheap}{note}\n#beauty{"uk" if reg == "UK" else "europe"} #beautydeals')
                 out.append({"kind": kind if kind == "gap" else ("viral" if label else "pick"), "region": reg, "country": c, "symbol": sym,
                             "text": text, "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices',
                             "desc": "Today's prices at every store, side by side.", "image": p.get("image") or "",
-                            "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "label": label, "stores": sp})
+                            "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "label": label, "stores": sp,
+                            "featured": p["brand"] == bs.FEATURED_BRAND})
                 n += 1
                 if n >= 20:
                     break
