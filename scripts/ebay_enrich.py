@@ -12,9 +12,6 @@ import re, base64, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://api.ebay.com"
 
-BAD_WORDS = ("used", "open box", "tester", "sample", "mini", "travel", "lot of", "empty", "pre-owned", "damaged", "no box", "bundle", "set of", "pack of")
-
-
 def token(cid, secret):
     req = urllib.request.Request(f"{API}/identity/v1/oauth2/token",
         data=urllib.parse.urlencode({"grant_type": "client_credentials",
@@ -123,7 +120,7 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
-        from match import best as best_match  # same product, not just the same brand (2026-12-15)
+        from match import best as best_match, odd_item  # same product, not just the same brand (2026-12-15)
         us = p["offers"].get("US", [])
         others = [o["price"] for o in us if o.get("source") != "eBay" and o.get("price")]
         wm = [o["price"] for src in ("Walmart", "Amazon") for o in us if o.get("source") == src and o.get("price")]
@@ -133,7 +130,7 @@ def main():
         # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
         nm = (p["name"] + " " + (p.get("size") or "")).lower()
         good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
-                and not any(re.search(rf"\b{w}\b", (i.get("title") or "").lower()) and w not in nm for w in BAD_WORDS)]
+                and not odd_item(nm, i.get("title"))]
         best = best_match(p["brand"], p["name"] + (" " + p["size"] if p.get("size") else ""), good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}

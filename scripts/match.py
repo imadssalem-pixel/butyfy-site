@@ -51,3 +51,16 @@ def best(brand, name, items, title, price, min_score=0.6):
     if not scored:
         return None
     return max(scored, key=lambda si: (round(si[0], 2), -price(si[1])))[1]
+
+
+# Emad 2026-12-22: compare the same product in the same size, brand new, one item. A listing whose
+# title says it is a travel size, sample, tester, multi-pack, set or used is not the same product
+# (unless our own product name says so too).
+ODD = re.compile(r"\b(used|pre-owned|open box|tester|samples?|minis?|travel(?: size)?|deluxe sample|lot of|empty|damaged|"
+                 r"no box|bundle|set of|gift set|kit|value pack|(?:[2-9]|\d{2,})\s*-?\s*(?:pack|pk|count|ct)|pack of \d+|\(\d+ pack\)|x\s?[2-9]|[2-9]\s?x)(?!\w)", re.I)
+
+
+def odd_item(name, title):
+    """True when the listing title is a travel size, pack, set, tester or used item and our name is not."""
+    mine = {m.group(0).lower() for m in ODD.finditer(name or "")}
+    return any(m.group(0).lower() not in mine for m in ODD.finditer(title or ""))
