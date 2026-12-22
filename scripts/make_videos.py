@@ -62,6 +62,7 @@ def money(v):
 BG_DIR = "data/video-bg"  # AI lifestyle photos (ChatGPT, invented adults), named <cat>-NN.jpg: skin, makeup, hair, body, frag
 
 LOGO = "data/butyfy-logo.png"
+CLIP_HOOK = 3.2  # with an AI clip, the hook text plays over the clip's next seconds (phone -> cream)
 INTRO = 3.0  # Emad 2026-12-22: brand message + logo + www.ButyFy.com in the first 3 seconds
 
 def cover(im):
@@ -94,7 +95,7 @@ def lifestyle_bg(cat, seed):
     path = os.path.join(BG_DIR, pick)
     if pick.endswith(".mp4"):
         try:
-            fr = clip_frames(path, INTRO)
+            fr = clip_frames(path, INTRO + CLIP_HOOK)
             return ("clip", fr) if fr else None
         except Exception as ex:
             print(f"  clip {pick} unreadable ({ex})")
@@ -143,7 +144,15 @@ class Video:
         return im
 
     def hook(self):
-        im = Image.new("RGB", (W, H), PINK)
+        clip = bool(self.bg and self.bg[0] == "clip")
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if clip else Image.new("RGB", (W, H), PINK)
+        if clip:
+            fade = Image.new("L", (1, H))
+            for yy in range(H):
+                fade.putpixel((0, yy), int(215 * min(1.0, max(0.0, 1 - yy / (H * 0.55)) * 1.3)))
+            shade = Image.new("RGBA", (W, H), (20, 10, 15, 255))
+            shade.putalpha(fade.resize((W, H)))
+            im.alpha_composite(shade)
         d = ImageDraw.Draw(im)
         where = WHERE.get(self.it.get("region", "US"), "")
         if self.it["kind"] == "viral":
@@ -154,7 +163,7 @@ class Video:
             top, big, sub = f"Same product{where}.", f"{money(self.save)} difference.", "Which store would you pick?"
         else:
             top, big, sub = "Before you buy:", "check the price.", self.it["brand"]
-        y = 640
+        y = 170 if clip else 640
         y = centered(d, y, wrap(d, top, sans(70, "SemiBold"), W - 160, 2), sans(70, "SemiBold"), "#FFFFFF")
         y = centered(d, y + 30, wrap(d, big, serif(124, "Black"), W - 140, 3), serif(124, "Black"), "#FFFFFF")
         centered(d, y + 50, wrap(d, sub, sans(52, "Medium"), W - 200, 2), sans(52, "Medium"), "#FFE3EE")
@@ -235,7 +244,8 @@ class Video:
         self.L = {"intro": self.intro(), "hook": self.hook(), "product": self.product(), "prices": self.prices_bg(), "cta": self.cta(),
                   "rows": [self.row(i, s, v) for i, (s, v) in enumerate(self.rows)], "saving": self.saving()}
         n = len(self.rows)
-        self.t_intro, self.t_hook, self.t_prod = INTRO, 2.0, 2.6
+        clip = bool(self.bg and self.bg[0] == "clip")
+        self.t_intro, self.t_hook, self.t_prod = INTRO, (CLIP_HOOK if clip else 2.0), 2.6
         self.t_price = 1.0 + 0.45 * n + 2.4
         self.t_cta = 1.6
         return self.t_intro + self.t_hook + self.t_prod + self.t_price + self.t_cta
@@ -260,6 +270,15 @@ class Video:
             im.alpha_composite(txt, (0, int((1 - k) * 30)))
             return im.convert("RGB")
         t -= self.t_intro
+        if t < self.t_hook and self.bg and self.bg[0] == "clip":
+            fr = self.bg[1]
+            im = fr[min(int((self.t_intro + t) * FPS), len(fr) - 1)].convert("RGBA")
+            txt = L["hook"].copy()
+            k = ease(t / 0.4)
+            if k < 1:
+                txt.putalpha(txt.getchannel("A").point(lambda a: int(a * k)))
+            im.alpha_composite(txt)
+            return im.convert("RGB")
         if t < self.t_hook:
             s = 1.08 - 0.08 * ease(t / 0.5)
             im = L["hook"].resize((int(W * s), int(H * s)))
