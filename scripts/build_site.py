@@ -256,7 +256,7 @@ ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data
 FEATURED_BRAND = "Celixi"  # Emad's own brand: labelled "Featured", never in the brand logo rows
 DUPES = json.load(open("data/dupes.json", encoding="utf-8")) if os.path.exists("data/dupes.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><!--LANGS--></nav>'
-FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a><a href="https://www.tiktok.com/@butyfy" rel="me noopener" target="_blank">TikTok</a></nav>'
+FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a><a href="/contact.html">Contact</a><a href="https://www.tiktok.com/@butyfy" rel="me noopener" target="_blank">TikTok</a></nav>'
 
 def nav(lang="en", path="/", avail=None):
     n = NAV.replace("<!--LANGS-->", langs_html(lang, path, avail))
@@ -900,7 +900,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                 + "".join(f"- [{t_}]({SITE}{lpath(l_, '/' + s_ + '.html')}): {d_}\n" for l_, s_, t_, d_ in guide_index if l_ == "en")
                 + "\n## Guides in other languages\n\n"
                 + "".join(f"- [{t_}]({SITE}{lpath(l_, '/' + s_ + '.html')}) ({l_})\n" for l_, s_, t_, d_ in guide_index if l_ != "en")
-                + f"\n## Key pages\n\n- [All products]({SITE}/all-products.html)\n- [Brands A-Z]({SITE}/brands.html)\n- [How it works]({SITE}/how-it-works.html)\n- [About]({SITE}/about.html)\n\n## Products\n\n"
+                + f"\n## Key pages\n\n- [All products]({SITE}/all-products.html)\n- [Brands A-Z]({SITE}/brands.html)\n- [How it works]({SITE}/how-it-works.html)\n- [About]({SITE}/about.html)\n- [Contact]({SITE}/contact.html)\n\n## Products\n\n"
                 + "".join(f'- [{p["name"]} price comparison]({SITE}/p/{p["id"]}.html): {p["brand"]}, {CATS.get(p["cat"], "Beauty")}\n' for p in prods))
     with open("dist/CNAME", "w") as f:
         f.write("butyfy.com\n")
