@@ -65,7 +65,7 @@ def main():
         print("No BLUESKY_HANDLE / BLUESKY_APP_PASSWORD: skipping Bluesky posts")
         return
     fn = sys.argv[1] if len(sys.argv) > 1 else "dist/growth/posts.json"
-    items = json.load(open(fn, encoding="utf-8"))
+    items = [i for i in json.load(open(fn, encoding="utf-8")) if i.get("region", "US") == "US"]
     gaps = [i for i in items if i["kind"] == "gap"]
     other = [i for i in items if i["kind"] != "gap"]
     day = date.today().toordinal()
