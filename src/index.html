@@ -510,54 +510,102 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   var gridTurn = 0, PAGE = 15; // 3 rows of 5
   function busy(on) { $('grid').className = on ? 'busy' : ''; }
   function render() { chips(); grid(); }
-  function atHome() { return state.cat === 'all' && !state.sub && !state.brand && !state.q.trim() && !anyF() && state.sort === 'pop'; }
-  // listsOnly: return the home page lists in their order without drawing them ('counts': just the filter counts).
+  function sideOnly() { grid('side'); }
+  function atHome(anyCat) { return (anyCat || state.cat === 'all') && !state.sub && !state.brand && !state.q.trim() && !anyF() && state.sort === 'pop'; }
+  // Offers of one product for a country, from the short form in the data files: most store links are an index
+  // into the file's store table.
+  function offersOf(p, rg) {
+    var tab = p.S || data.stores, q = null;
+    return ((p.o || {})[rg] || []).map(function (x) {
+      // real: a price or a direct product link (not just the store's search page); used by the Store filter.
+      if (typeof x === 'object' && !Array.isArray(x)) return { source: x.source, price: x.price == null ? null : x.price, url: x.url, real: 1 };
+      if (q === null) q = encodeURIComponent(p.brand + ' ' + p.name).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }).replace(/%20/g, '+');
+      var st = tab[Array.isArray(x) ? x[0] : x];
+      return { source: st[0], price: Array.isArray(x) ? x[1] : null, url: st[1].replace('{q}', q), real: Array.isArray(x) ? 1 : 0 };
+    });
+  }
+  // One product as the list needs it. The build step works these out for every product and country (data/idx-*.json),
+  // so sorting and filtering in the browser needs no offers; both use this same code.
+  function rowOf(p) {
+    var rg = state.region, list = offersOf(p, rg), cs = (data.cs || {})[rg] || [];
+    // No offers for the visitor's region: keep the US store buttons but drop their US prices, which
+    // would otherwise show in the visitor's currency (a $7 price shown as £7). A wrong price is worse than none.
+    if (!list.length && rg !== 'US') list = offersOf(p, 'US').map(function (x) { return { source: x.source, price: null, url: x.url }; });
+    // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
+    // without a price follow in STORE_RANK order (bigger and earning stores first).
+    var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
+    var priced = offers.filter(function (x) { return x.price != null; }), has = {}, real = {}, img = p.image || '';
+    priced.forEach(function (x) { has[x.source] = 1; });
+    // Stores with a real price or a direct product link (not just the store's search page), for the Store filter.
+    list.forEach(function (x) { if (x.real) real[x.source] = 1; });
+    // Deals: never another region's deal badge (see the US fallback above).
+    var r = rowFrom(p, priced.length ? priced[0].price : 0, priced.length ? priced[priced.length - 1].price : 0, priced.length, offers.length,
+      !!(has.Walmart && has.eBay), !!has.Walmart, img && img.indexOf('ebayimg') === -1 ? 0 : 1, (p.dz || []).indexOf(rg) !== -1 || cs.some(function (st) { return real[st]; }), real);
+    r.offers = offers; return r;
+  }
+  function rowFrom(p, low, high, np, no, both, wm, pro, deal, real) {
+    return { p: p, rg: state.region, low: low, high: high, np: np, no: no, priced: np > 0, saving: np > 1 ? high - low : 0, unit: low && p.size ? low / p.size.v : 0, both: both, wm: wm, pro: pro, deal: deal, real: real };
+  }
+  function rowsFor() {
+    if (!data.rows || data.rowsRg !== state.region) { data.rowsRg = state.region; data.rows = data.products.map(rowOf).filter(function (r) { return r.no; }); }
+    return data.rows;
+  }
+  // Card details (photo, links, prices) come in files of CHUNK products, only for the rows about to be shown.
+  var CHUNK = 50, chunks = {}, HOME = {};
+  function getChunk(n) {
+    var v = data.v, k = v + '/' + n;
+    if (!chunks[k]) { chunks[k] = fetch('/data/c/' + n + '.json?v=' + v).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (c) { if (c.v !== v) throw new Error('version'); return c; }); chunks[k].catch(function () { delete chunks[k]; }); }
+    return chunks[k];
+  }
+  function details(list, cb) {
+    var rg = state.region, need = list.filter(function (r) { return !r.offers; }), got = {}; if (!need.length) { cb(); return; }
+    need.forEach(function (r) { got[Math.floor(r.s / CHUNK)] = 1; });
+    Promise.all(Object.keys(got).map(function (n) { return getChunk(n).then(function (c) { got[n] = c; }); })).then(function () {
+      if (state.region !== rg) return;
+      need.forEach(function (r) { var c = got[Math.floor(r.s / CHUNK)], p = c.p[r.s % CHUNK]; p.S = c.stores; var x = rowOf(p); Object.keys(x).forEach(function (k) { r[k] = x[k]; }); });
+      cb();
+    }, function () { if (state.region === rg) loadAll(rg, render); });
+  }
+  // listsOnly: return the home page lists in their order without drawing them.
   function grid(listsOnly) {
     if (!data) return;
-    // The home view draws from the small home file; anything else (search, filter, sort, category) needs the full list.
+    // The home view draws from the small home file; anything else (search, filter, sort, category) needs the search list.
     if (!listsOnly) {
-      if (data.home && !atHome()) { busy(true); loadFull(render); return; }
-      var g = $('grid'), turn = ++gridTurn; busy(false); g.innerHTML = '';
-      if (data.home) { drawHome(data.sections); $('empty').hidden = true; renderSide(data.fc, data.total); return; }
+      // A plain category: its first rows are already in the home file; the search list follows for the filter counts.
+      var hf = data.home && HOME[state.region], hc = hf && !atHome() && atHome(true) && hf.sections.filter(function (x) { return x.k === state.cat; })[0];
+      if (data.home && !hc && !(hf && atHome())) { busy(true); loadFull(render); return; }
+      var g = $('grid'), turn = ++gridTurn, hm = atHome() && HOME[state.region];
+      if (hm) {
+        busy(false); g.innerHTML = ''; drawHome(hm.sections); $('empty').hidden = true;
+        if (data.home) { renderSide(hm.fc, hm.total); return; }
+        listsOnly = 'side';
+      } else if (hc) {
+        busy(false); g.innerHTML = ''; g.appendChild(section(F('Best-selling {v}', CATS[hc.k]), hc.rows, hc.k, hc.n, true)); $('empty').hidden = true;
+        loadFull(sideOnly, function () {}); return;
+      }
     }
     var q = state.q.trim().toLowerCase();
-    var f = state.f, cs = (data.cs || {})[state.region] || [], bset = {}, pr = bucket(PRICES, f.price), sz = bucket(SIZES, f.size);
+    var f = state.f, bset = {}, pr = bucket(PRICES, f.price), sz = bucket(SIZES, f.size);
     f.brands.forEach(function (b) { bset[b] = 1; }); if (state.brand) bset[state.brand] = 1;
     var hasB = !!(state.brand || f.brands.length);
-    var all = data.products.map(function (p) {
-      var o = p.offers || {}, list = (o[state.region] && o[state.region].length) ? o[state.region] : (o.US || []);
-      // No offers for the visitor's region: keep the US store buttons but drop their US prices, which
-      // would otherwise show in the visitor's currency (a $7 price shown as £7). A wrong price is worse than none.
-      if (list !== o[state.region] && state.region !== 'US') list = list.map(function (x) { return { source: x.source, price: null, url: x.url }; });
-      // Emad rule: show only the 5 cheapest stores. Priced stores first (cheapest first); stores
-      // without a price follow in STORE_RANK order (bigger and earning stores first).
-      var offers = list.slice().sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price) || earns(b) - earns(a) || storeRank(a.source) - storeRank(b.source); }).slice(0, 5);
-      var priced = offers.filter(function (x) { return x.price != null; });
-      var low = priced.length ? priced[0].price : 0;
-      var unit = (low && p.size) ? low / p.size.v : 0;
-      // Stores with a real price or a direct product link (not just the store's search page), for the Store filter.
-      var real = {}; list.forEach(function (x) { if (x.real) real[x.source] = 1; });
-      var rg = state.region; // never another region's deal badge (see the US fallback above)
-      var deal = (p.dz || []).indexOf(rg) !== -1 || cs.some(function (st) { return real[st]; });
-      var r = { p: p, rg: rg, offers: offers, priced: priced.length > 0, low: low, unit: unit, saving: priced.length > 1 ? priced[priced.length - 1].price - low : 0, real: real, deal: deal };
+    var all = rowsFor();
+    all.forEach(function (r) {
+      var p = r.p;
       r.m = { c: inCat(p, state.cat) && (!state.sub || p.sub === state.sub), b: !hasB || !!bset[p.brand],
-        p: !pr || (r.priced && low >= pr[1] && low < pr[2]), s: !f.stores.length || f.stores.some(function (st) { return real[st]; }),
-        d: !f.deals || deal, z: !sz || !!(p.size && p.size.v >= sz[1] && p.size.v < sz[2]), q: !q || (p.name + ' ' + p.brand).toLowerCase().indexOf(q) !== -1 };
-      return r;
-    }).filter(function (r) { return r.offers.length; });
+        p: !pr || (r.priced && r.low >= pr[1] && r.low < pr[2]), s: !f.stores.length || f.stores.some(function (st) { return r.real[st]; }),
+        d: !f.deals || r.deal, z: !sz || !!(p.size && p.size.v >= sz[1] && p.size.v < sz[2]),
+        q: !q || (r.l = r.l || (p.name + ' ' + p.brand).toLowerCase()).indexOf(q) !== -1 };
+    });
     var rows = all.filter(function (r) { return pass(r.m, ''); });
     var FC = facets(all);
-    function both(r) {
-      var has = {}; r.offers.forEach(function (x) { if (x.price != null) has[x.source] = 1; });
-      return !!(has.Walmart && has.eBay);
-    }
-    function wm(r) { return r.offers.some(function (x) { return x.source === 'Walmart' && x.price != null; }); }
+    if (listsOnly === 'side') { renderSide(FC, rows.length); return; }
+    function both(r) { return r.both; }
+    function wm(r) { return r.wm; }
     function tier(r) {
-      var n = r.offers.filter(function (x) { return x.price != null; }).length, img = r.p.image || '';
-      var pro = img && img.indexOf('ebayimg') === -1 ? 0 : 1;
+      var n = r.np, pro = r.pro;
       // Emad 2026-12-16: the top-100 best sellers stay at the top too, with their Amazon, Target, Ulta...
       // buttons (those stores' prices can't be shown).
-      var amz = (r.p.rank || 9999) <= 100 && r.offers.length > 0;
+      var amz = (r.p.rank || 9999) <= 100;
       // Emad 2026-12-16 (latest): first the best-100 sheet products ("Amazon direct links") that have real
       // Walmart AND eBay prices, then the rest of the best 100, then other Walmart + eBay products.
       // Emad 2026-12-17: Walmart first (more professional) until Target/Amazon prices arrive:
@@ -576,7 +624,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       if (state.sort === 'pop') return tier(a) - tier(b) || (a.p.rank || 999) - (b.p.rank || 999) || CATORDER.indexOf(a.p.cat) - CATORDER.indexOf(b.p.cat);
       if (a.priced !== b.priced) return a.priced ? -1 : 1;
       if (state.sort === 'save') return (b.low ? b.saving / b.low : 0) - (a.low ? a.saving / a.low : 0);
-      if (state.sort === 'stores') return b.offers.length - a.offers.length;
+      if (state.sort === 'stores') return b.no - a.no;
       if (state.sort === 'value') { if (!!a.unit !== !!b.unit) return a.unit ? -1 : 1; return (a.unit || a.low) - (b.unit || b.low); }
       return a.priced ? a.low - b.low : 0;
     });
@@ -604,31 +652,44 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       queue = queue.filter(function (r) { return r.p.brand !== 'Celixi'; });
       // Emad rule: never two products of the same brand next to each other; keep at least
       // 3 other brands between them (take the next product whose brand is not in the last 3).
-      var out = [], GAP = 3;
-      while (queue.length || cx.length) {
+      // (nx links each waiting product to the next one, so taking one out is quick with 50,000 products.)
+      var out = [], GAP = 3, len = queue.length, left = len, head = 0, nx = queue.map(function (r, i) { return i + 1; });
+      queue.forEach(function (r) { r.b = r.b || (r.p.brand || '').toLowerCase(); });
+      while (left || cx.length) {
         if (cx.length && (out.length === 2 || (out.length > 2 && (out.length - 2) % (GAP + 1) === 0))) { out.push(cx.shift()); continue; }
-        if (!queue.length) { if (out.length < 2) { out.push(cx.shift()); continue; } out = out.concat(cx); break; }
-        var recent = out.slice(-GAP).map(function (r) { return (r.p.brand || '').toLowerCase(); }), k = 0;
-        while (k < queue.length && k < 60 && recent.indexOf((queue[k].p.brand || '').toLowerCase()) !== -1) k++;
-        if (k >= queue.length || k >= 60) k = 0;
-        out.push(queue.splice(k, 1)[0]);
+        if (!left) { if (out.length < 2) { out.push(cx.shift()); continue; } out = out.concat(cx); break; }
+        var recent = out.slice(-GAP).map(function (r) { return r.b || (r.p.brand || '').toLowerCase(); }), k = 0, cur = head, prev = -1;
+        while (cur < len && k < 60 && recent.indexOf(queue[cur].b) !== -1) { prev = cur; cur = nx[cur]; k++; }
+        if (cur >= len || k >= 60) { cur = head; prev = -1; }
+        out.push(queue[cur]); left--;
+        if (prev < 0) head = nx[cur]; else nx[prev] = nx[cur];
       }
       return out;
     }
-    if (listsOnly) return { fc: FC, total: rows.length, sections: listsOnly === 'counts' ? null : homeLists() };
-    function section(title, list, catKey, total) { // total: the full count when list holds only the first page
+    if (listsOnly) return { fc: FC, total: rows.length, sections: homeLists() };
+    function section(title, list, catKey, total, open) { // open: the category's own view, no "View all"
+      // total: the full count when list holds only the first page
       total = total || list.length;
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
       head.appendChild(h); sec.appendChild(head);
       var box = el('div', LIST ? 'grid list' : 'grid'), shown = 0, more = el('button', 'more', T('See more')); more.type = 'button';
-      function fill() { if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
-        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= total; more.textContent = F('See more ({v} left)', total - shown); }
+      function fill() {
+        var part = list.slice(shown, shown + PAGE); more.disabled = true;
+        details(part, function () {
+          if (turn !== gridTurn) return;
+          more.disabled = false;
+          if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
+          part.forEach(function (r) { box.appendChild(card(r)); });
+          if (shown) details(list.slice(shown + PAGE, shown + 2 * PAGE), function () {}); // they are reading on: get the next rows ready
+          shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= total; more.textContent = F('See more ({v} left)', total - shown);
+        });
+      }
       more.addEventListener('click', function () {
         if (shown < list.length || list.length >= total) return fill();
         more.disabled = true; loadFull(function () { more.disabled = false; grid(true).sections.forEach(function (x) { if (x.k === catKey) { list = x.rows; total = x.n; } }); fill(); }, function () { more.disabled = false; });
       });
       fill();
-      if (catKey) { var all = el('button', null, F('View all {v}', total)); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
+      if (catKey && !open) { var all = el('button', null, F('View all {v}', total)); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
       sec.appendChild(box); sec.appendChild(more);
       var after = feedAd(); if (after) { sec.appendChild(after); setTimeout(pushAd, 0); } // banner after See more
       return sec;
@@ -654,11 +715,12 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     }
     if (state.cat === 'all' && !q && !hasB && !anyF() && state.sort === 'pop') {
       // Home: one best-selling section per category, 3 rows each. Celixi sits between competitors (3rd, 7th...), labelled Featured.
-      drawHome(homeLists());
+      busy(false); g.innerHTML = ''; drawHome(homeLists());
     } else {
       if (state.sort === 'pop' && !hasB && !q) rows = spread(rows);
       var title = q ? F('Results for “{v}”', state.q.trim()) : (hasB ? Object.keys(bset).join(', ') + (state.cat !== 'all' ? ' ' + CATS[state.cat] : '') : (state.cat === 'all' ? T('All products') : (state.sort === 'pop' ? F('Best-selling {v}', T(state.sub) || CATS[state.cat]) : (T(state.sub) || CATS[state.cat]))));
-      g.appendChild(section(title, rows, null));
+      busy(true); // the old cards stay, dimmed, until the first new ones are ready
+      details(rows.slice(0, PAGE), function () { if (turn !== gridTurn) return; busy(false); g.innerHTML = ''; g.appendChild(section(title, rows, null)); });
     }
     $('empty').hidden = rows.length > 0;
     renderSide(FC, rows.length);
@@ -677,11 +739,11 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   function clearAll() { state.f = { brands: [], price: '', stores: [], deals: false, size: '' }; state.brand = ''; state.sub = ''; }
   function setF(fn) { fn(); writeHash(); chips(); grid(); }
   function facets(all) {
-    var FC = { cat: {}, sub: {}, brand: {}, price: {}, store: {}, deal: 0, size: {} }, keys = Object.keys(CATS);
+    var FC = { cat: {}, sub: {}, brand: {}, price: {}, store: {}, deal: 0, size: {} };
     all.forEach(function (r) {
       var m = r.m, p = r.p;
       if (pass(m, 'c')) {
-        keys.forEach(function (k) { if (inCat(p, k)) FC.cat[k] = (FC.cat[k] || 0) + 1; });
+        ['all', COLS[p.cat] ? '' : p.cat].concat(p.cols || []).forEach(function (k) { if (k) FC.cat[k] = (FC.cat[k] || 0) + 1; });
         if (p.cat === state.cat && p.sub) FC.sub[p.sub] = (FC.sub[p.sub] || 0) + 1;
       }
       if (pass(m, 'b')) FC.brand[p.brand] = (FC.brand[p.brand] || 0) + 1;
@@ -780,31 +842,14 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     sd.scrollTop = st;
     if (keep) { var k2 = sd.querySelector('[data-k="' + (window.CSS && CSS.escape ? CSS.escape(keep) : keep) + '"]'); if (k2) k2.focus({ preventScroll: true }); }
   }
-  // What the home page needs before the shopper searches or filters: the first products of each section, the
-  // brand rows, and the counts in the menu and filter column.
-  function homeFile(catalog, offers, rg) {
-    var d = join(catalog, offers); state.region = rg; expand(d); data = d; SUBS = d.subs || {};
-    var out = grid(true), h = { home: 1, rg: rg, sample: d.sample, updated: d.updated, subs: d.subs, logos: d.logos, total: out.total, fc: out.fc, tb: {}, subn: {} };
-    Object.keys(CATS).forEach(function (c) { h.tb[c] = topBrands(c, 24); });
-    Object.keys(SUBS).forEach(function (c) { h.subn[c] = {}; SUBS[c].forEach(function (s) { h.subn[c][s] = subCount(c, s); }); });
-    var fb = out.fc.brand, names = Object.keys(fb).sort(function (a, b) { return fb[b] - fb[a] || a.localeCompare(b); });
-    out.fc.nb = names.length; out.fc.brand = {}; names.slice(0, 8).forEach(function (b) { out.fc.brand[b] = fb[b]; });
-    h.sections = out.sections.map(function (x) {
-      return { k: x.k, n: x.n, rows: x.rows.slice(0, PAGE).map(function (r) {
-        var p = {}; ['id', 'cat', 'brand', 'name', 'image', 'size', 'sponsored', 'rating', 'reviews', 'dl'].forEach(function (f) { if (r.p[f] != null) p[f] = r.p[f]; });
-        return { p: p, rg: r.rg, priced: r.priced, low: r.low, saving: r.saving, offers: r.offers.map(function (o) { return { source: o.source, price: o.price, url: o.url }; }) };
-      }) };
-    });
-    return h;
-  }
   function openSide(on) {
     var sd = $('fside'); sd.classList.toggle('open', on); $('fback').hidden = !on; document.documentElement.classList.toggle('fs-lock', on);
     $('fopen').setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) sd.focus({ preventScroll: true }); else if (window.matchMedia('(max-width: 1279px)').matches) $('fopen').focus({ preventScroll: true });
   }
-  // Build step (scripts/home_lists.js): runs this same code to make each country's small home file, so the
+  // Build step (scripts/home_lists.js): runs this same code to make the home, search and card files, so the
   // order rules exist only once. Everything below needs a real page.
-  if (window.BUTYFY_BUILD) { window.BUTYFY_BUILD(homeFile); return; }
+  if (window.BUTYFY_BUILD) { window.BUTYFY_BUILD({ CATS: CATS, COLS: COLS, PAGE: PAGE, CHUNK: CHUNK, grid: grid, rowsFor: rowsFor, topBrands: topBrands, subCount: subCount, use: function (d, rg) { data = d; SUBS = d.subs || {}; state.region = rg; } }); return; }
   $('fopen').addEventListener('click', function () { openSide(true); loadFull(); });
   $('fback').addEventListener('click', function () { openSide(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('fside').classList.contains('open')) openSide(false); });
@@ -827,8 +872,10 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} start(); partnerBanners(); });
   var qt; $('q').addEventListener('input', function (e) { state.q = e.target.value; clearTimeout(qt); qt = setTimeout(grid, 150); });
   $('q').addEventListener('focus', function () { loadFull(); });
-  // Desktop: get the full list ready at the first sign of use. Phones wait for a search, a filter or a tap that needs it.
-  if (window.matchMedia('(min-width: 1280px)').matches) ['pointermove', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { loadFull(); }, { once: true, passive: true }); });
+  // Get the search list ready at the first sign of use, so the first search or filter answers at once.
+  // On phones that is the first touch, unless the visitor saves data or has a slow connection.
+  var nc = navigator.connection || {};
+  if (window.matchMedia('(min-width: 1280px)').matches || !(nc.saveData || /2g|3g/.test(nc.effectiveType || ''))) ['pointermove', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { loadFull(); }, { once: true, passive: true }); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
   $('brandsel').addEventListener('change', function (e) { state.brand = e.target.value; chips(); grid(); });
@@ -836,21 +883,6 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMega(); });
   document.addEventListener('click', function (e) { if (!$('mega').hidden && !e.target.closest('#mega') && !e.target.closest('#catbtn')) closeMega(); });
   chips();
-  function expand(d) {  // products.json stores most store links as an index into d.stores; rebuild them here
-    if (!d.stores) return;
-    d.products.forEach(function (p) {
-      var q = encodeURIComponent(p.brand + ' ' + p.name).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }).replace(/%20/g, '+'), offers = {};
-      Object.keys(p.o || {}).forEach(function (rg) {
-        offers[rg] = p.o[rg].map(function (x) {
-          // real: a price or a direct product link (not just the store's search page); used by the Store filter.
-          if (typeof x === 'object' && !Array.isArray(x)) return { source: x.source, price: x.price == null ? null : x.price, url: x.url, real: 1 };
-          var i = Array.isArray(x) ? x[0] : x, st = d.stores[i];
-          return { source: st[0], price: Array.isArray(x) ? x[1] : null, url: st[1].replace('{q}', q), real: Array.isArray(x) ? 1 : 0 };
-        });
-      });
-      p.offers = offers; delete p.o;
-    });
-  }
   // Hero strip: real price gaps right now (2+ stores with a price for the visitor's region). Hidden when fewer than 3.
   function saves() {
     var box = $('saves'), list = $('saveslist'); if (!box || !data) return; list.innerHTML = '';
@@ -872,41 +904,58 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       t.appendChild(el('em', null, F('Save {v}', money(r.hi.price - r.lo.price)))); a.appendChild(t); list.appendChild(a);
     });
   }
-  // catalog.json (all products) and offers-<country>.json list the products in the same order; put them together.
-  function join(d, o) {
-    if (d.v !== o.v || d.products.length !== o.p.length) throw new Error('catalog and offers differ');
-    d.stores = o.stores; if (o.cs) d.cs = o.cs;
-    d.products.forEach(function (p, i) { var x = o.p[i]; p.o = x.o || {}; if (x.dl) p.dl = x.dl; if (x.dz) p.dz = x.dz; });
-    return d;
-  }
   function getJson(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function failed() { busy(false); $('empty').textContent = T('Could not load the product list. Refresh the page to try again.'); $('empty').hidden = false; }
   function use(d) { data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; }
-  // Full product list for the visitor's country (about 1.3 MB), fetched once, only when something needs it.
+  // Search list for the visitor's country: idx.json (names, brands...) and idx-<country>.json (lowest price, stores...)
+  // hold one value per product, in columns. Made by scripts/home_lists.js.
+  function unpack(a, b, rg) {
+    if (a.v !== b.v) throw new Error('version');
+    var d = { v: a.v, rg: rg, rowsRg: rg, sample: a.sample, subs: a.subs, logos: a.logos, products: [], rows: [] }, C = Object.keys(COLS), rows = [];
+    var sets = b.sets.map(function (l) { var o = {}; l.forEach(function (i) { o[b.stores[i]] = 1; }); return o; });
+    a.n.forEach(function (n, i) {
+      var p = { name: n, brand: a.brands[a.b[i]], cat: a.cats[a.c[i]] };
+      if (a.s[i]) p.sub = a.sublist[a.s[i] - 1];
+      if (a.k[i]) p.cols = C.filter(function (c, j) { return a.k[i] >> j & 1; });
+      if (a.r[i]) p.rank = a.r[i]; if (a.z[i]) p.size = { v: a.z[i] };
+      var x = a.x[i]; if (x) { if (x.top) p.top = 1; if (x.sponsored) p.sponsored = x.sponsored; if (x.reviews) { p.reviews = x.reviews; p.rating = x.rating; } }
+      var fl = b.fl[i], r = rowFrom(p, b.lo[i], b.hi[i] || b.lo[i], fl >> 4 & 7, fl >> 7, !!(fl & 1), !!(fl & 2), fl >> 2 & 1, !!(fl & 8), sets[b.st[i]]);
+      r.s = i; rows[a.o[i]] = r;
+    });
+    rows.forEach(function (r) { d.products.push(r.p); if (r.no) d.rows.push(r); });
+    return d;
+  }
   var fullFor = '', fullWait = [];
+  // Last resort when a file is missing or from another build: the complete list with every offer.
+  function loadAll(rg, cb) {
+    return getJson('/data/products.json').then(function (d) { if (state.region !== rg) return; d.rg = rg; HOME = {}; use(d); fillBrands(); if (cb) cb(); }).catch(function () { if (state.region === rg) failed(); });
+  }
   function loadFull(cb, onfail) {
     var rg = state.region;
     if (data && !data.home && data.rg === rg) { if (cb) cb(); return; }
     if (fullFor !== rg) { fullWait = []; fullFor = rg;
-      Promise.all([getJson('/data/catalog.json'), getJson('/data/offers-' + rg + '.json')]).then(function (f) { return join(f[0], f[1]); })
+      Promise.all([getJson('/data/idx.json'), getJson('/data/idx-' + rg + '.json')]).then(function (f) { return unpack(f[0], f[1], rg); })
         .catch(function () { return getJson('/data/products.json'); }).then(function (d) {
         if (fullFor !== rg) return; // the visitor switched country meanwhile
-        expand(d); d.rg = rg; use(d); fillBrands();
+        d.rg = rg; use(d); fillBrands();
+        if (HOME[rg] && HOME[rg].v !== d.v) { HOME = {}; if (atHome(true)) render(); } // the site was updated since this page opened
         // The home view stays as drawn; only the filter column gets the complete brand and store counts.
-        if (atHome() && !fullWait.some(function (w) { return w[0] === render; })) { var c = grid('counts'); renderSide(c.fc, c.total); }
+        if (atHome() && !fullWait.some(function (w) { return w[0] === render; })) grid('side');
         done(0);
       }).catch(function () { if (fullFor === rg) { fullFor = ''; done(1); } });
     }
     if (cb && !fullWait.some(function (w) { return w[0] === cb; })) fullWait.push([cb, onfail]);
     function done(bad) { var l = fullWait; fullWait = []; l.forEach(function (w) { if (!bad) w[0](); else if (w[1]) w[1](); else failed(); }); }
   }
-  // First load, and again when the country changes: the small home file, or the full list for search and filter links.
+  // First load, and again when the country changes: the small home file, or the search list for search and filter links.
   function start() {
     var rg = state.region; fullFor = ''; fullWait = [];
     $('q').value = state.q;
     if (!atHome()) { loadFull(render); return; }
-    getJson('/data/home-' + rg + '.json').then(function (d) { if (state.region !== rg || (data && !data.home && data.rg === rg)) return; use(d); render(); })
-      .catch(function () { if (state.region === rg) loadFull(render); });
+    getJson('/data/home-' + rg + '.json').then(function (d) {
+      if (state.region !== rg || (data && !data.home && data.rg === rg)) return;
+      HOME[rg] = d; use(d); render();
+    }).catch(function () { if (state.region === rg) loadFull(render); });
   }
   start();
 })();

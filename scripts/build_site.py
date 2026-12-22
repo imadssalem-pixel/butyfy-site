@@ -4,7 +4,7 @@ Makes: index.html, one SEO page per product (p/<id>.html), sitemap.xml,
 robots.txt (open to Google and AI crawlers), llms.txt, CNAME, data/products.json.
 Run: python scripts/build_site.py   (reads src/index.html and data/products.json)
 """
-import hashlib, html, json, os, re, shutil, subprocess, sys, urllib.parse
+import html, json, os, re, shutil, subprocess, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from taxonomy import sub_for, sub_order
 from datetime import date
@@ -359,30 +359,10 @@ def compact(data):
         d["cs"] = {rg: sorted(v) for rg, v in cs.items()}
     return d
 
-def home_files(data):
-    """Data the home page loads instead of the big products.json:
-    - data/home-<region>.json: just what the home page shows first. Made by the home page's own script
-      (scripts/home_lists.js, Node), so the order rules live only in src/index.html.
-    - data/catalog.json (every product, no offers) + data/offers-<region>.json (that country's offers, same
-      order): loaded together when the shopper searches or filters.
-    If any of them is missing or out of step, the page falls back to products.json."""
-    drop = ("image_large", "image_credit", "added", "upc", "ean", "wait")
-    stamp = hashlib.md5("|".join(p["id"] for p in data["products"]).encode()).hexdigest()[:10]
-    def save(name, d):
-        json.dump(d, open(f"dist/data/{name}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    for n, rg in enumerate(REGIONS):
-        prods = []
-        for p in data["products"]:
-            of = p.get("offers") or {}
-            # Same fallback as the page: no offers for this country -> the US stores (shown without prices).
-            keep = {rg: of[rg]} if of.get(rg) else ({"US": of["US"]} if of.get("US") else {})
-            prods.append({**{k: v for k, v in p.items() if k not in drop}, "offers": keep})
-        d = compact({**data, "products": prods})
-        save(f"offers-{rg}", {"v": stamp, "stores": d["stores"], "cs": d.get("cs"),
-                              "p": [{k: p[k] for k in ("o", "dl", "dz") if p.get(k)} for p in d["products"]]})
-        if n == 0:
-            save("catalog", {"v": stamp, **{k: v for k, v in d.items() if k not in ("stores", "cs", "products")},
-                             "products": [{k: v for k, v in p.items() if k not in ("o", "dl", "dz")} for p in d["products"]]})
+def home_files():
+    """Small data files the home page loads instead of the big products.json (home view, search list, card
+    details). Made by the page's own script (scripts/home_lists.js, Node), so the order rules live only in
+    src/index.html. If this fails, the page falls back to products.json."""
     try:
         subprocess.run(["node", "scripts/home_lists.js", *REGIONS], check=True)
     except (OSError, subprocess.CalledProcessError) as x:
@@ -446,7 +426,7 @@ def main():
     shutil.rmtree("dist", ignore_errors=True)
     os.makedirs("dist/p"); os.makedirs("dist/data")
     json.dump(compact(data), open("dist/data/products.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    home_files(data)
+    home_files()
     extra_urls = []
     # Favicon and app icons (static/) go to the site root.
     for f in os.listdir("static"):
