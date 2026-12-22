@@ -989,7 +989,16 @@ def links_everywhere():
             if 'http-equiv="refresh"' in h:
                 continue
             lang = (re.search(r'<html lang="(\w+)"', h) or [None, "en"])[1]
-            h = h.replace("</head>", f'<link rel="stylesheet" href="/extras.css?v={VER["extras.css"]}">\n</head>', 1)
+            home = fn == "index.html" and '<div id="grid"' in h
+            # Home pages carry this CSS inline: one request less before the first view on phones.
+            h = h.replace("</head>", ("<style>" + open("static/extras.css", encoding="utf-8").read() + "</style>\n</head>") if home
+                          else f'<link rel="stylesheet" href="/extras.css?v={VER["extras.css"]}">\n</head>', 1)
+            # Saved and Basket links are in the page from the start (extras.js and basket.js only add the counts):
+            # adding them later made the menu wrap and pushed the whole page down.
+            bw = {"fr": "Panier", "es": "Cesta", "de": "Warenkorb"}.get(lang, "Basket"); bh = bs.lpath(lang, "/basket.html") if lang in bs.I18N else "/basket.html"
+            links = ('<a id="xsavednav" href="/saved.html" aria-label="Saved products">♡<span class="xl">&nbsp;Saved</span></a>'
+                     f'<a id="xbasketnav" href="{bh}" aria-label="{bw}">🛒<span class="xl">&nbsp;{bw}</span></a>')
+            h = re.sub(r'(<nav aria-label="Main">.*?)(<span class="langs"|</nav>)', lambda m: m.group(1) + links + m.group(2), h, count=1, flags=re.S)
             h = re.sub(r'(<nav aria-label="Main">)', r'\1<a href="/price-drops.html">' + NAVWORD.get(lang, NAVWORD["en"]) + "</a>", h, count=1)
             h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a>'
                        + f'<a href="{bs.lpath(lang, "/coupons.html") if lang in bs.I18N else "/coupons.html"}">{e(CWORD.get(lang, CWORD["en"]))}</a><a href="/compare/">Compare</a>'
