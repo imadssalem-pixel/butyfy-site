@@ -61,19 +61,45 @@ def money(v):
 
 BG_DIR = "data/video-bg"  # AI lifestyle photos (ChatGPT, invented adults), named <cat>-NN.jpg: skin, makeup, hair, body, frag
 
-def lifestyle_bg(cat, seed):
-    """A lifestyle photo for the opening scene: same category first, else any. None if there are none."""
-    if not os.path.isdir(BG_DIR):
-        return None
-    files = sorted(f for f in os.listdir(BG_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png")))
-    pool = [f for f in files if f.startswith(f"{cat}-") or f.startswith("any-")]
-    if not pool:
-        return None
-    im = Image.open(os.path.join(BG_DIR, pool[seed % len(pool)])).convert("RGB")
+LOGO = "data/butyfy-logo.png"
+INTRO = 3.0  # Emad 2026-12-22: brand message + logo + www.ButyFy.com in the first 3 seconds
+
+def cover(im):
     s = max(W / im.width, H / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2
     return im.crop((x, y, x + W, y + H))
+
+def clip_frames(path, seconds):
+    """Frames (1080x1920, 30 fps) from the start of an AI clip; loops if the clip is shorter."""
+    n = int(seconds * FPS)
+    cmd = [ffmpeg_exe(), "-loglevel", "error", "-i", path, "-t", str(seconds), "-vf",
+           f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    size = W * H * 3
+    frames = [Image.frombytes("RGB", (W, H), raw[i:i + size]) for i in range(0, len(raw) - size + 1, size)]
+    return [frames[i % len(frames)] for i in range(n)] if frames else None
+
+def lifestyle_bg(cat, seed):
+    """AI lifestyle clip (.mp4) or photo for the opening, same category (or any-NN). None if there is none.
+    Returns ("clip", [frames]) or ("photo", image)."""
+    if not os.path.isdir(BG_DIR):
+        return None
+    files = sorted(f for f in os.listdir(BG_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png", ".mp4")))
+    pool = [f for f in files if f.startswith(f"{cat}-") or f.startswith("any-")]
+    if not pool:
+        return None
+    clips = [f for f in pool if f.endswith(".mp4")]
+    pick = (clips or pool)[seed % len(clips or pool)]
+    path = os.path.join(BG_DIR, pick)
+    if pick.endswith(".mp4"):
+        try:
+            fr = clip_frames(path, INTRO)
+            return ("clip", fr) if fr else None
+        except Exception as ex:
+            print(f"  clip {pick} unreadable ({ex})")
+            return None
+    return ("photo", cover(Image.open(path).convert("RGB")))
 
 class Video:
     def __init__(self, item, seed=0):
@@ -88,8 +114,36 @@ class Video:
         self.scenes = self.build_scenes()
 
     # ----- static layers, drawn once -----
+    def intro(self):
+        """Text layer for the first 3 seconds (transparent when there is an AI background)."""
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0) if self.bg else (196, 37, 99, 255))
+        if self.bg:
+            fade = Image.new("L", (1, H))
+            for yy in range(H):
+                top = max(0.0, 1 - yy / (H * 0.62))
+                bot = max(0.0, (yy - H * 0.7) / (H * 0.3))
+                fade.putpixel((0, yy), int(215 * min(1.0, max(top, bot) * 1.25)))
+            shade = Image.new("RGBA", (W, H), (20, 10, 15, 255))
+            shade.putalpha(fade.resize((W, H)))
+            im.alpha_composite(shade)
+        d = ImageDraw.Draw(im)
+        if os.path.exists(LOGO):
+            lg = Image.open(LOGO).convert("RGBA").crop((230, 110, 960, 300))  # trim the white margin
+            lg = lg.resize((560, round(560 * lg.height / lg.width)))
+            card = Image.new("RGBA", (lg.width + 80, lg.height + 50), (0, 0, 0, 0))
+            ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=40, fill="#FFFFFF")
+            card.alpha_composite(lg, (40, 25))
+            im.alpha_composite(card, ((W - card.width) // 2, 150))
+        y = centered(d, 420, ["Stop comparing", "10 sites."], serif(118, "Black"), "#FFFFFF")
+        centered(d, y + 24, ["Find it all in one place."], sans(62, "SemiBold"), "#FFE3EE")
+        d.rounded_rectangle([150, H - 330, W - 150, H - 190], radius=70, fill=PINK)
+        d.text((W // 2, H - 260), "www.ButyFy.com", font=serif(84, "Bold"), fill="#FFFFFF", anchor="mm")
+        if self.bg:
+            d.text((W - 40, H - 60), "AI-generated", font=sans(26, "Medium"), fill=(255, 255, 255, 170), anchor="rs")
+        return im
+
     def hook(self):
-        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if self.bg else Image.new("RGB", (W, H), PINK)
+        im = Image.new("RGB", (W, H), PINK)
         d = ImageDraw.Draw(im)
         where = WHERE.get(self.it.get("region", "US"), "")
         if self.it["kind"] == "viral":
@@ -100,19 +154,7 @@ class Video:
             top, big, sub = f"Same product{where}.", f"{money(self.save)} difference.", "Which store would you pick?"
         else:
             top, big, sub = "Before you buy:", "check the price.", self.it["brand"]
-        if self.bg:
-            # dark fade at the top so white text reads on the photo; text sits in the calm top third
-            fade = Image.new("L", (1, H))
-            for yy in range(H):
-                fade.putpixel((0, yy), int(170 * max(0.0, 1 - yy / (H * 0.55))))
-            shade = Image.new("RGBA", (W, H), (20, 10, 15, 255))
-            shade.putalpha(fade.resize((W, H)))
-            im.alpha_composite(shade)
-            d = ImageDraw.Draw(im)
-            y = 170
-            d.text((W - 40, H - 50), "AI-generated image", font=sans(26, "Medium"), fill=(255, 255, 255, 170), anchor="rs")
-        else:
-            y = 640
+        y = 640
         y = centered(d, y, wrap(d, top, sans(70, "SemiBold"), W - 160, 2), sans(70, "SemiBold"), "#FFFFFF")
         y = centered(d, y + 30, wrap(d, big, serif(124, "Black"), W - 140, 3), serif(124, "Black"), "#FFFFFF")
         centered(d, y + 50, wrap(d, sub, sans(52, "Medium"), W - 200, 2), sans(52, "Medium"), "#FFE3EE")
@@ -177,36 +219,47 @@ class Video:
     def cta(self):
         im = Image.new("RGB", (W, H), INK)
         d = ImageDraw.Draw(im)
-        y = centered(d, 640, ["Stop checking", "10 sites."], serif(120, "Black"), "#FFFFFF")
-        y = centered(d, y + 40, ["Compare every store, free:"], sans(58, "Medium"), "#E8D9CF")
-        d.rounded_rectangle([170, y + 60, W - 170, y + 220], radius=80, fill=PINK)
-        d.text((W // 2, y + 140), "butyfy.com", font=serif(96, "Bold"), fill="#FFFFFF", anchor="mm")
-        centered(d, y + 290, wrap(d, f"Search \u201c{self.it['brand']}\u201d", sans(48, "Medium"), W - 200, 2), sans(48, "Medium"), "#C9BBB0")
+        if os.path.exists(LOGO):
+            lg = Image.open(LOGO).convert("RGBA").crop((230, 110, 960, 300))
+            lg = lg.resize((640, round(640 * lg.height / lg.width)))
+            card = Image.new("RGBA", (lg.width + 90, lg.height + 60), (0, 0, 0, 0))
+            ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=44, fill="#FFFFFF")
+            card.alpha_composite(lg, (45, 30))
+            im.paste(card, ((W - card.width) // 2, 620), card)
+        d.rounded_rectangle([150, 1000, W - 150, 1150], radius=75, fill=PINK)
+        d.text((W // 2, 1075), "www.ButyFy.com", font=serif(84, "Bold"), fill="#FFFFFF", anchor="mm")
+        centered(d, 1220, wrap(d, f"Search \u201c{self.it['brand']}\u201d", sans(48, "Medium"), W - 200, 2), sans(48, "Medium"), "#C9BBB0")
         return im
 
     def build_scenes(self):
-        self.L = {"hook": self.hook(), "product": self.product(), "prices": self.prices_bg(), "cta": self.cta(),
+        self.L = {"intro": self.intro(), "hook": self.hook(), "product": self.product(), "prices": self.prices_bg(), "cta": self.cta(),
                   "rows": [self.row(i, s, v) for i, (s, v) in enumerate(self.rows)], "saving": self.saving()}
         n = len(self.rows)
-        self.t_hook, self.t_prod = (3.2 if self.bg else 2.4), 2.8
+        self.t_intro, self.t_hook, self.t_prod = INTRO, 2.0, 2.6
         self.t_price = 1.0 + 0.45 * n + 2.4
-        self.t_cta = 2.6
-        return self.t_hook + self.t_prod + self.t_price + self.t_cta
+        self.t_cta = 1.6
+        return self.t_intro + self.t_hook + self.t_prod + self.t_price + self.t_cta
 
     # ----- one frame -----
     def frame(self, t):
         L = self.L
-        if t < self.t_hook and self.bg:
-            s = 1.0 + 0.06 * (t / self.t_hook)  # slow push-in on the photo, text stays still
-            im = self.bg.resize((int(W * s), int(H * s)))
-            x, y = (im.width - W) // 2, (im.height - H) // 3
-            im = im.crop((x, y, x + W, y + H)).convert("RGBA")
-            txt = L["hook"].copy()
-            k = ease(t / 0.6)
+        if t < self.t_intro:
+            k = ease(t / 0.5)
+            if self.bg and self.bg[0] == "clip":
+                im = self.bg[1][min(int(t * FPS), len(self.bg[1]) - 1)].convert("RGBA")
+            elif self.bg:
+                s = 1.0 + 0.06 * (t / self.t_intro)  # slow push-in on a still photo
+                b = self.bg[1].resize((int(W * s), int(H * s)))
+                x, y = (b.width - W) // 2, (b.height - H) // 3
+                im = b.crop((x, y, x + W, y + H)).convert("RGBA")
+            else:
+                im = Image.new("RGBA", (W, H), PINK)
+            txt = L["intro"].copy()
             if k < 1:
                 txt.putalpha(txt.getchannel("A").point(lambda a: int(a * k)))
-            im.alpha_composite(txt, (0, int((1 - k) * 40)))
+            im.alpha_composite(txt, (0, int((1 - k) * 30)))
             return im.convert("RGB")
+        t -= self.t_intro
         if t < self.t_hook:
             s = 1.08 - 0.08 * ease(t / 0.5)
             im = L["hook"].resize((int(W * s), int(H * s)))
