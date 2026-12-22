@@ -46,6 +46,7 @@ def pin_img(slug, title):
     return (f'<figure style="margin:32px 0;text-align:center"><img src="/pin-{slug}.jpg" alt="{e(title)} - Butyfy" '
             f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>') + tip_imgs(slug)
 
+THIN = set()  # product ids without any price or review (noindex, not in sitemap)
 TIPS = json.load(open("data/pinterest-tips.json", encoding="utf-8")) if os.path.exists("data/pinterest-tips.json") else {}
 def tip_imgs(slug):
     """Quick-tip graphics (also posted to Pinterest) under the matching English guide."""
@@ -653,8 +654,14 @@ def main():
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
         if ld.get("@graph") and ld["@graph"][0].get("@type") == "Product":
             ld["@graph"][0]["description"] = d
+        # AdSense "low value content" (2026-12-22): pages with no real price anywhere and no reviews are
+        # near-identical "See price" pages. Keep them for shoppers but keep them out of Google's index
+        # and the sitemap until a store feed gives them a price.
+        thin = not any(o.get("price") is not None for v in p["offers"].values() for o in v) and not prv
+        if thin:
+            THIN.add(p["id"])
         page = (head(f'{p["brand"]} {p["name"]} price comparison | Butyfy', d, f'/p/{p["id"]}.html',
-                     fonts + "\n" + style + PCSS + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                     fonts + "\n" + style + PCSS + ('\n<meta name="robots" content="noindex,follow">' if thin else "") + f'\n<script type="application/ld+json">{json.dumps(ld)}</script>\n')
                 + f'''</head>
 <body>
 {tr_html("en", TOPBAR)}
@@ -868,7 +875,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
                 + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in rows) + "</urlset>\n")
     hubs = [u for u in extra_urls if "/b/" in u or "/c/" in u]
     pages = [(SITE + "/", today)] + [(u, None) for u in extra_urls if u not in set(hubs)]
-    prod_rows = [(f'{SITE}/p/{p["id"]}.html', plast(p["id"])) for p in prods]
+    prod_rows = [(f'{SITE}/p/{p["id"]}.html', plast(p["id"])) for p in prods if p["id"] not in THIN]
     maps = {"sitemap-pages.xml": pages, "sitemap-hubs.xml": [(u, None) for u in hubs]}
     for i in range(0, len(prod_rows), 5000):
         maps[f"sitemap-products-{i // 5000 + 1}.xml"] = prod_rows[i:i + 5000]
