@@ -59,9 +59,26 @@ WHERE = {"US": "", "UK": " in the UK", "EU": " in Europe"}
 def money(v):
     return f"{SYM}{v:,.2f}"
 
+BG_DIR = "data/video-bg"  # AI lifestyle photos (ChatGPT, invented adults), named <cat>-NN.jpg: skin, makeup, hair, body, frag
+
+def lifestyle_bg(cat, seed):
+    """A lifestyle photo for the opening scene: same category first, else any. None if there are none."""
+    if not os.path.isdir(BG_DIR):
+        return None
+    files = sorted(f for f in os.listdir(BG_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+    pool = [f for f in files if f.startswith(f"{cat}-") or f.startswith("any-")]
+    if not pool:
+        return None
+    im = Image.open(os.path.join(BG_DIR, pool[seed % len(pool)])).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    return im.crop((x, y, x + W, y + H))
+
 class Video:
-    def __init__(self, item):
+    def __init__(self, item, seed=0):
         self.it = item
+        self.bg = lifestyle_bg(item.get("cat", ""), seed)
         sp = item["stores"]
         lo = min(sp.values())
         self.rows = sorted(((s, v) for s, v in sp.items() if v <= lo * MAX_RATIO), key=lambda t: t[1])[:4]
@@ -72,7 +89,7 @@ class Video:
 
     # ----- static layers, drawn once -----
     def hook(self):
-        im = Image.new("RGB", (W, H), PINK)
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if self.bg else Image.new("RGB", (W, H), PINK)
         d = ImageDraw.Draw(im)
         where = WHERE.get(self.it.get("region", "US"), "")
         if self.it["kind"] == "viral":
@@ -83,7 +100,19 @@ class Video:
             top, big, sub = f"Same product{where}.", f"{money(self.save)} difference.", "Which store would you pick?"
         else:
             top, big, sub = "Before you buy:", "check the price.", self.it["brand"]
-        y = 640
+        if self.bg:
+            # dark fade at the top so white text reads on the photo; text sits in the calm top third
+            fade = Image.new("L", (1, H))
+            for yy in range(H):
+                fade.putpixel((0, yy), int(170 * max(0.0, 1 - yy / (H * 0.55))))
+            shade = Image.new("RGBA", (W, H), (20, 10, 15, 255))
+            shade.putalpha(fade.resize((W, H)))
+            im.alpha_composite(shade)
+            d = ImageDraw.Draw(im)
+            y = 170
+            d.text((W - 40, H - 50), "AI-generated image", font=sans(26, "Medium"), fill=(255, 255, 255, 170), anchor="rs")
+        else:
+            y = 640
         y = centered(d, y, wrap(d, top, sans(70, "SemiBold"), W - 160, 2), sans(70, "SemiBold"), "#FFFFFF")
         y = centered(d, y + 30, wrap(d, big, serif(124, "Black"), W - 140, 3), serif(124, "Black"), "#FFFFFF")
         centered(d, y + 50, wrap(d, sub, sans(52, "Medium"), W - 200, 2), sans(52, "Medium"), "#FFE3EE")
@@ -159,7 +188,7 @@ class Video:
         self.L = {"hook": self.hook(), "product": self.product(), "prices": self.prices_bg(), "cta": self.cta(),
                   "rows": [self.row(i, s, v) for i, (s, v) in enumerate(self.rows)], "saving": self.saving()}
         n = len(self.rows)
-        self.t_hook, self.t_prod = 2.4, 2.8
+        self.t_hook, self.t_prod = (3.2 if self.bg else 2.4), 2.8
         self.t_price = 1.0 + 0.45 * n + 2.4
         self.t_cta = 2.6
         return self.t_hook + self.t_prod + self.t_price + self.t_cta
@@ -167,6 +196,17 @@ class Video:
     # ----- one frame -----
     def frame(self, t):
         L = self.L
+        if t < self.t_hook and self.bg:
+            s = 1.0 + 0.06 * (t / self.t_hook)  # slow push-in on the photo, text stays still
+            im = self.bg.resize((int(W * s), int(H * s)))
+            x, y = (im.width - W) // 2, (im.height - H) // 3
+            im = im.crop((x, y, x + W, y + H)).convert("RGBA")
+            txt = L["hook"].copy()
+            k = ease(t / 0.6)
+            if k < 1:
+                txt.putalpha(txt.getchannel("A").point(lambda a: int(a * k)))
+            im.alpha_composite(txt, (0, int((1 - k) * 40)))
+            return im.convert("RGB")
         if t < self.t_hook:
             s = 1.08 - 0.08 * ease(t / 0.5)
             im = L["hook"].resize((int(W * s), int(H * s)))
@@ -260,7 +300,7 @@ def main():
         SYM = it.get("symbol", "$")
         name = f"{date.today().isoformat()}-{tag}.mp4"
         try:
-            Video(it).render(os.path.join(OUT, name))
+            Video(it, day + len(made)).render(os.path.join(OUT, name))
             made.append((name, it))
         except Exception as ex:
             print(f"  video {tag} failed: {ex}")

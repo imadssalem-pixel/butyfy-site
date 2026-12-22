@@ -230,7 +230,7 @@ def posts(x, rows, picks, idx):
         out.append({"kind": "gap", "text": f'Same product, different price today:\n{p["brand"]} {name}\n{usd(r["lo"])} at {r["cheap"]}{note} vs {usd(r["hi"])} at {r["dear"]}\n'
                     f'{tags.get(p.get("cat"), "#beauty")} #beautydeals',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices', "desc": "Today's prices at every store, side by side.",
-                    "image": p.get("image") or "", "brand": p["brand"], "name": name, "stores": r["stores"]})
+                    "image": p.get("image") or "", "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "stores": r["stores"]})
         if len(out) >= 40:
             break
     for p, label, why in picks:
@@ -242,7 +242,7 @@ def posts(x, rows, picks, idx):
         note = " (check the seller rating)" if pm[1] == "eBay" else ""
         out.append({"kind": "viral", "text": f'Viral pick: {name}\n{why}\nCheapest today: {usd(pm[0])} at {pm[1]}{note}\n#TikTokMadeMeBuyIt #beauty',
                     "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f"{label}: cheapest price today", "desc": why, "image": p.get("image") or "",
-                    "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
+                    "cat": p.get("cat", ""), "brand": p["brand"], "name": bs.sizes(p["name"]), "label": label, "stores": store_prices(p) or {pm[1]: pm[0]}})
     if idx:
         out.insert(0, {"kind": "index", "text": f'We compared {idx["n"]:,} beauty products across US stores today.\nMedian price gap for the exact same product: {pct(idx["med"])}.\n'
                        f'{pct(idx["big"])} are 20%+ cheaper at one store. #beauty #skincare #data',
@@ -305,7 +305,7 @@ def regional_posts(x, picks):
                 out.append({"kind": kind if kind == "gap" else ("viral" if label else "pick"), "region": reg, "country": c, "symbol": sym,
                             "text": text, "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices',
                             "desc": "Today's prices at every store, side by side.", "image": p.get("image") or "",
-                            "brand": p["brand"], "name": name, "label": label, "stores": sp})
+                            "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "label": label, "stores": sp})
                 n += 1
                 if n >= 20:
                     break
