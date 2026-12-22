@@ -13,6 +13,7 @@ import csv, io, json, os, re, sys, urllib.request
 
 OUT = "data/usa-sheet-rows.csv"
 LATE = "data/usa-sheet-late.json"
+MANUAL = "data/usa-sheet-manual.csv"
 COLS = [("Target", "Target price", "Target link"), ("Ulta", "Ulta price", "Ulta link"), ("Amazon", None, "Amazon link")]
 
 
@@ -24,16 +25,20 @@ def col(row, start):
 
 
 def main():
-    src = (sys.argv[1:] or [os.environ.get("USA_PRICES_CSV_URL", "")])[0]
-    if not src:
-        print("No USA_PRICES_CSV_URL: keeping", OUT); return
-    try:
-        if src.startswith("http"):
-            text = urllib.request.urlopen(src, timeout=60).read().decode("utf-8-sig")
-        else:
-            text = open(src, encoding="utf-8-sig").read()
-    except Exception as ex:
-        print("USA price sheet not read:", ex); return
+    # data/usa-sheet-manual.csv: checked rows from sheet copies Emad sends as files (same columns).
+    # The live sheet (USA_PRICES_CSV_URL) is read after it, so its rows win.
+    srcs = [MANUAL] if os.path.exists(MANUAL) else []
+    srcs += sys.argv[1:] or ([os.environ["USA_PRICES_CSV_URL"]] if os.environ.get("USA_PRICES_CSV_URL") else [])
+    text = ""
+    for src in srcs:
+        try:
+            t = (urllib.request.urlopen(src, timeout=60).read().decode("utf-8-sig") if src.startswith("http")
+                 else open(src, encoding="utf-8-sig").read())
+        except Exception as ex:
+            print("USA price sheet not read:", src[:60], ex); continue
+        text += t if not text else t.split("\n", 1)[1] if "\n" in t else ""
+    if not text:
+        print("No USA price sheet: keeping", OUT); return
     base = {r["id"]: r for r in csv.DictReader(open("data/top-us-products.csv", encoding="utf-8"))}
     out, n = [], {"price": 0, "link": 0, "hidden": 0}
     for row in csv.DictReader(io.StringIO(text)):
