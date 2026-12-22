@@ -10,9 +10,9 @@
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --font-body: Inter, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #12111F; --surface: #1C1B2E; --ink: #F1F0FA; --muted: #B3B2CA; --line: #2E2D45; --accent: #FF6FA0; --accent-ink: #12111F; --tint: #2B1A2A; --best: #5FD4A8; --ad: #1F1E33; --ad-line: #3D3C58; color-scheme: dark } }
+  --bg: #12111F; --surface: #1C1B2E; --ink: #F1F0FA; --muted: #B3B2CA; --line: #2E2D45; --accent: #FF6FA0; --accent-ink: #12111F; --tint: #2B1A2A; --best: #5FD4A8; --ad: #1F1E33; --ad-line: #3D3C58; --p2: #4CC77E; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #12111F; --surface: #1C1B2E; --ink: #F1F0FA; --muted: #B3B2CA; --line: #2E2D45; --accent: #FF6FA0; --accent-ink: #12111F; --tint: #2B1A2A; --best: #5FD4A8; --ad: #1F1E33; --ad-line: #3D3C58; color-scheme: dark }
+  --bg: #12111F; --surface: #1C1B2E; --ink: #F1F0FA; --muted: #B3B2CA; --line: #2E2D45; --accent: #FF6FA0; --accent-ink: #12111F; --tint: #2B1A2A; --best: #5FD4A8; --ad: #1F1E33; --ad-line: #3D3C58; --p2: #4CC77E; color-scheme: dark }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 .wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -151,6 +151,10 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .sect.alt .card { background: #FFFFFF; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sect { background: var(--surface); } :root:not([data-theme="light"]) .sect.alt { background: #2A2940; } :root:not([data-theme="light"]) .sect.alt .card { background: var(--surface); } }
 :root[data-theme="dark"] .sect { background: var(--surface); } :root[data-theme="dark"] .sect.alt { background: #2A2940; } :root[data-theme="dark"] .sect.alt .card { background: var(--surface); }
+/* Speed (2026-12-22): the browser skips drawing sections that are off screen. */
+.sect { content-visibility: auto; contain-intrinsic-size: auto 1900px; } /* about the height of 3 rows of 5; phones show 8 rows of 2 */
+@media (max-width: 960px) { .sect { contain-intrinsic-size: auto 3000px; } } @media (max-width: 640px) { .sect { contain-intrinsic-size: auto 4400px; } }
+#grid.busy { opacity: .5; transition: opacity .2s; }
 .sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sect-head h2 { margin: 0; font-size: 24px; }
 .sect-head button, .more { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -201,7 +205,7 @@ span.best { margin-inline-start: 6px; }
 .offers li[class*="pr"] > a:only-child { border: 1px solid var(--rk); }
 .offers li[class*="pr"]:has(> div) { border: 1px solid var(--rk); border-radius: 12px; padding: 8px 12px; }
 .offers li.pr1 > a small, .offers li.pr1 .price { color: var(--best); font-weight: 700; }
-.offers li.pr2 > a small, .offers li.pr2 .price { color: #2E9E57; font-weight: 700; }
+.offers li.pr2 > a small, .offers li.pr2 .price { color: var(--p2, #217A43); font-weight: 700; }
 .info { display: contents; }
 .cat-tag { color: var(--muted); font-size: 12px; }
 .grid.list { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -392,21 +396,22 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     });
     var sc = $('subchips'); sc.innerHTML = ''; sc.hidden = state.cat === 'all' || !data;
     if (!sc.hidden) (SUBS[state.cat] || []).forEach(function (s) {
-      var n = data.products.filter(function (p) { return p.cat === state.cat && p.sub === s; }).length; if (!n) return;
+      if (!subCount(state.cat, s)) return;
       var b = el('button', null, T(s)); b.type = 'button'; b.setAttribute('aria-pressed', state.sub === s);
       b.addEventListener('click', function () { state.sub = state.sub === s ? '' : s; chips(); grid(); }); sc.appendChild(b);
     });
     var bs = $('bstrip'); bs.innerHTML = '';
     if (data) topBrands(state.cat, 24).forEach(function (b) {
       var t = brandTile(b[0], function () {
-        state.brand = state.brand === b[0] ? '' : b[0];
-        if (state.brand && !data.products.some(function (p) { return p.brand === b[0] && inCat(p, state.cat); })) { state.cat = 'all'; state.sub = ''; }
-        chips(); grid();
+        busy(true); loadFull(function () {
+          state.brand = state.brand === b[0] ? '' : b[0];
+          if (state.brand && !data.products.some(function (p) { return p.brand === b[0] && inCat(p, state.cat); })) { state.cat = 'all'; state.sub = ''; }
+          render();
+        });
       }, state.brand === b[0]);
       bs.appendChild(t);
     });
-    var sel = $('brandsel'); if (data && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); });
-    sel.value = state.brand;
+    fillBrands();
     var af = $('activef'); af.innerHTML = ''; var parts = [];
     if (state.brand) parts.push([T('Brand: ') + state.brand, function () { state.brand = ''; }]);
     if (state.sub) parts.push([CATS[state.cat] + ' › ' + T(state.sub), function () { state.sub = ''; }]);
@@ -431,7 +436,9 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     x.appendChild(el('span', null, name)); x.addEventListener('click', onclick); return x;
   }
   function allBrands() { var m = {}; data.products.forEach(function (p) { m[p.brand] = (m[p.brand] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return [k, m[k]]; }); }
-  function topBrands(cat, n) { var m = {}; data.products.forEach(function (p) { if (inCat(p, cat) && p.brand !== FEATURED) m[p.brand] = (m[p.brand] || 0) + (1000 - Math.min(999, p.rank || 999)); }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, n).map(function (k) { return [k, m[k]]; }); }
+  function fillBrands() { var sel = $('brandsel'); if (data && !data.home && sel.options.length < 2) allBrands().forEach(function (b) { var o = el('option', null, b[0] + ' (' + b[1] + ')'); o.value = b[0]; sel.appendChild(o); }); sel.value = state.brand; }
+  function subCount(cat, s) { if (data.home) return (data.subn[cat] || {})[s] || 0; return data.products.filter(function (p) { return p.cat === cat && p.sub === s; }).length; }
+  function topBrands(cat, n) { if (data.home) return (data.tb[cat] || []).slice(0, n); var m = {}; data.products.forEach(function (p) { if (inCat(p, cat) && p.brand !== FEATURED) m[p.brand] = (m[p.brand] || 0) + (1000 - Math.min(999, p.rank || 999)); }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, n).map(function (k) { return [k, m[k]]; }); }
   function closeMega() { $('mega').hidden = true; $('catbtn').setAttribute('aria-expanded', 'false'); }
   var megaCat = '';
   function mega(cat) {
@@ -446,7 +453,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     var ms = $('msubs'); ms.innerHTML = ''; ms.appendChild(el('h3', null, CATS[cat])); var ul = el('ul');
     var all = el('li'), ab = el('button', null, F('All {v}', CATS[cat])); ab.type = 'button'; ab.style.fontWeight = '700'; ab.addEventListener('click', function () { go(cat); }); all.appendChild(ab); ul.appendChild(all);
     (SUBS[cat] || []).forEach(function (s) {
-      var n = data.products.filter(function (p) { return p.cat === cat && p.sub === s; }).length; if (!n) return;
+      var n = subCount(cat, s); if (!n) return;
       var li = el('li'), b = el('button', null, T(s) + ' '); b.type = 'button'; b.appendChild(el('small', null, '(' + n + ')')); b.addEventListener('click', function () { go(cat, s); }); li.appendChild(b); ul.appendChild(li);
     });
     ms.appendChild(ul);
@@ -463,9 +470,19 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var o = Math.round(x / 29.5735 * 10) / 10; return v + ' ml (' + o + ' oz)';
     });
   }
+  // Card photos: let the browser pick a size that fits the card (about half a phone screen, 220px on desktop)
+  // instead of the 1000px original. If a store lacks that size, fall back to the normal photo.
+  function photo(img, u) {
+    var set = '';
+    if (/odnHeight=\d+&odnWidth=\d+/.test(u)) set = [300, 450, 600].map(function (w) { return u.replace(/odnHeight=\d+&odnWidth=\d+/, 'odnHeight=' + w + '&odnWidth=' + w) + ' ' + w + 'w'; }).join(', ');
+    else if (/ebayimg\.com.*s-l500\./.test(u)) set = u.replace('s-l500.', 's-l300.') + ' 300w, ' + u + ' 500w';
+    else if (/cdn\.shopify\.com.*\?v=\d+$/.test(u)) set = [300, 450, 600].map(function (w) { return u + '&width=' + w + ' ' + w + 'w'; }).join(', ');
+    if (set) { img.onerror = function () { img.onerror = null; img.removeAttribute('srcset'); img.src = u; }; img.sizes = '(max-width: 520px) 45vw, 220px'; img.srcset = set; }
+    img.src = u;
+  }
   function card(r) {
     var c = el('article', 'card'), pic = el('div', 'pic');
-    if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.src = r.p.image; if (r.p.image_large) img.srcset = r.p.image + ' 1x, ' + r.p.image_large + ' 2x'; img.alt = r.p.name; img.loading = 'lazy'; pic.appendChild(img); }
+    if (r.p.image) { pic.className += ' has-img'; var img = el('img'); img.loading = 'lazy'; img.width = img.height = 300; photo(img, r.p.image); img.alt = r.p.name; pic.appendChild(img); }
     else { pic.className += ' logo'; var L = (data && data.logos) || {}; if (L[r.p.brand]) { pic.className += ' has-img'; var li0 = el('img'); li0.src = L[r.p.brand]; li0.alt = ''; li0.loading = 'lazy'; li0.onerror = function () { this.replaceWith(document.createTextNode(r.p.brand.charAt(0).toUpperCase())); }; pic.appendChild(li0); } else pic.textContent = r.p.brand.charAt(0).toUpperCase(); }
     c.appendChild(pic); var info = el('div', 'info'); c.appendChild(info);
     if (r.p.sponsored) info.appendChild(el('span', 'spon', r.p.sponsored));
@@ -490,8 +507,19 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     c.appendChild(ul);
     return c;
   }
-  function grid() {
-    var g = $('grid'); g.innerHTML = ''; if (!data) return;
+  var gridTurn = 0, PAGE = 15; // 3 rows of 5
+  function busy(on) { $('grid').className = on ? 'busy' : ''; }
+  function render() { chips(); grid(); }
+  function atHome() { return state.cat === 'all' && !state.sub && !state.brand && !state.q.trim() && !anyF() && state.sort === 'pop'; }
+  // listsOnly: return the home page lists in their order without drawing them ('counts': just the filter counts).
+  function grid(listsOnly) {
+    if (!data) return;
+    // The home view draws from the small home file; anything else (search, filter, sort, category) needs the full list.
+    if (!listsOnly) {
+      if (data.home && !atHome()) { busy(true); loadFull(render); return; }
+      var g = $('grid'), turn = ++gridTurn; busy(false); g.innerHTML = '';
+      if (data.home) { drawHome(data.sections); $('empty').hidden = true; renderSide(data.fc, data.total); return; }
+    }
     var q = state.q.trim().toLowerCase();
     var f = state.f, cs = (data.cs || {})[state.region] || [], bset = {}, pr = bucket(PRICES, f.price), sz = bucket(SIZES, f.size);
     f.brands.forEach(function (b) { bset[b] = 1; }); if (state.brand) bset[state.brand] = 1;
@@ -587,16 +615,20 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       }
       return out;
     }
-    var base = rows; if (state.sort === 'pop' && !hasB && !q) rows = spread(rows);
-    var PAGE = 15; // 3 rows of 5
-    function section(title, list, catKey) {
+    if (listsOnly) return { fc: FC, total: rows.length, sections: listsOnly === 'counts' ? null : homeLists() };
+    function section(title, list, catKey, total) { // total: the full count when list holds only the first page
+      total = total || list.length;
       var sec = el('section', 'sect'), head = el('div', 'sect-head'), h = el('h2', 'display', title);
       head.appendChild(h); sec.appendChild(head);
       var box = el('div', LIST ? 'grid list' : 'grid'), shown = 0, more = el('button', 'more', T('See more')); more.type = 'button';
       function fill() { if (shown) { var ad = feedAd(); if (ad) { ad.className += ' ad-feed'; box.appendChild(ad); pushAd(); } } // ad row after every 3 rows
-        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; more.textContent = F('See more ({v} left)', list.length - shown); }
-      more.addEventListener('click', fill); fill();
-      if (catKey) { var all = el('button', null, F('View all {v}', list.length)); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
+        list.slice(shown, shown + PAGE).forEach(function (r) { box.appendChild(card(r)); }); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= total; more.textContent = F('See more ({v} left)', total - shown); }
+      more.addEventListener('click', function () {
+        if (shown < list.length || list.length >= total) return fill();
+        more.disabled = true; loadFull(function () { more.disabled = false; grid(true).sections.forEach(function (x) { if (x.k === catKey) { list = x.rows; total = x.n; } }); fill(); }, function () { more.disabled = false; });
+      });
+      fill();
+      if (catKey) { var all = el('button', null, F('View all {v}', total)); all.type = 'button'; all.addEventListener('click', function () { state.cat = catKey; chips(); grid(); window.scrollTo({ top: $('deals').offsetTop - 70 }); }); head.appendChild(all); }
       sec.appendChild(box); sec.appendChild(more);
       var after = feedAd(); if (after) { sec.appendChild(after); setTimeout(pushAd, 0); } // banner after See more
       return sec;
@@ -609,13 +641,22 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       ins.setAttribute('data-ad-client', A.client); ins.setAttribute('data-ad-slot', A.feed); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
       ad.appendChild(ins); return ad;
     }
+    function homeLists() {
+      return CATORDER.map(function (k) { var l = spread(rows.filter(function (r) { return inCat(r.p, k); })); return { k: k, n: l.length, rows: l }; }).filter(function (x) { return x.n; });
+    }
+    // One section at a time, so a phone can react to taps in between.
+    function drawHome(list) {
+      (function next(i) {
+        if (i >= list.length || turn !== gridTurn) return;
+        var x = list[i], sec = section(F('Best-selling {v}', CATS[x.k]), x.rows, x.k, x.n); if (i % 2) sec.className += ' alt'; g.appendChild(sec);
+        setTimeout(function () { next(i + 1); }, 0);
+      })(0);
+    }
     if (state.cat === 'all' && !q && !hasB && !anyF() && state.sort === 'pop') {
       // Home: one best-selling section per category, 3 rows each. Celixi sits between competitors (3rd, 7th...), labelled Featured.
-      CATORDER.forEach(function (k, i) {
-        var list = spread(base.filter(function (r) { return inCat(r.p, k); })); if (!list.length) return;
-        var sec = section(F('Best-selling {v}', CATS[k]), list, k); if (g.querySelectorAll('section.sect').length % 2) sec.className += ' alt'; g.appendChild(sec);
-      });
+      drawHome(homeLists());
     } else {
+      if (state.sort === 'pop' && !hasB && !q) rows = spread(rows);
       var title = q ? F('Results for “{v}”', state.q.trim()) : (hasB ? Object.keys(bset).join(', ') + (state.cat !== 'all' ? ' ' + CATS[state.cat] : '') : (state.cat === 'all' ? T('All products') : (state.sort === 'pop' ? F('Best-selling {v}', T(state.sub) || CATS[state.cat]) : (T(state.sub) || CATS[state.cat]))));
       g.appendChild(section(title, rows, null));
     }
@@ -707,10 +748,11 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
         });
       });
       if (!list.length) bl.appendChild(el('p', 'fhint', T('No brand found')));
-      bmore.hidden = !!qq || blist.length <= 8; bmore.textContent = bAll ? T('Show fewer') : F('Show all {v} brands', blist.length);
+      var nb = data.home ? FC.nb : blist.length;
+      bmore.hidden = !!qq || nb <= 8; bmore.textContent = bAll ? T('Show fewer') : F('Show all {v} brands', nb);
     }
-    bmore.addEventListener('click', function () { bAll = !bAll; drawBrands(); });
-    bs.addEventListener('input', function () { bq = bs.value; drawBrands(); });
+    bmore.addEventListener('click', function () { bAll = !bAll; if (data.home) loadFull(render); else drawBrands(); });
+    bs.addEventListener('input', function () { bq = bs.value; if (data.home) loadFull(render); else drawBrands(); });
     drawBrands();
     // Price (cheapest price in the visitor's region and currency)
     var gp = group('price', T('Price'));
@@ -738,12 +780,32 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     sd.scrollTop = st;
     if (keep) { var k2 = sd.querySelector('[data-k="' + (window.CSS && CSS.escape ? CSS.escape(keep) : keep) + '"]'); if (k2) k2.focus({ preventScroll: true }); }
   }
+  // What the home page needs before the shopper searches or filters: the first products of each section, the
+  // brand rows, and the counts in the menu and filter column.
+  function homeFile(catalog, offers, rg) {
+    var d = join(catalog, offers); state.region = rg; expand(d); data = d; SUBS = d.subs || {};
+    var out = grid(true), h = { home: 1, rg: rg, sample: d.sample, updated: d.updated, subs: d.subs, logos: d.logos, total: out.total, fc: out.fc, tb: {}, subn: {} };
+    Object.keys(CATS).forEach(function (c) { h.tb[c] = topBrands(c, 24); });
+    Object.keys(SUBS).forEach(function (c) { h.subn[c] = {}; SUBS[c].forEach(function (s) { h.subn[c][s] = subCount(c, s); }); });
+    var fb = out.fc.brand, names = Object.keys(fb).sort(function (a, b) { return fb[b] - fb[a] || a.localeCompare(b); });
+    out.fc.nb = names.length; out.fc.brand = {}; names.slice(0, 8).forEach(function (b) { out.fc.brand[b] = fb[b]; });
+    h.sections = out.sections.map(function (x) {
+      return { k: x.k, n: x.n, rows: x.rows.slice(0, PAGE).map(function (r) {
+        var p = {}; ['id', 'cat', 'brand', 'name', 'image', 'size', 'sponsored', 'rating', 'reviews', 'dl'].forEach(function (f) { if (r.p[f] != null) p[f] = r.p[f]; });
+        return { p: p, rg: r.rg, priced: r.priced, low: r.low, saving: r.saving, offers: r.offers.map(function (o) { return { source: o.source, price: o.price, url: o.url }; }) };
+      }) };
+    });
+    return h;
+  }
   function openSide(on) {
     var sd = $('fside'); sd.classList.toggle('open', on); $('fback').hidden = !on; document.documentElement.classList.toggle('fs-lock', on);
     $('fopen').setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) sd.focus({ preventScroll: true }); else if (window.matchMedia('(max-width: 1279px)').matches) $('fopen').focus({ preventScroll: true });
   }
-  $('fopen').addEventListener('click', function () { openSide(true); });
+  // Build step (scripts/home_lists.js): runs this same code to make each country's small home file, so the
+  // order rules exist only once. Everything below needs a real page.
+  if (window.BUTYFY_BUILD) { window.BUTYFY_BUILD(homeFile); return; }
+  $('fopen').addEventListener('click', function () { openSide(true); loadFull(); });
   $('fback').addEventListener('click', function () { openSide(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('fside').classList.contains('open')) openSide(false); });
   window.addEventListener('hashchange', function () { readHash(); writeHash(); chips(); grid(); });
@@ -762,8 +824,11 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     });
   }
   $('region').value = state.region; partnerBanners();
-  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} grid(); saves(); partnerBanners(); });
-  $('q').addEventListener('input', function (e) { state.q = e.target.value; grid(); });
+  $('region').addEventListener('change', function (e) { state.region = e.target.value; try { localStorage.setItem('butyfy-region', state.region); } catch (x) {} start(); partnerBanners(); });
+  var qt; $('q').addEventListener('input', function (e) { state.q = e.target.value; clearTimeout(qt); qt = setTimeout(grid, 150); });
+  $('q').addEventListener('focus', function () { loadFull(); });
+  // Desktop: get the full list ready at the first sign of use. Phones wait for a search, a filter or a tap that needs it.
+  if (window.matchMedia('(min-width: 1280px)').matches) ['pointermove', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { loadFull(); }, { once: true, passive: true }); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; grid(); });
   $('filters').addEventListener('submit', function (e) { e.preventDefault(); });
   $('brandsel').addEventListener('change', function (e) { state.brand = e.target.value; chips(); grid(); });
@@ -807,8 +872,42 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       t.appendChild(el('em', null, F('Save {v}', money(r.hi.price - r.lo.price)))); a.appendChild(t); list.appendChild(a);
     });
   }
-  fetch('/data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { expand(d); data = d; LIST = false; /* Emad 2026-12-10: photo cards; products without a photo show their brand logo */ SUBS = d.subs || {}; $('notice').hidden = !d.sample; $('q').value = state.q; chips(); grid(); saves(); })
-    .catch(function () { $('empty').textContent = T('Could not load the product list. Refresh the page to try again.'); $('empty').hidden = false; });
+  // catalog.json (all products) and offers-<country>.json list the products in the same order; put them together.
+  function join(d, o) {
+    if (d.v !== o.v || d.products.length !== o.p.length) throw new Error('catalog and offers differ');
+    d.stores = o.stores; if (o.cs) d.cs = o.cs;
+    d.products.forEach(function (p, i) { var x = o.p[i]; p.o = x.o || {}; if (x.dl) p.dl = x.dl; if (x.dz) p.dz = x.dz; });
+    return d;
+  }
+  function getJson(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function failed() { busy(false); $('empty').textContent = T('Could not load the product list. Refresh the page to try again.'); $('empty').hidden = false; }
+  function use(d) { data = d; SUBS = d.subs || {}; $('notice').hidden = !d.sample; }
+  // Full product list for the visitor's country (about 1.3 MB), fetched once, only when something needs it.
+  var fullFor = '', fullWait = [];
+  function loadFull(cb, onfail) {
+    var rg = state.region;
+    if (data && !data.home && data.rg === rg) { if (cb) cb(); return; }
+    if (fullFor !== rg) { fullWait = []; fullFor = rg;
+      Promise.all([getJson('/data/catalog.json'), getJson('/data/offers-' + rg + '.json')]).then(function (f) { return join(f[0], f[1]); })
+        .catch(function () { return getJson('/data/products.json'); }).then(function (d) {
+        if (fullFor !== rg) return; // the visitor switched country meanwhile
+        expand(d); d.rg = rg; use(d); fillBrands();
+        // The home view stays as drawn; only the filter column gets the complete brand and store counts.
+        if (atHome() && !fullWait.some(function (w) { return w[0] === render; })) { var c = grid('counts'); renderSide(c.fc, c.total); }
+        done(0);
+      }).catch(function () { if (fullFor === rg) { fullFor = ''; done(1); } });
+    }
+    if (cb && !fullWait.some(function (w) { return w[0] === cb; })) fullWait.push([cb, onfail]);
+    function done(bad) { var l = fullWait; fullWait = []; l.forEach(function (w) { if (!bad) w[0](); else if (w[1]) w[1](); else failed(); }); }
+  }
+  // First load, and again when the country changes: the small home file, or the full list for search and filter links.
+  function start() {
+    var rg = state.region; fullFor = ''; fullWait = [];
+    $('q').value = state.q;
+    if (!atHome()) { loadFull(render); return; }
+    getJson('/data/home-' + rg + '.json').then(function (d) { if (state.region !== rg || (data && !data.home && data.rg === rg)) return; use(d); render(); })
+      .catch(function () { if (state.region === rg) loadFull(render); });
+  }
+  start();
 })();
 </script>
