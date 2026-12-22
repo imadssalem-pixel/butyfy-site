@@ -49,6 +49,7 @@ jobs:
           # run would otherwise build from its own older copy and drop the live run's prices/photos).
           git fetch -q origin main && { git checkout origin/main -- data/walmart.json data/walmart-new.json data/walmart-brands.json 2>/dev/null || git checkout origin/main -- data/walmart.json 2>/dev/null || true; }
           python scripts/walmart_enrich.py
+          python scripts/usa_sheet.py apply || true   # sheet prices for the products Walmart added
           if [ "$WALMART_MODE" = live ] && [ -f data/walmart.json ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/walmart*.json && git commit -m "Walmart results [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push || true
