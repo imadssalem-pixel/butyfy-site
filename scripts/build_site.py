@@ -255,7 +255,7 @@ ADS = json.load(open("data/ads.json", encoding="utf-8")) if os.path.exists("data
 FEATURED_BRAND = "Celixi"  # Emad's own brand: labelled "Featured", never in the brand logo rows
 DUPES = json.load(open("data/dupes.json", encoding="utf-8")) if os.path.exists("data/dupes.json") else {}
 NAV = '<nav aria-label="Main"><a href="/">Deals</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><!--LANGS--></nav>'
-FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a></nav>'
+FOOTNAV = '<nav aria-label="Footer"><a href="/all-products.html">All products</a><a href="/brands.html">Brands</a><a href="/guides.html">Guides</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/privacy.html">Privacy &amp; cookies</a><a href="https://www.tiktok.com/@butyfy" rel="me noopener" target="_blank">TikTok</a></nav>'
 
 def nav(lang="en", path="/", avail=None):
     n = NAV.replace("<!--LANGS-->", langs_html(lang, path, avail))
@@ -428,7 +428,7 @@ def main():
          "inLanguage": ["en"] + list(I18N)},
         {"@type": "Organization", "@id": SITE + "/#org", "name": "Butyfy", "url": SITE + "/", "logo": SITE + "/icon-512.png",
          "description": "Butyfy compares beauty product prices across online stores so shoppers find the best price.",
-         "sameAs": ["https://www.pinterest.com/butyfyeg/"]}]}
+         "sameAs": ["https://www.pinterest.com/butyfyeg/", "https://www.tiktok.com/@butyfy"]}]}
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>\n'
     desc = "Compare beauty prices across Amazon, Walmart, eBay, Sephora, Ulta, Boots, Douglas and more. Find the lowest price on skincare, makeup, hair and fragrance."
     with open("dist/index.html", "w", encoding="utf-8") as f:
