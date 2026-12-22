@@ -115,7 +115,9 @@ jobs:
           echo "=====PINS-CSV-BEGIN====="; cat dist/pins/upcoming.csv || true; echo "=====PINS-CSV-END====="
       - name: Daily short videos for TikTok / YouTube Shorts (dist/videos/, download page butyfy.com/videos/)
         continue-on-error: true
-        run: python scripts/make_videos.py
+        run: |
+          pip install -q pillow imageio-ffmpeg   # static ffmpeg build (ubuntu-latest has no ffmpeg)
+          python scripts/make_videos.py
       - name: Daily Bluesky posts from real prices (scripts/bluesky_post.py, needs BLUESKY_HANDLE + BLUESKY_APP_PASSWORD secrets)
         if: github.event_name == 'schedule'
         continue-on-error: true
