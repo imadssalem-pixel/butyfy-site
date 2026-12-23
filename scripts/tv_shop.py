@@ -24,7 +24,7 @@ SHOW = "Butyfy TV Shop"
 START = date(2026, 12, 23)  # episode 1
 HOST_T = 4.0  # host on screen after the 3 s intro
 EARNING = ("eBay", "Amazon")  # plus any joined Awin store (not Walmart, which doesn't pay yet)
-TICKER = "  BUTYFY TV SHOP  \u2022  Real prices checked today  \u2022  Compare every store free  \u2022  www.ButyFy.com  \u2022"
+TICKER = "  BUTYFY TV SHOP  \u2022  Real prices checked today  \u2022  Prices from different stores  \u2022  www.ButyFy.com  \u2022"
 
 
 def host_frames(seconds):
@@ -175,7 +175,7 @@ def caption(it, ep):
     note = " (check the seller rating)" if lo_s == "eBay" else ""
     return (f"{SHOW}, episode {ep}: {it['brand']} {it['name']}\n"
             f"Lowest price today: ${it['stores'][lo_s]:,.2f} at {lo_s}{note}\n"
-            f"Compare every store free at butyfy.com (search \u201c{it['brand']}\u201d)\n"
+            f"Compare prices from different stores, free, at butyfy.com (search \u201c{it['brand']}\u201d)\n"
             f"#tvshop #beautytok {mv.CAT_TAG.get(it.get('cat'), '#beauty')} #beautydeals #pricecheck")
 
 

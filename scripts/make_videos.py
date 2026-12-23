@@ -343,7 +343,7 @@ def caption(it):
     tags += REGION_TAG.get(it.get("region"), "")
     lines = it["text"].split("\n")
     body = "\n".join(l for l in lines if not l.startswith("#"))
-    return f"{body}\nCompare every store free at butyfy.com (search \u201c{it['brand']}\u201d)\n{tags}"
+    return f"{body}\nCompare prices from different stores, free, at butyfy.com (search \u201c{it['brand']}\u201d)\n{tags}"
 
 def page(made):
     e = html.escape

@@ -214,7 +214,7 @@ def drop_pin(p, info, pal):
         d.text((W - x0 - 40, y + 160), ut, font=sans(34, "Medium"), fill=pal["muted"], anchor="ra")
     d.text((x0, H - 170), f"{LABEL[region]} price checked " + dt.date.today().strftime("%b %-d, %Y") + ". Prices change.",
            font=sans(28, "Regular"), fill=pal["muted"])
-    footer(d, pal, "See every store")
+    footer(d, pal, "Compare stores")
     return img
 
 
@@ -345,11 +345,11 @@ def describe(kind, obj, extra):
         dl = o["deal"]
         what = f"{dl['drop']}% below its usual {money(dl['usual'], rg)}" if dl.get("drop") else "its lowest price in 90 days"
         return (f"{obj.get('brand', '')} {obj['name']} is {money(float(o['price']), rg)} at {o['source']}, {what}. "
-                "Tracked by Butyfy. Compare every store before you buy. #beautydeals #skincare #budgetbeauty")
+                "Tracked by Butyfy. Compare prices from different stores before you buy. #beautydeals #skincare #budgetbeauty")
     if kind == "guide":
         best = extra[0]
         return (f"{obj['title']}. Our top picks with today's lowest prices, from "
-                f"{best[1]} at {money(best[2], best[3])}. Compare every store on Butyfy before you buy. "
+                f"{best[1]} at {money(best[2], best[3])}. Compare prices from different stores on Butyfy before you buy. "
                 "#beauty #skincare #beautytips #budgetbeauty")
     r = us_prices(obj, extra)
     return (f"{obj.get('brand', '')} {obj['name']}: {r[0][0]} {money(r[0][1], extra)} vs {r[-1][0]} {money(r[-1][1], extra)}. "
