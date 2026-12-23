@@ -252,12 +252,14 @@ class Show:
 
     def build_boxes(self):
         sp, p, s = self.sp, self.p, self.spec
+        day = date.fromisoformat(s.get("date") or date.today().isoformat())  # recorded video: show the price date, never "live"
+        self.day, self.day_long = day.strftime("%b %-d").upper(), day.strftime("%B %-d, %Y")
         w = COL_W
         self.b_top = box(w, "TODAY'S PRODUCT", PINK, [(p["brand"].upper(), sans(34, "Bold"), PINK), (p["name"], serif(44, "Bold"), INK)]
                          + ([(s["rank_note"], sans(28, "SemiBold"), NAVY)] if s.get("rank_note") else []))
         self.b_facts = box(w, f"PER {s['facts_by'].upper()}", NAVY, [("\u2022 " + f, sans(32, "SemiBold"), INK) for f in s["facts"]])
         self.b_how = box(w, "HOW TO USE", NAVY, [(s["how"], sans(32, "SemiBold"), INK), ("TIP: " + s["tip"], sans(32, "Bold"), PINK)])
-        self.b_price = box(w, "PRICE TODAY", GREEN, price_lines(sp, big=True))
+        self.b_price = box(w, "PRICES ON " + self.day, GREEN, price_lines(sp, big=True))
         self.b_shop = box(w, "", PINK, [("SHOP ONLINE", sans(30, "Bold"), WHITE), ("www.ButyFy.com", serif(46, "Bold"), WHITE)], body_bg=PINK)
         self.b_panel = [box(w, "ALSO ON BUTYFY", CYAN, [(it["brand"].upper(), sans(30, "Bold"), PINK), (it["name"], sans(32, "SemiBold"), INK)]
                             + price_lines(it["stores"])) for it in self.panel]
@@ -267,11 +269,11 @@ class Show:
         d.rounded_rectangle([26, 20, 560, 104], radius=18, fill=PINK)
         d.text((52, 62), "BUTYFY TV SHOP", font=f, fill=WHITE, anchor="lm")
         d.text((470, 62), f"EP {s['ep']}", font=sans(34, "SemiBold"), fill="#FFE3EE", anchor="lm")
-        d.rounded_rectangle([W - 300, 30, W - 26, 94], radius=32, fill=(20, 20, 30, 190))
-        d.ellipse([W - 280, 50, W - 256, 74], fill=(230, 40, 60, 255))
-        d.text((W - 150, 62), "LIVE PRICES", font=sans(30, "Bold"), fill=WHITE, anchor="mm")
+        d.rounded_rectangle([W - 400, 30, W - 26, 94], radius=32, fill=(20, 20, 30, 190))
+        d.ellipse([W - 380, 50, W - 356, 74], fill=(30, 200, 110, 255))
+        d.text((W - 200, 62), "PRICES ON " + self.day, font=sans(30, "Bold"), fill=WHITE, anchor="mm")
         self.bug = bug
-        tick = "  BUTYFY TV SHOP  \u2022  Real prices checked today  \u2022  Compare prices from different stores  \u2022  www.ButyFy.com  \u2022"
+        tick = f"  BUTYFY TV SHOP  \u2022  Real prices checked {self.day_long}  \u2022  Compare prices from different stores  \u2022  www.ButyFy.com  \u2022"
         tf = sans(34, "SemiBold")
         one = Image.new("L", (4000, 66), 0)
         ImageDraw.Draw(one).text((0, 33), tick, font=tf, fill=255, anchor="lm")
