@@ -96,8 +96,8 @@ def main():
     new, matched, added_new, photos = {}, 0, 0, 0
     per_store = {}
     joined = [f for f in joined if not NOT_BEAUTY.search(f.get("Advertiser Name") or "")]
+    texts = []
     for f in joined:
-        rg = REGION[(f["Primary Region"] or "").upper()]
         url = (f.get("URL") or f.get("Url") or "").strip()
         if "/columns/" in url:  # ask for the columns we use
             url = re.sub(r"/columns/[^/]*/", f"/columns/{COLS}/", url)
@@ -105,11 +105,17 @@ def main():
             url = (f"https://productdata.awin.com/datafeed/download/apikey/{KEY}/fid/{f['Feed ID']}"
                    f"/format/csv/delimiter/%2C/compression/gzip/columns/{COLS}/")
         try:
-            txt = get(url).decode("utf-8-sig", "replace")
-            first = txt.split("\n", 1)[0]
-            rows = csv.DictReader(io.StringIO(txt), delimiter="\t" if first.count("\t") > first.count(",") else ",")
+            texts.append((f, get(url).decode("utf-8-sig", "replace")))
         except Exception as ex:
-            print("feed failed:", f.get("Advertiser Name"), ex); continue
+            print("feed failed:", f.get("Advertiser Name"), ex)
+    # Smallest feeds first (2026-12-23): two big stores used to fill the whole AWIN_MAX_NEW allowance,
+    # so newly joined stores added no products at all. Small stores now always fit; big ones fill the rest.
+    texts.sort(key=lambda ft: ft[1].count("\n"))
+    for f, txt in texts:
+        print(f"  Awin feed: {f.get('Advertiser Name')}: {max(txt.count(chr(10)) - 1, 0)} rows")
+        rg = REGION[(f["Primary Region"] or "").upper()]
+        first = txt.split("\n", 1)[0]
+        rows = csv.DictReader(io.StringIO(txt), delimiter="\t" if first.count("\t") > first.count(",") else ",")
         n = 0
         for r in map(google_to_awin, rows):
             if n >= MAX_PER_FEED:
