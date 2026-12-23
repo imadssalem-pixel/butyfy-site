@@ -3,6 +3,7 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-concealers.html"><small>Makeup</small><strong>Best concealers</strong><span>Drugstore vs high-end</span></a>
 <a class="guide" href="guide-setting-sprays-powders.html"><small>Makeup</small><strong>Best setting sprays and powders</strong><span>Drugstore vs high-end</span></a>
 <a class="guide" href="guide-dry-shampoos.html"><small>Hair</small><strong>Best dry shampoos</strong><span>Budget, sensitive and splurge</span></a>
 <a class="guide" href="guide-the-ordinary-beginners.html"><small>Brand guide</small><strong>The Ordinary for beginners</strong><span>Which serums to buy first</span></a>

@@ -3,6 +3,7 @@ description: Las guías de compra de Butyfy: cómo elegir protector solar, hidra
 ---
 <p class="sub" style="margin-bottom:20px">Guías cortas y honestas para elegir el producto adecuado y luego comparar su precio entre tiendas.</p>
 <div class="glist">
+<a class="guide" href="guide-concealers.html"><small>Maquillaje</small><strong>Mejores correctores</strong><span>De droguería o de lujo</span></a>
 <a class="guide" href="guide-setting-sprays-powders.html"><small>Maquillaje</small><strong>Sprays y polvos fijadores</strong><span>De droguería o de lujo</span></a>
 <a class="guide" href="guide-dry-shampoos.html"><small>Cabello</small><strong>Mejores champús en seco</strong><span>Baratos, sensibles y de lujo</span></a>
 <a class="guide" href="guide-the-ordinary-beginners.html"><small>Guía de marca</small><strong>The Ordinary para principiantes</strong><span>Qué sérums comprar primero</span></a>
