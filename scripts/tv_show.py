@@ -30,6 +30,7 @@ NAVY, CYAN, WHITE = "#20205E", "#14B8E8", "#FFFFFF"
 COL_X, COL_W = 26, 410  # left column of info boxes (clear of the hosts' faces and TikTok's right-edge buttons)
 PANEL_EVERY = 5.0
 END_T = 3.0
+EDGE = 10
 OPEN_T = 2.0  # show opening after Emad's 3 s brand intro
 EBAY_MIN_RATIO = 0.7
 
@@ -83,8 +84,10 @@ def key(rgb):
 
 
 def bbox(rgba):
-    ys, xs = np.where(rgba[..., 3] > 128)
-    return (xs.min(), ys.min(), xs.max(), ys.max()) if len(xs) else None
+    """Person box: rows/columns that are more than 12% opaque (ignores watermark specks and thin edges)."""
+    a = rgba[..., 3] > 128
+    rows, cols = np.where(a.mean(axis=1) > 0.12)[0], np.where(a.mean(axis=0) > 0.12)[0]
+    return (cols.min(), rows.min(), cols.max(), rows.max()) if len(rows) and len(cols) else None
 
 
 # ---------- studio set (drawn once) ----------
@@ -209,7 +212,13 @@ class Show:
         cmd = [mv.ffmpeg_exe(), "-loglevel", "error", "-i", path, "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
         raw = subprocess.run(cmd, capture_output=True, check=True).stdout
         n = len(raw) // (self.hw * self.hh * 3)
-        self.frames = np.frombuffer(raw, np.uint8)[: n * self.hw * self.hh * 3].reshape(n, self.hh, self.hw, 3)
+        self.frames = np.frombuffer(raw, np.uint8)[: n * self.hw * self.hh * 3].reshape(n, self.hh, self.hw, 3).copy()
+        self.has_audio = "Audio:" in probe
+        c = 28  # a screen recording of the player has dark rounded corners: paint them green so they key out
+        for ys in (slice(0, c), slice(-c, None)):
+            for xs in (slice(0, c), slice(-c, None)):
+                blk = self.frames[:, ys, xs]
+                blk[blk.max(axis=3) < 90] = (0, 177, 64)
         small = self.frames[:, ::8, ::8].astype(np.int16)
         pink = ((small[..., 0] > 170) & (small[..., 1] < 100) & (small[..., 2] > 100)).mean(axis=(1, 2))
         who = pink > 0.02  # True = Sara
@@ -248,7 +257,12 @@ class Show:
 
     def keyed(self, frame, s, cx_to=700, top_to=300):
         sc, cx, y0 = self.place[s]
-        im = Image.fromarray(key(frame), "RGBA")
+        k = key(frame)
+        k[:EDGE, :, 3] = 0  # recordings/exports can have a thin dark border: never show the frame edge
+        k[-EDGE:, :, 3] = 0
+        k[:, :EDGE, 3] = 0
+        k[:, -EDGE:, 3] = 0
+        im = Image.fromarray(k, "RGBA")
         im = im.resize((int(self.hw * sc), int(self.hh * sc)), Image.BILINEAR)
         return im, (int(cx_to - cx * sc), int(top_to - y0 * sc))
 
@@ -361,7 +375,10 @@ class Show:
         if k == n - 1:  # the price answer
             ban, kk = self.reveal(seg_t)
             if ban is not None:
-                im.paste(ban, (450 + int((1 - kk) * 700), 1180), ban)  # between the left boxes and TikTok's buttons
+                im.paste(ban, (450 + int((1 - kk) * 700), 1330), ban)  # between the left boxes and TikTok's buttons
+        cap = self.caption(k, seg_t)
+        if cap is not None:
+            im.alpha_composite(cap, (450, 960))
         im.alpha_composite(self.bug, (0, 20))
         sh = (t * 0.6) % 3  # shine across the show badge every 3 s
         if sh < 0.6:
@@ -373,6 +390,36 @@ class Show:
         im.paste(self.tick.crop((x, 0, x + W, 66)), (0, 1500))
         ImageDraw.Draw(im).text((W - 30, 150), "AI-generated", font=sans(28, "Medium"), fill=INK, anchor="rs")
         return im
+
+    def caption(self, k, seg_t):
+        """On-screen caption of the script line (used when the host video has no sound, and for viewers watching muted)."""
+        lines = self.spec.get("lines") or []
+        if k >= len(lines):
+            return None
+        if not hasattr(self, "_caps"):
+            self._caps = {}
+        if k not in self._caps:
+            who = "SARA" if self.segs[k][2] else "MIA"
+            f = sans(36, "SemiBold")
+            dd = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+            ln = wrap(dd, lines[k], f, 560, 5)
+            h = 70 + len(ln) * 46
+            im = Image.new("RGBA", (600, h), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.rounded_rectangle([0, 0, 599, h - 1], radius=22, fill=(20, 15, 25, 205))
+            d.text((20, 14), who, font=sans(30, "Bold"), fill="#FF8FB8" if who == "SARA" else "#8FE3FF")
+            y = 58
+            for s_ in ln:
+                d.text((20, y), s_, font=f, fill=WHITE)
+                y += 46
+            self._caps[k] = im
+        im = self._caps[k]
+        kk = ease(seg_t / 0.3)
+        if kk >= 1:
+            return im
+        out = im.copy()
+        out.putalpha(out.getchannel("A").point(lambda a: int(a * kk)))
+        return out
 
     def opening(self, t):
         """2 s show opening: the studio zooms out behind the show title, light sweep."""
@@ -434,11 +481,12 @@ class Show:
         audio.music(total, mus)
         audio.effects(total, cues, sfx)
         D = int(lead * 1000)
+        voice_in = ["-i", host_path] if self.has_audio else ["-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
         fc = (f"[1:a]adelay={D}|{D},apad,asplit=2[v1][v2];[2:a]volume=0.55[m];"
               f"[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[md];"
               f"[v2][md][3:a]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95[a]")
         cmd = [mv.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-i", host_path, "-i", mus, "-i", sfx, "-filter_complex", fc,
+               *voice_in, "-i", mus, "-i", sfx, "-filter_complex", fc,
                "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -452,6 +500,10 @@ class Show:
                 f = self.show_frame(t - lead)
             else:
                 f = self.end_frame(t - lead - show_t)
+            if self.spec.get("sample_mark"):
+                d = ImageDraw.Draw(f)
+                d.rounded_rectangle([W // 2 - 260, 1760, W // 2 + 260, 1830], radius=16, fill="#D0021B")
+                d.text((W // 2, 1795), self.spec["sample_mark"], font=sans(36, "Bold"), fill=WHITE, anchor="mm")
             pr.stdin.write(f.tobytes())
         pr.stdin.close()
         pr.wait()
