@@ -200,7 +200,11 @@ class Show:
         cams.alpha_composite(camera(True).resize((220, 372)), (W - 200, 1530))
         cams.alpha_composite(camera(False).resize((200, 340)), (-30, 1570))
         self.cams = cams
-        self.load_hosts(host_path)
+        self.scene_path = None
+        if spec.get("clips"):  # full studio clips (Gemini): no green screen, one clip per script line
+            self.load_scenes(spec["clips"])
+        else:
+            self.load_hosts(host_path)
         self.build_boxes()
 
     # hosts: read frames, find who speaks (Sara wears the pink suit), scale each host to the same head size
@@ -249,6 +253,31 @@ class Show:
             sc = 230 / head  # same head width for both hosts
             cx = (np.where(row)[0].mean()) if row.any() else (x0 + x1) / 2
             self.place[s] = (sc, cx, y0)
+
+    def load_scenes(self, clips):
+        """Join the clips into one 1080x1920 30 fps file with their sound; each clip is one speaker turn."""
+        ff = mv.ffmpeg_exe()
+        out, parts, segs, at = "/tmp/tvshow-scenes.mp4", [], [], 0
+        for c in clips:
+            probe = subprocess.run([ff, "-i", c["file"]], capture_output=True, text=True).stderr
+            import re
+            hms = re.search(r"Duration: (\d+):(\d+):([\d.]+)", probe)
+            dur = int(hms.group(1)) * 3600 + int(hms.group(2)) * 60 + float(hms.group(3))
+            n = int(dur * FPS)
+            segs.append([at, at + n, c["who"].lower() == "sara"])
+            at += n
+            parts.append((c["file"], dur, "Audio:" in probe))
+        args, fc = [], ""
+        for k, (f, dur, has_a) in enumerate(parts):
+            args += ["-i", f]
+            fc += (f"[{k}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,trim=duration={dur:.3f}[v{k}];")
+            fc += (f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=duration={dur:.3f}[a{k}];" if has_a
+                   else f"anullsrc=r=44100:cl=stereo,atrim=duration={dur:.3f}[a{k}];")
+        fc += "".join(f"[v{k}][a{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]"
+        subprocess.run([ff, "-y", "-loglevel", "error", *args, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                        "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", out], check=True)
+        self.scene_path, self.segs, self.n_frames, self.has_audio = out, segs, at, True
+        print("scene turns:", [(round(a / FPS, 1), round(b / FPS, 1), "Sara" if s else "Mia") for a, b, s in segs])
 
     def host_layer(self, i):
         i = min(i, len(self.frames) - 1)
@@ -320,7 +349,11 @@ class Show:
 
     def camera_move(self, im, t, k, seg_t):
         """Alternate wide and medium shots by speaker turn, with a slow push-in, like a studio director cutting cameras."""
-        if k % 2 == 0:
+        if self.scene_path:  # both hosts are in the clip: gentle push-in, closer on whoever speaks every other turn
+            sara = self.segs[k][2]
+            z = (1.0 if k % 2 == 0 else 1.1) + 0.03 * seg_t / 6
+            fx, fy = (W * 0.85 if sara else W * 0.55), H * 0.4
+        elif k % 2 == 0:
             z, fx, fy = 1.0 + 0.035 * seg_t / 6, W / 2 + 40 * np.sin(t * 0.3), H / 2
         else:
             z, fx, fy = 1.16 + 0.03 * seg_t / 6, 700, 520
@@ -344,16 +377,19 @@ class Show:
         d.text((30, 100), f"${v:,.2f} at {lo_s}", font=serif(54, "Bold"), fill=WHITE, anchor="lm")
         return im, k
 
-    def show_frame(self, t):
+    def show_frame(self, t, base=None):
         i = int(t * FPS)
         k = self.seg_index(i)
         n = len(self.segs)
         seg_t = t - self.segs[k][0] / FPS
-        im = self.set.copy()
-        self.lights(im, t)
-        host, pos = self.host_layer(i)
-        im.paste(host, pos, host)
-        im.alpha_composite(self.cams)
+        if base is not None:  # full studio clip: the clip is the picture
+            im = base.convert("RGBA")
+        else:
+            im = self.set.copy()
+            self.lights(im, t)
+            host, pos = self.host_layer(i)
+            im.paste(host, pos, host)
+            im.alpha_composite(self.cams)
         im = self.camera_move(im, t, k, seg_t).convert("RGBA")
         # left column: today's product, then facts / how-to by the script line, price, shop online, also-on panel
         mid = self.b_facts if k <= 1 else (self.b_how if k <= 3 else None)
@@ -447,13 +483,16 @@ class Show:
         return im.convert("RGB")
 
     def end_frame(self, t):
-        im = self.set.copy()
-        a = next(seg for seg in self.segs if not seg[2])
-        b = next(seg for seg in self.segs if seg[2])
-        for (seg, cx) in ((a, 330), (b, 760)):
-            hl, pos = self.keyed(self.frames[seg[1] - 2], seg[2], cx_to=cx, top_to=380)
-            im.paste(hl, pos, hl)
-        im.alpha_composite(self.cams)
+        if self.scene_path:  # last studio frame (both hosts are in every Gemini clip)
+            im = self.last.convert("RGBA")
+        else:
+            im = self.set.copy()
+            a = next(seg for seg in self.segs if not seg[2])
+            b = next(seg for seg in self.segs if seg[2])
+            for (seg, cx) in ((a, 330), (b, 760)):
+                hl, pos = self.keyed(self.frames[seg[1] - 2], seg[2], cx_to=cx, top_to=380)
+                im.paste(hl, pos, hl)
+            im.alpha_composite(self.cams)
         im.alpha_composite(self.bug, (0, 20))
         d = ImageDraw.Draw(im)
         k = ease(t / 0.5)
@@ -469,7 +508,11 @@ class Show:
     def render(self, host_path, out):
         p = self.p
         intro = mv.Video({"brand": p["brand"], "name": p["name"], "stores": self.sp, "cat": p.get("cat", ""), "image": "", "kind": "gap"}, 0)
-        show_t = len(self.frames) / FPS
+        show_t = (self.n_frames if self.scene_path else len(self.frames)) / FPS
+        if self.scene_path:
+            host_path = self.scene_path
+            rd = subprocess.Popen([mv.ffmpeg_exe(), "-loglevel", "error", "-i", self.scene_path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                  stdout=subprocess.PIPE)
         lead = mv.INTRO + OPEN_T
         total = lead + show_t + END_T
         # sound: our own music bed (made here, no licence needed) + light effects, under the hosts' voices
@@ -497,7 +540,13 @@ class Show:
             elif t < lead:
                 f = self.opening(t - mv.INTRO)
             elif t < lead + show_t:
-                f = self.show_frame(t - lead)
+                base = None
+                if self.scene_path:
+                    raw = rd.stdout.read(W * H * 3)
+                    if len(raw) == W * H * 3:
+                        self.last = Image.frombytes("RGB", (W, H), raw)
+                    base = self.last
+                f = self.show_frame(t - lead, base)
             else:
                 f = self.end_frame(t - lead - show_t)
             if self.spec.get("sample_mark"):
