@@ -202,6 +202,33 @@ def trust(o, rg, stores, med):
         t["check"] = t.get("check") or "too-cheap"
     return t
 
+def prune_ebay(hist, ratio=0.7):
+    """Emad 2026-12-22: an eBay price more than 30% below Walmart (then Amazon, else the cheapest other store)
+    is hidden on the site, so it must not count in history either (lowest-since line, price drops, charts).
+    Removes such eBay points from every product's history; returns how many products changed."""
+    changed = 0
+    for pid, series in hist.items():
+        hit = False
+        for k in [k for k in series if k.endswith("|eBay")]:
+            rg = k.split("|")[0]
+            last = lambda src: (series.get(f"{rg}|{src}") or {}).get("h", [[None, None]])[-1][1]
+            ref = last("Walmart") or last("Amazon")
+            if not ref:
+                others = [e["h"][-1][1] for kk, e in series.items() if kk.startswith(rg + "|") and kk != k and e.get("h")]
+                ref = min(others) if others else None
+            if not ref:
+                continue
+            h = series[k]["h"]
+            keep = [pt for pt in h if pt[1] >= ratio * ref]
+            if len(keep) != len(h):
+                hit = True
+                series[k]["h"] = keep
+        for k in [k for k in series if not series[k].get("h")]:
+            del series[k]
+        changed += hit
+    return changed
+
+
 def main():
     data = load("data/products.json", {"products": []})
     hist = load(HIST, {})
@@ -235,6 +262,9 @@ def main():
         w = wait_advice(p, hist, cal)
         if w:
             p["wait"] = w
+    print(f"Price history: removed too-cheap eBay prices from {prune_ebay(hist)} products")
+    for pid in [k for k, v in hist.items() if not v]:
+        del hist[pid]
     # forget offers not seen for KEEP_DAYS
     cut = (TODAY - timedelta(days=KEEP_DAYS)).isoformat()
     for pid in list(hist):
