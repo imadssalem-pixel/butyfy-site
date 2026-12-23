@@ -201,6 +201,7 @@ class Show:
         cams.alpha_composite(camera(False).resize((200, 340)), (-30, 1570))
         self.cams = cams
         self.scene_path = None
+        self.still = mv.cover(Image.open(spec["studio_still"]).convert("RGB")).convert("RGBA") if spec.get("studio_still") else None
         if spec.get("clips"):  # full studio clips (Gemini): no green screen, one clip per script line
             self.load_scenes(spec["clips"])
         else:
@@ -459,9 +460,12 @@ class Show:
 
     def opening(self, t):
         """2 s show opening: the studio zooms out behind the show title, light sweep."""
-        im = self.set.copy()
-        self.lights(im, t + 10)
-        im.alpha_composite(self.cams)
+        if self.still is not None:  # picture of both hosts in the studio (ChatGPT image, invented adults)
+            im = self.still.copy()
+        else:
+            im = self.set.copy()
+            self.lights(im, t + 10)
+            im.alpha_composite(self.cams)
         z = 1.35 - 0.35 * ease(t / OPEN_T)
         x0, y0 = W / 2 * (1 - 1 / z), H * 0.45 * (1 - 1 / z)
         im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + W / z, y0 + H / z)).convert("RGBA")
@@ -469,7 +473,7 @@ class Show:
         im.alpha_composite(sh)
         d = ImageDraw.Draw(im)
         k = ease(t / 0.5)
-        y = int(720 - (1 - k) * 80)
+        y = int((1080 if self.still is not None else 720) - (1 - k) * 80)  # under the hosts' faces
         d.rounded_rectangle([90, y, W - 90, y + 250], radius=40, fill=PINK)
         d.text((W // 2, y + 95), "BUTYFY", font=serif(120, "Black"), fill=WHITE, anchor="mm")
         d.text((W // 2, y + 200), "TV SHOP", font=sans(70, "Bold"), fill="#FFE3EE", anchor="mm")
@@ -483,7 +487,11 @@ class Show:
         return im.convert("RGB")
 
     def end_frame(self, t):
-        if self.scene_path:  # last studio frame (both hosts are in every Gemini clip)
+        if self.still is not None:  # both hosts side by side
+            z = 1.0 + 0.04 * t / END_T
+            x0, y0 = W * 0.7 * (1 - 1 / z), H * 0.35 * (1 - 1 / z)
+            im = self.still.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + W / z, y0 + H / z))
+        elif self.scene_path:  # last studio frame (both hosts are in every Gemini clip)
             im = self.last.convert("RGBA")
         else:
             im = self.set.copy()
