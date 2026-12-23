@@ -239,7 +239,7 @@ def posts(x, rows, picks, idx):
         note = " (check the seller rating)" if r["cheap"] == "eBay" else ""
         out.append({"kind": "gap", "text": f'Same product, different price today:\n{p["brand"]} {name}\n{usd(r["lo"])} at {r["cheap"]}{note} vs {usd(r["hi"])} at {r["dear"]}\n'
                     f'{tags.get(p.get("cat"), "#beauty")} #beautydeals',
-                    "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices', "desc": "Today's prices at every store, side by side.",
+                    "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices', "desc": "Today's prices from different stores, side by side.",
                     "image": p.get("image") or "", "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "stores": r["stores"]})
         if len(out) >= 40:
             break
@@ -318,7 +318,7 @@ def regional_posts(x, picks):
                             + f'{lead}: {sym}{sp[cheap]:,.2f} at {cheap}{note}\n#beauty{"uk" if reg == "UK" else "europe"} #beautydeals')
                 out.append({"kind": kind if kind == "gap" else ("viral" if label else "pick"), "region": reg, "country": c, "symbol": sym,
                             "text": text, "url": f'{bs.SITE}/p/{p["id"]}.html', "title": f'{p["brand"]} {name}: compare prices',
-                            "desc": "Today's prices at every store, side by side.", "image": p.get("image") or "",
+                            "desc": "Today's prices from different stores, side by side.", "image": p.get("image") or "",
                             "cat": p.get("cat", ""), "brand": p["brand"], "name": name, "label": label, "stores": sp,
                             "featured": p["brand"] == bs.FEATURED_BRAND})
                 n += 1
