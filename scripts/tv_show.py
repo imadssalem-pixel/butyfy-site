@@ -23,12 +23,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(__file__))
 import make_videos as mv
+import tv_audio as audio
 from make_videos import W, H, FPS, PINK, INK, GREEN, ease, sans, serif, wrap
 
 NAVY, CYAN, WHITE = "#20205E", "#14B8E8", "#FFFFFF"
 COL_X, COL_W = 26, 410  # left column of info boxes (clear of the hosts' faces and TikTok's right-edge buttons)
 PANEL_EVERY = 5.0
 END_T = 3.0
+OPEN_T = 2.0  # show opening after Emad's 3 s brand intro
 EBAY_MIN_RATIO = 0.7
 
 
@@ -275,7 +277,7 @@ class Show:
         self.bug = bug
         tick = f"  BUTYFY TV SHOP  \u2022  Real prices checked {self.day_long}  \u2022  Compare prices from different stores  \u2022  www.ButyFy.com  \u2022"
         tf = sans(34, "SemiBold")
-        one = Image.new("L", (4000, 66), 0)
+        one = Image.new("L", (8000, 66), 0)
         ImageDraw.Draw(one).text((0, 33), tick, font=tf, fill=255, anchor="lm")
         tw = int(np.where(np.array(one).max(axis=0) > 0)[0].max()) + 40  # real drawn width + gap
         band = Image.new("RGB", (tw * 3 + W, 66), INK)
@@ -287,43 +289,115 @@ class Show:
     def seg_index(self, i):
         return next((k for k, seg in enumerate(self.segs) if seg[0] <= i < seg[1]), len(self.segs) - 1)
 
+    # ---------- TV feel: camera angles, moving lights, price reveal ----------
+    def lights(self, im, t):
+        """Twinkling bulbs and two slow light beams sweeping the set."""
+        if not hasattr(self, "_beam"):
+            bm = Image.new("RGBA", (120, 480), (0, 0, 0, 0))
+            ImageDraw.Draw(bm).polygon([(50, 0), (70, 0), (120, 480), (0, 480)], fill=(255, 250, 225, 70))
+            self._beam = bm.filter(ImageFilter.GaussianBlur(10)).resize((480, 1920))
+        for k, ph in enumerate((0.0, 2.1)):
+            x = int(W / 2 + np.sin(t * 0.7 + ph) * 380) - 240
+            im.alpha_composite(self._beam, (x, 0)) if 0 <= x <= W - 480 else im.paste(self._beam, (x, 0), self._beam)
+        d = ImageDraw.Draw(im, "RGBA")
+        for j, x in enumerate(range(40, W, 70)):
+            on = 0.55 + 0.45 * np.sin(t * 5 + j * 1.3)
+            d.ellipse([x - 16, 116, x + 16, 148], fill=(255, 240, 170, int(120 * on)))
+
+    def camera_move(self, im, t, k, seg_t):
+        """Alternate wide and medium shots by speaker turn, with a slow push-in, like a studio director cutting cameras."""
+        if k % 2 == 0:
+            z, fx, fy = 1.0 + 0.035 * seg_t / 6, W / 2 + 40 * np.sin(t * 0.3), H / 2
+        else:
+            z, fx, fy = 1.16 + 0.03 * seg_t / 6, 700, 520
+        x0, y0 = fx * (1 - 1 / z), fy * (1 - 1 / z)
+        return im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + W / z, y0 + H / z))
+
+    def reveal(self, t0):
+        """Lowest-price banner that slides in at the start of the price answer."""
+        lo_s = min(self.sp, key=self.sp.get)
+        lo = self.sp[lo_s]
+        k = ease(t0 / 0.45)
+        if t0 > 3.6:
+            k = 1 - ease((t0 - 3.6) / 0.4)
+        if k <= 0:
+            return None, 0
+        v = lo * min(1.0, t0 / 0.9)  # price counts up
+        im = Image.new("RGBA", (520, 150), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, 519, 149], radius=30, fill=GREEN)
+        d.text((30, 40), "LOWEST PRICE ON " + self.day, font=sans(30, "Bold"), fill="#D9FBE6", anchor="lm")
+        d.text((30, 100), f"${v:,.2f} at {lo_s}", font=serif(54, "Bold"), fill=WHITE, anchor="lm")
+        return im, k
+
     def show_frame(self, t):
         i = int(t * FPS)
-        im = self.set.copy()
-        host, pos = self.host_layer(i)
-        im.alpha_composite(host, pos) if pos[0] >= 0 and pos[1] >= 0 else im.paste(host, pos, host)
-        im.alpha_composite(self.cams)
-        # left column: today's product, then facts / how-to by the script line, price, shop online, also-on panel
         k = self.seg_index(i)
         n = len(self.segs)
+        seg_t = t - self.segs[k][0] / FPS
+        im = self.set.copy()
+        self.lights(im, t)
+        host, pos = self.host_layer(i)
+        im.paste(host, pos, host)
+        im.alpha_composite(self.cams)
+        im = self.camera_move(im, t, k, seg_t).convert("RGBA")
+        # left column: today's product, then facts / how-to by the script line, price, shop online, also-on panel
         mid = self.b_facts if k <= 1 else (self.b_how if k <= 3 else None)
         y = 150
         for b in (self.b_top, mid, self.b_price, self.b_shop):
             if b is None:
                 continue
-            if b is self.b_price and k >= n - 2:  # the price lines: pulse the price box
-                pulse = 1 + 0.04 * abs(np.sin(t * 4))
-                bb = b.resize((int(b.width * pulse), int(b.height * pulse)))
-                im.alpha_composite(bb, (COL_X, y))
-                y += bb.height + 14
-                continue
-            im.alpha_composite(b, (COL_X, y))
+            if b is mid and seg_t < 0.5 and k in (1, 2):  # new info box slides in
+                im.paste(b, (COL_X - int((1 - ease(seg_t / 0.5)) * 460), y), b)
+            else:
+                im.alpha_composite(b, (COL_X, y))
             y += b.height + 14
         if self.b_panel:
             j = int(t // PANEL_EVERY) % len(self.b_panel)
             pb = self.b_panel[j]
             kk = ease((t % PANEL_EVERY) / 0.35)
-            layer = pb.copy()
-            if kk < 1:
-                layer.putalpha(layer.getchannel("A").point(lambda a: int(a * kk)))
             py = max(y + 6, 1490 - pb.height)  # sits just above the ticker
-            im.alpha_composite(layer, (COL_X + int((1 - kk) * -60), py))
+            im.paste(pb, (COL_X - int((1 - kk) * 460), py), pb)
+        if k == n - 1:  # the price answer
+            ban, kk = self.reveal(seg_t)
+            if ban is not None:
+                im.paste(ban, (450 + int((1 - kk) * 700), 1180), ban)  # between the left boxes and TikTok's buttons
         im.alpha_composite(self.bug, (0, 20))
+        sh = (t * 0.6) % 3  # shine across the show badge every 3 s
+        if sh < 0.6:
+            d = ImageDraw.Draw(im, "RGBA")
+            x = int(26 + sh / 0.6 * 600)
+            d.polygon([(x, 40), (x + 40, 40), (x + 10, 124), (x - 30, 124)], fill=(255, 255, 255, 70))
         im = im.convert("RGB")
         x = int(t * 150) % self.tw
         im.paste(self.tick.crop((x, 0, x + W, 66)), (0, 1500))
         ImageDraw.Draw(im).text((W - 30, 150), "AI-generated", font=sans(28, "Medium"), fill=INK, anchor="rs")
         return im
+
+    def opening(self, t):
+        """2 s show opening: the studio zooms out behind the show title, light sweep."""
+        im = self.set.copy()
+        self.lights(im, t + 10)
+        im.alpha_composite(self.cams)
+        z = 1.35 - 0.35 * ease(t / OPEN_T)
+        x0, y0 = W / 2 * (1 - 1 / z), H * 0.45 * (1 - 1 / z)
+        im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + W / z, y0 + H / z)).convert("RGBA")
+        sh = Image.new("RGBA", (W, H), (25, 10, 20, int(150 * (1 - ease(t / OPEN_T)) + 60)))
+        im.alpha_composite(sh)
+        d = ImageDraw.Draw(im)
+        k = ease(t / 0.5)
+        y = int(720 - (1 - k) * 80)
+        d.rounded_rectangle([90, y, W - 90, y + 250], radius=40, fill=PINK)
+        d.text((W // 2, y + 95), "BUTYFY", font=serif(120, "Black"), fill=WHITE, anchor="mm")
+        d.text((W // 2, y + 200), "TV SHOP", font=sans(70, "Bold"), fill="#FFE3EE", anchor="mm")
+        if t > 0.6:
+            kk = ease((t - 0.6) / 0.4)
+            d.text((W // 2, y + 330), f"EPISODE {self.spec['ep']}", font=sans(52, "Bold"), fill=(255, 255, 255, int(255 * kk)), anchor="mm")
+            d.text((W // 2, y + 400), f"{self.p['brand']} {self.p['name']}", font=sans(40, "SemiBold"), fill=(255, 227, 238, int(255 * kk)), anchor="mm")
+        x = int(-300 + ease(t / OPEN_T) * (W + 600))  # light sweep
+        d2 = ImageDraw.Draw(im, "RGBA")
+        d2.polygon([(x, y), (x + 90, y), (x - 10, y + 250), (x - 100, y + 250)], fill=(255, 255, 255, 80))
+        return im.convert("RGB")
 
     def end_frame(self, t):
         im = self.set.copy()
@@ -347,22 +421,37 @@ class Show:
 
     def render(self, host_path, out):
         p = self.p
-        intro = mv.Video({"brand": p["brand"], "name": p["name"], "stores": self.sp, "cat": p.get("cat", ""), "image": ""}, 0)
+        intro = mv.Video({"brand": p["brand"], "name": p["name"], "stores": self.sp, "cat": p.get("cat", ""), "image": "", "kind": "gap"}, 0)
         show_t = len(self.frames) / FPS
-        total = mv.INTRO + show_t + END_T
+        lead = mv.INTRO + OPEN_T
+        total = lead + show_t + END_T
+        # sound: our own music bed (made here, no licence needed) + light effects, under the hosts' voices
+        cues = [(mv.INTRO, "whoosh"), (lead, "whoosh")]
+        cues += [(lead + tt, "tick") for tt in np.arange(PANEL_EVERY, show_t, PANEL_EVERY)]
+        cues += [(lead + self.segs[-1][0] / FPS, "ding"), (lead + show_t, "whoosh")]
+        mus = "/tmp/tvshow-music.wav"
+        sfx = "/tmp/tvshow-sfx.wav"
+        audio.music(total, mus)
+        audio.effects(total, cues, sfx)
+        D = int(lead * 1000)
+        fc = (f"[1:a]adelay={D}|{D},apad,asplit=2[v1][v2];[2:a]volume=0.55[m];"
+              f"[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[md];"
+              f"[v2][md][3:a]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95[a]")
         cmd = [mv.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-i", host_path, "-filter_complex", f"[1:a]adelay={int(mv.INTRO * 1000)}|{int(mv.INTRO * 1000)},apad[a]",
+               "-i", host_path, "-i", mus, "-i", sfx, "-filter_complex", fc,
                "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]
+               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for i in range(int(total * FPS)):
             t = i / FPS
             if t < mv.INTRO:
                 f = intro.frame(t)
-            elif t < mv.INTRO + show_t:
-                f = self.show_frame(t - mv.INTRO)
+            elif t < lead:
+                f = self.opening(t - mv.INTRO)
+            elif t < lead + show_t:
+                f = self.show_frame(t - lead)
             else:
-                f = self.end_frame(t - mv.INTRO - show_t)
+                f = self.end_frame(t - lead - show_t)
             pr.stdin.write(f.tobytes())
         pr.stdin.close()
         pr.wait()
