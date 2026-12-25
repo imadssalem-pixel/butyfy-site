@@ -3,6 +3,7 @@ description: Die Butyfy-Ratgeber: So wählst du Sonnenschutz, Feuchtigkeitscreme
 ---
 <p class="sub" style="margin-bottom:20px">Kurze, ehrliche Ratgeber, um das richtige Produkt zu finden und dann seinen Preis in allen Shops zu vergleichen.</p>
 <div class="glist">
+<a class="guide" href="guide-makeup-primers.html"><small>Make-up</small><strong>Die besten Primer</strong><span>Günstig vs. Luxus</span></a>
 <a class="guide" href="guide-concealers.html"><small>Make-up</small><strong>Die besten Concealer</strong><span>Drogerie vs. Luxus</span></a>
 <a class="guide" href="guide-setting-sprays-powders.html"><small>Make-up</small><strong>Fixiersprays und Fixierpuder</strong><span>Drogerie vs. Luxus</span></a>
 <a class="guide" href="guide-dry-shampoos.html"><small>Haare</small><strong>Die besten Trockenshampoos</strong><span>Günstig, sanft und Luxus</span></a>
