@@ -22,6 +22,14 @@ HIST = "data/price-history.json"
 MIN_DAYS = 30   # days of history before deal flags show
 KEEP_DAYS = 400 # a year+ so last year's sale can be compared
 
+def one_store_name(hist):
+    """"UK|iHerb GBP" became "UK|iHerb" (2026-12-26): keep that history under the new name."""
+    for stores in hist.values():
+        for k in [k for k in stores if re.search(r" (GBP|USD|EUR)$", k)]:
+            old = stores.pop(k)
+            stores.setdefault(re.sub(r" (GBP|USD|EUR)$", "", k), old)
+    return hist
+
 def load(path, default):
     return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else default
 
@@ -231,7 +239,7 @@ def prune_ebay(hist, ratio=0.7):
 
 def main():
     data = load("data/products.json", {"products": []})
-    hist = load(HIST, {})
+    hist = one_store_name(load(HIST, {}))
     stores = load("data/stores.json", {})
     cal = load("data/sale-calendar.json", {})
     details = load("data/obf-details.json", {})
