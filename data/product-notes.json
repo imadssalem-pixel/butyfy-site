@@ -1,0 +1,12 @@
+{
+  "_about": "Hand-written notes shown on single product pages (build_site.py). html = paragraphs under the title; faq = [question, answer] pairs, also emitted as FAQPage JSON-LD. {lowest_us} becomes today's lowest US price sentence. No hard-coded prices.",
+  "differin-adapalene-gel-0-1-acne-treatment": {
+    "html": "<h2>About Differin Gel</h2><p>Differin Gel contains adapalene 0.1%, a retinoid for acne. It used to need a prescription in the US and is now sold over the counter. It helps unclog pores and prevent new breakouts, and many people also use it for blackheads and uneven texture.</p><p><strong>How to use it:</strong> once a day at night, a pea-sized amount on clean, dry skin. Start every other night if your skin is sensitive. Dryness, peeling or a few extra breakouts in the first weeks are common. Moisturize, and wear sunscreen every morning. Results usually take around 12 weeks.</p><p>Read more in our guides to <a href=\"../guide-acne-treatments.html\">acne treatments</a> and <a href=\"../guide-retinol-beginners.html\">retinol and retinoids for beginners</a>.</p>",
+    "faq": [
+      ["How much does Differin Gel cost?", "Prices change between stores and tube sizes. {lowest_us} Compare the stores above before you buy, and check the size: the larger tube usually costs less per gram."],
+      ["Do you need a prescription for Differin?", "No. Differin Gel with adapalene 0.1% is sold over the counter in the US. Stronger adapalene products still need a prescription."],
+      ["How long does Differin take to work?", "Most people need about 12 weeks of daily use to see the full effect. Skin can get worse in the first weeks before it improves."],
+      ["Can I use Differin with other acne products?", "Be careful combining it with exfoliating acids or benzoyl peroxide at first, as that can irritate the skin. Ask a pharmacist or dermatologist if you are unsure, and avoid retinoids during pregnancy unless your doctor says otherwise."]
+    ]
+  }
+}

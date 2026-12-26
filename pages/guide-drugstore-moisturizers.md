@@ -38,4 +38,6 @@ description: How to pick a face moisturizer for dry, oily, sensitive or mature s
 <h2>Premium favourites</h2>
 <p><a href="p/kiehls-ultra-facial-cream.html">Kiehl's Ultra Facial Cream</a> is a light, all-day cream that suits most skin types. <a href="p/tatcha-the-water-cream.html">Tatcha The Water Cream</a> is an oil-free gel cream for combination skin.</p>
 
+<p>Can't decide between the two biggest gentle brands? Read <a href="guide-cerave-vs-cetaphil.html">CeraVe vs Cetaphil</a>.</p>
+
 <p>This guide is general information, not medical advice. If you have a skin condition, ask a dermatologist.</p>

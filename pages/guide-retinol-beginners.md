@@ -28,6 +28,10 @@ description: A simple guide to starting retinol, how often to use it, what to av
 <h3><a href="p/neutrogena-rapid-wrinkle-repair-retinol-cream.html">Neutrogena Rapid Wrinkle Repair Retinol Cream</a></h3>
 <p>A drugstore retinol cream aimed at fine lines, easy to find in most stores.</p>
 
+<h2>A stronger retinoid without a prescription</h2>
+<h3><a href="p/differin-adapalene-gel-0-1-acne-treatment.html">Differin Adapalene Gel 0.1%</a></h3>
+<p>Adapalene is a retinoid that used to need a prescription in the US and is now sold over the counter. It's mainly for acne and clogged pores. Use a pea-sized amount at night, a few nights a week at first, because it can dry and irritate the skin in the first weeks.</p>
+
 <h2>For the eye area</h2>
 <h3><a href="p/beauty-of-joseon-revive-eye-serum-ginseng-retinal.html">Beauty of Joseon Revive Eye Serum: Ginseng + Retinal</a></h3>
 <p>A light eye serum with retinal, a close relative of retinol. Use a tiny amount and keep it away from the lash line.</p>

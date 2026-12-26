@@ -50,6 +50,7 @@ def pin_img(slug, title):
             f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto" data-pin-description="{e(title)} - compare prices on butyfy.com"></figure>') + tip_imgs(slug)
 
 THIN = set()  # product ids without any price or review (noindex, not in sitemap)
+NOTES = json.load(open("data/product-notes.json", encoding="utf-8")) if os.path.exists("data/product-notes.json") else {}  # hand-written product page notes + FAQ
 TIPS = json.load(open("data/pinterest-tips.json", encoding="utf-8")) if os.path.exists("data/pinterest-tips.json") else {}
 def tip_imgs(slug):
     """Quick-tip graphics (also posted to Pinterest) under the matching English guide."""
@@ -671,6 +672,16 @@ def main():
         d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
         if ld.get("@graph") and ld["@graph"][0].get("@type") == "Product":
             ld["@graph"][0]["description"] = d
+        note = NOTES.get(p["id"]) or {}
+        low_txt = f'The lowest US price on Butyfy today is {money(us[0]["price"], "US")} at {us[0]["source"]}.' if us else ""
+        note_faq = [(q, a.replace("{lowest_us}", low_txt).replace("  ", " ").strip()) for q, a in note.get("faq", [])]
+        note_html = (note.get("html", "") + ("<h2>Questions people ask</h2>" + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in note_faq) if note_faq else "")) if note else ""
+        if note_faq:
+            faq_node = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in note_faq]}
+            if ld.get("@graph"):
+                ld["@graph"].append(faq_node)
+            else:
+                ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, faq_node]}
         # AdSense "low value content" (2026-12-22): pages with no real price anywhere and no reviews are
         # near-identical "See price" pages. Keep them for shoppers but keep them out of Google's index
         # and the sitemap until a store feed gives them a price.
@@ -692,6 +703,7 @@ def main():
 <div class="ptop"><div>{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}</div><div id="xtop"></div></div>
 {ad("product")}
 <div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
+{f'<section class="card pnote" style="margin-top:16px">{note_html}</section>' if note_html else ""}
 {related(p)}
 {reviews_html(p, reviews.get(p["id"]) or [])}
 </div>{top10(p)}</div>
