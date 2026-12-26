@@ -42,4 +42,6 @@ description: A plain-English guide to choosing a daily face sunscreen, with 9 po
 
 <h2>Quick answers</h2>
 <p><strong>Oily or acne-prone skin:</strong> EltaMD UV Clear or Skin1004. <strong>Dry skin:</strong> Beauty of Joseon or Round Lab. <strong>Sensitive skin:</strong> CeraVe Hydrating Mineral or EltaMD UV Clear. <strong>Under makeup:</strong> Supergoop! Unseen. <strong>Outdoors and sport:</strong> La Roche-Posay Anthelios.</p>
+<p>Sweating a lot or living somewhere humid? See <a href="guide-sunscreen-hot-weather.html">the best sunscreens for hot, humid weather</a>.</p>
+
 <p>This guide is general information, not medical advice. If you have a skin condition, ask a dermatologist which sunscreen suits you.</p>

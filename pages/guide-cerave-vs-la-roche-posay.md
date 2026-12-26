@@ -52,3 +52,5 @@ description: CeraVe and La Roche-Posay compared product by product: cleansers, m
 <p>A benzoyl peroxide wash that's gentler than many acne cleansers.</p>
 
 <p>Prices for both brands change often between stores, so it's worth checking each product before you buy. Butyfy doesn't sell anything. We show where to buy and link to the store.</p>
+<p>Also read <a href="guide-cerave-vs-cetaphil.html">CeraVe vs Cetaphil</a>.</p>
+

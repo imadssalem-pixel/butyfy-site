@@ -18,3 +18,5 @@ description: Body lotions that really help dry, rough or itchy skin, which ingre
 <h3><a href="p/sol-de-janeiro-bom-dia-bright-body-cream.html">Sol de Janeiro Bom Dia Bright</a></h3>
 <p>Premium treat that smooths and smells amazing.</p>
 <p>Prices change often. Butyfy shows every store that sells each product in your country, so you can buy where it costs least.</p>
+<p>Comparing the two drugstore favourites? See <a href="guide-cerave-vs-cetaphil.html">CeraVe vs Cetaphil</a>.</p>
+

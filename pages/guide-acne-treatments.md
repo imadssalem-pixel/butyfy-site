@@ -33,4 +33,6 @@ description: Salicylic acid, benzoyl peroxide, adapalene and pimple patches expl
 
 <h2>Quick answers</h2>
 <p><strong>Blackheads:</strong> The Ordinary Salicylic Acid. <strong>Red spots:</strong> CeraVe Acne Cleanser or Effaclar Duo. <strong>Keeps coming back:</strong> Differin. <strong>Back acne:</strong> PanOxyl 10%.</p>
+<p>Going out in the sun? Acne-prone skin does best with a light sunscreen: see <a href="guide-sunscreen-hot-weather.html">sunscreens for hot, humid weather</a>.</p>
+
 <p>This guide is general information, not medical advice. If you have a skin, scalp or health condition, ask a doctor or pharmacist.</p>
