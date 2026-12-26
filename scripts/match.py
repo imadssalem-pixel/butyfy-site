@@ -68,7 +68,9 @@ def odd_item(name, title):
 
 # 2026-12-26: versions that share most words with ours but are another product: "Cloud Intense" on the
 # Cloud page, a glitter topper on the mascara page, SPF 100 on the SPF 60 page.
-VARIANT = re.compile(r"\b(intense|topper|waterproof|dewy|duo|trio|cream-to-foam|sa)\b", re.I)
+VARIANT = re.compile(r"\b(intense|topper|waterproof|dewy|duo|trio|cream-to-foam|sa|jumbo|glaze|resurfacing|rich cream|(?<!\+ )set)\b", re.I)
+# Tools that are normally sold as a set, so "6 piece set" in the title is still our product.
+SET_ITEM = re.compile(r"\b(kit|pack|rollers?|brush(es)?|scrunchies?|razors?|duo|highlighter grip)\b", re.I)
 SPF = re.compile(r"\bspf\s*(\d+)", re.I)
 
 
@@ -82,6 +84,8 @@ def wrong_version(name, title):
     if odd_item(name, title):
         return True
     mine = {m.lower() for m in VARIANT.findall(name or "")}
+    if SET_ITEM.search(name or ""):
+        mine.add("set")
     if any(m.lower() not in mine for m in VARIANT.findall(title or "")):
         return True
     a, b = set(SPF.findall(name or "")), set(SPF.findall(title or ""))
