@@ -5,8 +5,8 @@ description: Who runs Butyfy, where our prices come from, how we choose products
 <p>Butyfy compares the price of the same beauty product across online stores, such as Amazon, Walmart, eBay, iHerb, Stylevana and specialist beauty shops, so you can buy it where it costs least. We cover the United States, Canada, the United Kingdom and Europe, and we show each shopper the stores that deliver to their country, in their currency.</p>
 
 <h2>Where our prices come from</h2>
-<p>Prices come straight from the stores themselves: official product feeds and price APIs that stores make available to comparison sites, such as eBay's Browse API and store feeds through the Awin network. We never invent or estimate a price. When we don't have a live price for a store, we say so and show a "See price" link instead.</p>
-<p>Prices are refreshed every day. Every product page shows the lowest price we found in your region, the price per ml or ounce where the size is known, and a price history chart once we have a few days of data, so you can tell a real deal from a fake "was" price.</p>
+<p>Prices come straight from the stores themselves: official product feeds and price APIs that stores make available to comparison sites, such as eBay's Browse API and store feeds through the Awin network. We check US prices from Target and Ulta by hand on the store's own product page. We never invent or estimate a price. When we don't have a live price for a store, we say so and show a "See price" link instead.</p>
+<p>Our price update runs every day for stores that send us their prices. US prices from Target and Ulta are checked by hand about once a month. Every product page shows the lowest price we found in your region, the price per ml or ounce where the size is known, and a price history chart once we have a few days of data, so you can tell a real deal from a fake "was" price.</p>
 
 <h2>How we choose products</h2>
 <ul>
