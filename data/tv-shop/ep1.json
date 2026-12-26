@@ -11,15 +11,40 @@
  ],
  "how": "Apply as often as needed.",
  "tip": "smooth it on while skin is still a little damp.",
- "date": "2026-12-23",
+ "date": "2026-12-25",
  "lines": [
-  "Welcome to Butyfy TV Shop! Today's US best seller: CeraVe Moisturizing Cream. Sara, what's in it?",
-  "CeraVe says it has three essential ceramides and hyaluronic acid. It's for dry skin on the face and body, and it's fragrance-free.",
+  "Hi everyone, welcome to the show! What do we have today?",
+  "The brand says it has three ceramides and hyaluronic acid. It's for dry skin, face and body, and it's fragrance-free.",
   "How do you use it?",
   "Apply it as often as needed. Tip: smooth it on while your skin is still a little damp.",
   "And the price today?",
-  "$15.97 at Walmart, and $17.99 on eBay. Compare prices from different stores, free, at ButyFy.com!"
+  "Prices change every day, so here they are! Compare prices from different stores, free, on our website!"
  ],
- "sample_mark": "SAMPLE, NOT FOR POSTING",
- "studio_still": "data/tv-shop/hosts-studio.png"
+ "studio_still": "data/tv-shop/hosts-studio-gemini.png",
+ "clips": [
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c1.mp4",
+   "who": "mia"
+  },
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c2.mp4",
+   "who": "sara"
+  },
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c3.mp4",
+   "who": "mia"
+  },
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c4.mp4",
+   "who": "sara"
+  },
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c5.mp4",
+   "who": "mia"
+  },
+  {
+   "file": "/mnt/project-files/videos/tv-shop/ep1-clips/c6.mp4",
+   "who": "sara"
+  }
+ ]
 }
