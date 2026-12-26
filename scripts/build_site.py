@@ -278,7 +278,7 @@ def footnav(lang="en"):
     if lang == "en":
         return FOOTNAV
     n = FOOTNAV
-    for pg in ("/guides.html", "/how-it-works.html", "/about.html", "/privacy.html"):
+    for pg in ("/guides.html", "/how-it-works.html", "/about.html", "/privacy.html", "/contact.html"):
         n = n.replace(f'href="{pg}"', f'href="/{lang}{pg}"')
     return tr_html(lang, n)
 

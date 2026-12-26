@@ -295,6 +295,7 @@ def page(path, title, desc, body, ld=None, wide=False, lang="en", alts=None, ind
         NEW_URLS.append(SITE + path)
 
 NEW_URLS = []
+CMP_COUNT = {True: 0, False: 0}  # compare pages indexable / noindex
 
 def tile(p, extra="", only=None):
     """Small product card. Shows the US price; static/extras.js switches it to the visitor's region."""
@@ -514,7 +515,10 @@ def build_compare():
                   {"@type": "ListItem", "position": 3, "name": f"{A} vs {B}"}]}]
         desc = f"{A} vs {B}: compare today's prices, price per ounce and key ingredients side by side."
         title = f"{A} vs {B}: price & ingredients | Butyfy"
-        page(f"/compare/{slug}.html", title if len(title) <= 75 else f"{A} vs {B} | Butyfy", desc, body, ld=ld)
+        # AdSense "low value content": a comparison with no shared priced region is a thin template page.
+        both = any(low(a, rg) and low(b, rg) for rg in ["US", "UK", "CA", "DE", "FR"])
+        page(f"/compare/{slug}.html", title if len(title) <= 75 else f"{A} vs {B} | Butyfy", desc, body, ld=ld, index=both)
+        CMP_COUNT[both] += 1
         hub.setdefault(bs.CATS.get(a["cat"], "Beauty"), []).append((slug, A, B))
     links = "".join(f'<h2>{e(c)}</h2><ul class="xlist">' + "".join(f'<li><a href="/compare/{s}.html">{e(x)} vs {e(y)}</a></li>' for s, x, y in v) + "</ul>"
                     for c, v in sorted(hub.items(), key=lambda kv: list(bs.CATS.values()).index(kv[0]) if kv[0] in bs.CATS.values() else 9))
@@ -1062,7 +1066,7 @@ def main():
     skimlinks(list(NEW_URLS) + [SITE + "/saved.html"])
     links_everywhere()
     sitemap()
-    print(f"Extras: {len(pairs)} comparison pages, {nd} price drops, {nh} product price boxes, "
+    print(f"Extras: {len(pairs)} comparison pages ({CMP_COUNT[True]} indexable, {CMP_COUNT[False]} noindex: no shared price), {nd} price drops, {nh} product price boxes, "
           f"{sum(1 for p in PRODS if any(badges(p)))} products with ingredient badges, quiz, saved list, 3 seasonal pages")
     print(f"Coupons: {nc[0]} codes/offers from {nc[1]} stores, {nc[2]} real discounts, {nc[3]} Walmart Rollback/Clearance, "
           f"codes on {npc} product pages" + ("" if nc[0] >= MIN_INDEX else " (page not indexed yet: too few codes)"))
