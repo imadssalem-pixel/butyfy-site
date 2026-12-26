@@ -146,4 +146,32 @@
     var c = b.getAttribute('data-code'), done = function () { b.textContent = b.getAttribute('data-done') || 'Copied'; };
     try { navigator.clipboard.writeText(c).then(done, done); } catch (e) { done(); }
   });
+
+  // Clicks out to stores (the clicks that earn commission): sent to Google Analytics as "store_click", and visible
+  // to Google Tag Manager as a custom event of the same name. No personal data, only store, product and place.
+  function storeOf(a) {
+    if (a.getAttribute('data-store')) return a.getAttribute('data-store');
+    var tag = a.querySelector('.pb-tag'); if (tag) return tag.textContent.split(' · ').pop();
+    var li = a.closest('.offers li'), b = li && li.querySelector('[data-store]'); if (b) return b.getAttribute('data-store');
+    var s = li && a.querySelector('span'); if (s) return s.textContent;
+    if (a.matches('.bchip') && a.firstChild) return a.firstChild.textContent.trim();
+    return a.hostname.replace(/^www\./, '');
+  }
+  function placeOf(a) {
+    return a.matches('.pb-a, .pban') ? 'banner' : a.matches('.bgo, .bchip, .bamz') ? 'basket' : a.closest('.coupon, .cplat') ? 'coupons'
+      : a.closest('article.card') ? 'product_card' : /^\/p\//.test(location.pathname) ? 'product_page' : 'other';
+  }
+  function storeClick(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return; // middle click opens a new tab too
+    var a = ev.target.closest && ev.target.closest('a[rel~="sponsored"]'); if (!a || !window.gtag) return;
+    try {
+      var box = a.closest('article.card, .bitem'), link = box && box.querySelector('a[href*="/p/"]');
+      var m = /\/p\/([^\/]+)\.html/.exec(link ? link.getAttribute('href') : a.matches('.pb-a, .pban') ? '' : location.pathname);
+      var d = { store: storeOf(a), placement: placeOf(a), shop_region: (document.getElementById('region') || {}).value || RG };
+      if (m) d.item_id = m[1];
+      gtag('event', 'store_click', d);
+    } catch (e) {}
+  }
+  document.addEventListener('click', storeClick, true);
+  document.addEventListener('auxclick', storeClick, true);
 })();
