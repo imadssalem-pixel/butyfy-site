@@ -120,7 +120,7 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
-        from match import best as best_match, odd_item  # same product, not just the same brand (2026-12-15)
+        from match import best as best_match, wrong_match  # same product, not just the same brand (2026-12-15)
         us = p["offers"].get("US", [])
         others = [o["price"] for o in us if o.get("source") != "eBay" and o.get("price")]
         wm = [o["price"] for src in ("Walmart", "Amazon") for o in us if o.get("source") == src and o.get("price")]
@@ -130,7 +130,7 @@ def main():
         # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
         nm = (p["name"] + " " + (p.get("size") or "")).lower()
         good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
-                and not odd_item(nm, i.get("title"))]
+                and not wrong_match(nm, i.get("title"))]
         best = best_match(p["brand"], p["name"] + (" " + p["size"] if p.get("size") else ""), good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}
