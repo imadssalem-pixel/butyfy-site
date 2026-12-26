@@ -835,7 +835,7 @@ def offer_card(o, t, show_store=True):
              f' · <a href="mailto:?subject={q(o["store"] + " – " + html.unescape(title[:80]))}&amp;body={q(msg + chr(10) + t["found"] + ": " + link)}">{t["em"]}</a></span>')
     return (f'<div class="coupon" data-rg="{e(rgs)}">' + (f'<span class="cstore">{e(o["store"])}</span>' if show_store else "")
             + f'{excl}<span class="ctitle">{e(title[:160])}</span>{code}{terms}{end}'
-            f'<a class="cgo" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{t["shop"]} {e(o["store"])} →</a>{share}</div>')
+            f'<a class="cgo" data-store="{e(o["store"])}" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{t["shop"]} {e(o["store"])} →</a>{share}</div>')
 
 def real_discounts():
     """(region, pct, product, offer): store price at least 10% under its own was/list price, not flagged fake."""

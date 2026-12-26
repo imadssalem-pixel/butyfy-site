@@ -12,6 +12,9 @@ from datetime import date
 SITE = "https://butyfy.com"
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
+# Google Tag Manager container (GTM-XXXXXXX), for extra tags only. Google Analytics is loaded directly in head():
+# never add a Google tag for GA_ID in Tag Manager too, or every visit is counted twice.
+GTM_ID = os.environ.get("GTM_ID") or "GTM-T6RTRT89"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"),
            "DE": ("Germany", "EUR", "€"), "FR": ("France", "EUR", "€"), "ES": ("Spain", "EUR", "€"), "IT": ("Italy", "EUR", "€"),
@@ -60,6 +63,9 @@ def head(title, desc, path, extra="", lang="en", alts=None):
         # Analytics calls queue in dataLayer at once; the script itself loads after the page, so it never slows the first view.
         ads = (f"<script>addEventListener('load',function(){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s);}});</script>\n"
                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") + ads
+    if GTM_ID:
+        # Also after the page has loaded, for the same speed reason. Shares dataLayer with Analytics.
+        ads = (f"<script>addEventListener('load',function(){{(window.dataLayer=window.dataLayer||[]).push({{'gtm.start':Date.now(),event:'gtm.js'}});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id={GTM_ID}';document.head.appendChild(s);}});</script>\n") + ads
     return f"""<!doctype html>
 <html lang="{lang}"{' dir="rtl"' if I18N.get(lang, {}).get("_meta", {}).get("dir") == "rtl" else ""}>
 <head>

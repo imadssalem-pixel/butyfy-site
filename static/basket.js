@@ -176,7 +176,7 @@
           + (o && o.price != null ? '<span class="bprice"><strong>' + esc(money(o.price * r.q)) + '</strong>' + (r.q > 1 ? ' (' + r.q + ' × ' + esc(money(o.price)) + ')' : '') + (r.priced.length > 1 && o === r.priced[0] ? ' · ' + esc(F(T.of, { n: r.priced.length })) : '') + '</span>' : '')
           + '<div class="bctl"><span class="bqty" role="group" aria-label="' + esc(T.qty) + '"><button type="button" data-i="' + idx + '" data-d="-1" aria-label="−">−</button><b>' + r.q + '</b><button type="button" data-i="' + idx + '" data-d="1" aria-label="+">+</button></span>'
           + sel + '<button type="button" class="brm" data-i="' + idx + '">' + esc(T.remove) + '</button></div>'
-          + (o ? '<a class="bgo" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">' + esc(F(o.price != null ? T.buy : T.see, { s: o.source })) + ' →</a>' : '<span class="bnote">' + esc(T.notsold) + '</span>')
+          + (o ? '<a class="bgo" data-store="' + esc(o.source) + '" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">' + esc(F(o.price != null ? T.buy : T.see, { s: o.source })) + ' →</a>' : '<span class="bnote">' + esc(T.notsold) + '</span>')
           + alts(r)
           + '</div></div>';
       });
@@ -187,7 +187,7 @@
           // on amazon.co.uk, .de etc. it would not be credited. Product links use amazon.com too.
           var u = 'https://' + AMZ.US + '/gp/aws/cart/add.html?AssociateTag=' + TAG;
           withAsin.forEach(function (r, i) { u += '&ASIN.' + (i + 1) + '=' + asin(r.pick.url) + '&Quantity.' + (i + 1) + '=' + r.q; });
-          h += '<a class="xbtn bamz" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-amz="1">' + esc(F(T.amzcart, { n: withAsin.length })) + '</a>';
+          h += '<a class="xbtn bamz" data-store="Amazon" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-amz="1">' + esc(F(T.amzcart, { n: withAsin.length })) + '</a>';
         } else if (rs.length > 1) h += '<p class="bnote">' + esc(T.amzone) + '</p>';
       }
       h += '</section>';
