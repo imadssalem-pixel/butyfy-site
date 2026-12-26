@@ -1010,7 +1010,8 @@ def links_everywhere():
             h = re.sub(r'(<nav aria-label="Main">)', r'\1<a href="/price-drops.html">' + NAVWORD.get(lang, NAVWORD["en"]) + "</a>", h, count=1)
             h = re.sub(r'(<nav aria-label="Footer">.*?)</nav>', lambda m: m.group(1) + '<a href="/price-drops.html">Price drops</a>'
                        + f'<a href="{bs.lpath(lang, "/coupons.html") if lang in bs.I18N else "/coupons.html"}">{e(CWORD.get(lang, CWORD["en"]))}</a><a href="/compare/">Compare</a>'
-                       '<a href="/routine.html">Routine quiz</a><a href="/beauty-price-index.html">Price Index</a><a href="/viral-beauty-products.html">Viral products</a><a href="/saved.html">Saved</a>'
+                       '<a href="/routine.html">Routine quiz</a><a href="/beauty-price-index.html">Price Index</a><a href="/viral-beauty-products.html">Viral products</a><a href="/beauty-dupes-under-15.html">Dupes</a>'
+                       '<a href="/is-this-sale-real.html">Sale checker</a><a href="/beauty-sale-calendar.html">Sale calendar</a><a href="/price-box.html">For bloggers</a><a href="/saved.html">Saved</a>'
                        + f'<a href="{bs.lpath(lang, "/basket.html") if lang in bs.I18N else "/basket.html"}">{e(BWORD.get(lang, BWORD["en"]))}</a></nav>', h, count=1, flags=re.S)
             if fn == "index.html" and '<div id="grid"' in h:
                 labels = [t for _, t in STRIP["en"]] if lang not in STRIP or lang == "en" else STRIP[lang]
@@ -1057,6 +1058,8 @@ def main():
     quizzes.build(sys.modules[__name__])  # hair + body quizzes, EN/FR/ES/DE
     import growth_pages
     growth_pages.build(sys.modules[__name__])  # Beauty Price Index, viral products, social posts (2026-12-21)
+    import growth2
+    growth2.build(sys.modules[__name__])  # price box for bloggers, sale checker, dupes under $15, sale calendar (2026-12-26)
     build_saved()
     build_basket()
     build_seasonal()
