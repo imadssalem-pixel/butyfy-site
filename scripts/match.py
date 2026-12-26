@@ -57,7 +57,7 @@ def best(brand, name, items, title, price, min_score=0.6):
 # title says it is a travel size, sample, tester, multi-pack, set or used is not the same product
 # (unless our own product name says so too).
 ODD = re.compile(r"\b(used|pre-owned|open box|tester|samples?|minis?|travel(?: size)?|deluxe sample|lot of|empty|damaged|"
-                 r"no box|bundle|set of|gift set|kit|value pack|(?:[2-9]|\d{2,})\s*-?\s*(?:pack|pk|count|ct)|pack of \d+|\(\d+ pack\)|x\s?[2-9]|[2-9]\s?x)(?!\w)", re.I)
+                 r"no box|compatible with|bundle|set of|gift set|kit|value pack|(?:[2-9]|\d{2,})\s*-?\s*(?:pack|pk|count|ct)|pack of \d+|\(\d+ pack\)|x\s?[2-9]|[2-9]\s?x)(?!\w)", re.I)
 
 
 def odd_item(name, title):

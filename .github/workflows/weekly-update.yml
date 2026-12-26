@@ -94,8 +94,11 @@ jobs:
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}   # from ui.awin.com/awin-api (not the feed key)
         run: python scripts/awin_offers.py
       - name: Smart prices (price per unit, price history, fake-discount check, buy now or wait, seller trust)
+        env:
+          EBAY_MODE: ${{ github.event_name == 'push' && 'cache' || 'live' }}
         run: |
           python scripts/price_sanity.py   # drop eBay prices far below every other store (Emad 2026-12-16)
+          python scripts/photo_overrides.py || true   # hand-picked photos instead of poor eBay seller photos
           python scripts/smart_prices.py
           if [ "${{ github.event_name }}" != push ]; then
             git config user.name "butyfy-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

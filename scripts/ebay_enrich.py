@@ -8,7 +8,7 @@ For each product: search eBay for new, buy-it-now listings matching brand + name
 cheapest listing whose title contains the brand, and add it as an "eBay" offer with price and
 link. If the product has no photo yet, use that listing's photo.
 """
-import re, base64, json, os, sys, time, urllib.parse, urllib.request
+import re, base64, csv, json, os, sys, time, urllib.parse, urllib.request
 
 API = "https://api.ebay.com"
 
@@ -38,11 +38,22 @@ def search(tok, q, campaign, gtin=None, country="US"):
 
 CACHE = "data/ebay.json"  # product id -> {"price", "url", "image", "image_large"}; saved by live runs
 
+def hidden_items():
+    """eBay item numbers checked by hand: samples, lots or another product (data/ebay-hide.csv)."""
+    if not os.path.exists("data/ebay-hide.csv"):
+        return set()
+    return {r["item"] for r in csv.DictReader(open("data/ebay-hide.csv", encoding="utf-8"))}
+
+def item_no(url):
+    m = re.search(r"/itm/(?:[^/?]+/)?(\d+)", url or "")
+    return m.group(1) if m else ""
+
 def apply(data, cache):
+    hide = hidden_items()
     added = photos = 0
     for p in data["products"]:
         c = cache.get(p["id"])
-        if not c or "price" not in c:
+        if not c or "price" not in c or item_no(c.get("url")) in hide:
             continue
         us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "eBay"]
         o = {"source": "eBay", "price": c["price"], "url": c["url"]}
@@ -92,7 +103,9 @@ def main():
     # Results from before the name check (no "v": 2) are re-checked first; they stay on the site meanwhile.
     # Emad 2026-12-16: eBay prices removed as far too cheap (scripts/price_sanity.py) are searched again first.
     sus = json.load(open("data/ebay-suspect.json", encoding="utf-8")) if os.path.exists("data/ebay-suspect.json") else {}
-    todo = sorted(data["products"], key=lambda p: (p["id"] not in sus, cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
+    hide = hidden_items()
+    wrong = {i for i, c in cache.items() if item_no(c.get("url")) in hide}  # look for a better listing first
+    todo = sorted(data["products"], key=lambda p: (p["id"] not in sus and p["id"] not in wrong, cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     # Time limit: a long run holds up every other site update (they queue behind it), and saving
@@ -117,7 +130,8 @@ def main():
             continue
         brand = p["brand"].lower().replace("'", "")
         good = [i for i in items if brand in i.get("title", "").lower().replace("'", "")
-                and i.get("price", {}).get("currency") == "USD"]
+                and i.get("price", {}).get("currency") == "USD"
+                and item_no(i.get("itemWebUrl")) not in hide]
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
