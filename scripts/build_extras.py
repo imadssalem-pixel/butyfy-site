@@ -118,15 +118,23 @@ def badges_html(p):
 # ---------- 2. price history ----------
 def series(pid, rg):
     """Daily lowest price across stores for one region: [(date, price)]."""
-    day = {}
-    for key, v in (HIST.get(pid) or {}).items():
-        r, _ = key.split("|", 1)
-        if r != rg:
-            continue
-        for d, pr in v.get("h") or []:
-            if pr is not None:
-                day[d] = min(day.get(d, pr), pr)
-    return sorted(day.items())
+    # The history only holds the days a store's price CHANGED, so on each date every store counts with its
+    # latest price until it was last seen. (Comparing only that day's changes made a newly added store look
+    # like today's lowest price.)
+    stores = [v for key, v in (HIST.get(pid) or {}).items() if key.split("|", 1)[0] == rg and v.get("h")]
+    if not stores:
+        return []
+    seen = lambda v: v.get("s") or v["h"][-1][0]
+    end = max(seen(v) for v in stores)
+    out = []
+    for d in sorted({c[0] for v in stores for c in v["h"]} | {end}):
+        now = [p for p in ([c[1] for c in v["h"] if c[0] <= d][-1:] for v in stores if d <= seen(v)) if p and p[0] is not None]
+        if now:
+            out.append((d, min(p[0] for p in now)))
+    # drop the added end date when nothing changed since the last change (no flat two-dot chart)
+    if len(out) > 1 and out[-1][1] == out[-2][1] and not any(c[0] == end for v in stores for c in v["h"]):
+        out.pop()
+    return out
 
 def chart_svg(pts, rg):
     W, H, L, R, T, B = 560, 150, 72, 16, 14, 28
