@@ -1,0 +1,118 @@
+# Brands Target doesn't sell (Emad 2026-12-26: "if its not sold on target remove target from the product prices").
+# Each one was searched by name on target.com on 2026-12-26 with no product of the brand in the results
+# (Dior, Victoria's Secret, Tatcha: only books, gift cards or one unrelated reseller item).
+# update_listings.py leaves Target out for these brands. One brand per line; delete a line if Target starts
+# selling the brand. For a single product, type NO in its Target link in usa-sheet-manual.csv instead.
+The Ordinary
+COSRX
+Beauty of Joseon
+Anua
+Laneige
+Paula's Choice
+Drunk Elephant
+Tatcha
+Glow Recipe
+Summer Fridays
+Clinique
+Estée Lauder
+Origins
+Dermalogica
+Caudalie
+Clarins
+Torriden
+Youth To The People
+Murad
+Farmacy
+Biossance
+Rare Beauty
+Fenty Beauty
+NARS
+Charlotte Tilbury
+Too Faced
+Benefit
+Urban Decay
+Huda Beauty
+IT Cosmetics
+Tarte
+Anastasia Beverly Hills
+MAC
+Makeup by Mario
+Hourglass
+Kosas
+Merit
+Saie
+Kylie Cosmetics
+Make Up For Ever
+Glossier
+Sephora
+Living Proof
+Ouai
+Bumble and bumble
+Gisou
+Chanel
+Dior
+Givenchy
+Marc Jacobs
+Tom Ford
+Maison Francis Kurkdjian
+Kayali
+Phlur
+Le Labo
+Jo Malone
+Billie Eilish
+Victoria's Secret
+Bath & Body Works
+OSEA
+Necessaire
+Kopari
+Lelet NY
+Emi Jay
+Turbie Twist
+Riley Kate
+Bluelinen
+Mason Pearson
+Béis
+Stoney Clover Lane
+Calpak
+Narwey
+Relavel
+Trader Joe's
+Lavera
+Balea
+alverde
+Isana
+Cien
+Deliplus
+Kruidvat
+Yves Rocher
+Avon
+Rituals
+Cosmia
+Marque Repère
+Carrefour
+DOP
+Le Petit Marseillais
+Monoprix
+Labell
+Lacura
+HEMA
+Timotei
+Fa
+Klorane
+Pétrole Hahn
+Syoss
+Diadermine
+Schauma
+Sanex
+Signal
+Rexona
+Ushuaia
+Catrice
+Corine de Farme
+Mixa
+Léa Nature
+Elmex
+Dessange
+Urtekram
+Alterra
+Swiss Toniq
