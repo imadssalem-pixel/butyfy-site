@@ -569,7 +569,7 @@ class Show:
 def main():
     spec_path, host_path, out = sys.argv[1:4]
     spec = json.load(open(spec_path))
-    d = json.load(open("dist/data/products.json"))
+    d = json.load(open(os.environ.get("BUTYFY_DATA", "dist/data/products.json")))
     Show(spec, host_path, d).render(host_path, out)
     print("wrote", out)
 
