@@ -6,11 +6,16 @@ Only stores Butyfy has JOINED on Awin have feeds; others are skipped until they 
 For each joined feed in a region we show (UK, EU, US, CA):
   * a product we already list (same brand + same name words) gets a priced offer from that store
     with the store's tracked Awin link, and the feed photo if it has none;
+  * UK stores name and size products differently ("Hydrating Cleanser (473ml)" is our "Hydrating Facial
+    Cleanser 16 oz"): data/uk-feed-match.csv holds the matches checked by hand (our id, store, the store's
+    product name), and match.surely_same finds the ones that are certain. Both get the store's daily price;
   * other beauty products become new products (up to AWIN_MAX_NEW in total), so the
     site grows with every store that approves us.
 Product text from feeds (names, brands, categories) is used as-is; descriptions are not copied.
 """
 import csv, gzip, io, json, os, re, sys, urllib.request
+
+from match import brand_key, surely_same
 
 KEY = os.environ.get("AWIN_FEED_KEY", "").strip()
 _m = re.search(r"[0-9a-fA-F]{32}", KEY)  # accept the bare key or the whole feed-list link
@@ -42,7 +47,7 @@ def norm(s):
 
 def store_name(m):
     m = re.sub(r"\s*[\(\[].*?[\)\]]", "", m or "")
-    m = re.sub(r"\s+(UK|US|USA|CA|FR|DE|DACH|NL|IE|IT|ES|PL|PT|EU|EUROPE.*|International|Global|Rest of Europe)$", "", m.strip(), flags=re.I)
+    m = re.sub(r"\s+(UK|US|USA|CA|FR|DE|DACH|NL|IE|IT|ES|PL|PT|EU|EUROPE.*|International|Global|Rest of Europe|GBP|USD|EUR)$", "", m.strip(), flags=re.I)
     return m.title() if m.isupper() else m
 
 def cat_of(*texts):
@@ -70,6 +75,30 @@ def get(url):
         data = r.read()
     return gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
 
+def uk_matches(products):
+    """(hand-checked {(store, product name): [our products]}, {brand: [our products]} for the certain matches)."""
+    by_id = {p["id"]: p for p in products}
+    hand, by_brand = {}, {}
+    try:
+        with open("data/uk-feed-match.csv", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["id"] in by_id:
+                    hand.setdefault((r["store"].lower(), norm(r["store_product_name"])), []).append(by_id[r["id"]])
+    except OSError:
+        pass
+    for p in products:
+        by_brand.setdefault(brand_key(p["brand"]), []).append(p)
+    return hand, by_brand
+
+def add_offer(p, rg, offer):
+    """Add the store's offer; False when the same store already has this product as cheap or cheaper."""
+    lst = p["offers"].setdefault(rg, [])
+    old = [o for o in lst if o.get("source") == offer["source"]]
+    if old and old[0].get("price") is not None and old[0]["price"] <= offer["price"]:
+        return False
+    p["offers"][rg] = [o for o in lst if o.get("source") != offer["source"]] + [offer]
+    return True
+
 def main():
     if not KEY:
         print("No AWIN_FEED_KEY set, skipping Awin feeds"); return
@@ -93,7 +122,8 @@ def main():
     by_key = {}
     for p in data["products"]:
         by_key.setdefault(norm(p["brand"]) + "|" + norm(p["name"]), p)
-    new, matched, added_new, photos = {}, 0, 0, 0
+    hand, by_brand = uk_matches(data["products"])
+    new, matched, added_new, photos, uk_added = {}, 0, 0, 0, set()
     per_store = {}
     joined = [f for f in joined if not NOT_BEAUTY.search(f.get("Advertiser Name") or "")]
     texts = []
@@ -151,6 +181,12 @@ def main():
             nm = re.sub(r"^" + re.escape(brand) + r"\s*[-:]?\s*", "", name, flags=re.I) or name
             k = norm(brand) + "|" + norm(nm)
             p = by_key.get(k)
+            if rg == "UK":
+                same = hand.get((src.lower(), norm(name)), []) + [
+                    q for q in by_brand.get(brand_key(brand), []) if surely_same(q["brand"], q["name"], name)]
+                for q in same:
+                    if q is not p and add_offer(q, rg, dict(offer)):
+                        uk_added.add((q["id"], src))
             if p is None:
                 if added_new >= MAX_NEW:
                     continue
@@ -164,12 +200,8 @@ def main():
                 matched += 1
             sk = f"{f.get('Advertiser Name')} ({rg})"
             per_store[sk] = per_store.get(sk, 0) + 1
-            old = [o for o in p["offers"].setdefault(rg, []) if o.get("source") == src]
-            if old and old[0]["price"] <= price:  # same store listed it twice (promo copy): keep the cheaper
+            if not add_offer(p, rg, offer):  # same store listed it twice (promo copy): keep the cheaper
                 continue
-            lst = [o for o in p["offers"][rg] if o.get("source") != src]
-            lst.append(offer)
-            p["offers"][rg] = lst
             if img and not p.get("image"):
                 p["image"] = img; photos += 1
     for name, cnt in sorted(per_store.items(), key=lambda kv: -kv[1]):
@@ -177,7 +209,8 @@ def main():
     ids = {p["id"] for p in data["products"]}
     data["products"].extend(p for pid, p in new.items() if pid not in ids)
     json.dump(data, open("data/products.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"Awin: {matched} offers on existing products, {added_new} new products, {photos} photos")
+    print(f"Awin: {matched} offers on existing products, {added_new} new products, {photos} photos, "
+          f"{len(uk_added)} UK prices on our own products")
 
 if __name__ == "__main__":
     main()

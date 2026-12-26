@@ -2,7 +2,7 @@
 
 Needs EBAY_CLIENT_ID and EBAY_CLIENT_SECRET (a Production keyset from developer.ebay.com).
 EPN_CAMPAIGN_ID (eBay Partner Network) makes the links earn commission; without it the
-links still work but earn nothing. US marketplace only for now.
+links still work but earn nothing. This script is the US marketplace; ebay_uk.py does the UK.
 
 For each product: search eBay for new, buy-it-now listings matching brand + name, keep the
 cheapest listing whose title contains the brand, and add it as an "eBay" offer with price and
@@ -21,14 +21,15 @@ def token(cid, secret):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["access_token"]
 
-def search(tok, q, campaign, gtin=None):
-    prm = {"limit": "20", "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,deliveryCountry:US"}
+def search(tok, q, campaign, gtin=None, country="US"):
+    prm = {"limit": "20", "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},"
+           f"itemLocationCountry:{country},deliveryCountry:{country}"}
     if gtin:
         prm["gtin"] = gtin  # exact product match by barcode (UPC from Walmart)
     else:
         prm["q"] = q
     params = urllib.parse.urlencode(prm)
-    headers = {"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_US"}
+    headers = {"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": f"EBAY_{country}"}
     if campaign:
         headers["X-EBAY-C-ENDUSERCTX"] = f"affiliateCampaignId={campaign}"
     req = urllib.request.Request(f"{API}/buy/browse/v1/item_summary/search?{params}", headers=headers)

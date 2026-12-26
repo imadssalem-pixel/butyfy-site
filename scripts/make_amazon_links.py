@@ -31,7 +31,7 @@ US_ONLY = set("""Covergirl|Wet n Wild|Physicians Formula|Gold Bond|AmLactin|Jerg
 PRESTIGE = set(SEPHORA)
 UK = [  # (store, search URL prefix, rule)
     ("Boots", "https://www.boots.com/sitesearch?searchTerm=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] in ("frag", "acc") or r["brand"] in ("Clinique", "Estée Lauder", "Benefit", "Lancôme", "No7", "Olaplex", "Dyson", "ghd"))),
-    ("Superdrug", "https://www.superdrug.com/search?text=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] == "acc")),
+    ("Superdrug", "https://www.superdrug.com/search/", lambda r: r["brand"] not in US_ONLY and (r["brand"] in DRUG or r["brand"] in IHERB or r["cat"] == "acc")),
     ("Lookfantastic", "https://www.lookfantastic.com/search?q=", lambda r: r["brand"] not in US_ONLY and (r["brand"] in PRESTIGE or r["brand"] in IHERB or r["cat"] in ("skin", "hair", "frag"))),
     ("Cult Beauty", "https://www.cultbeauty.co.uk/search?q=", lambda r: r["brand"] in PRESTIGE),
 ]

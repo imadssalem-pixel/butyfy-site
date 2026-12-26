@@ -101,3 +101,60 @@ def wrong_version(name, title):
 def wrong_match(name, title):
     """wrong_version, or the same product in another size: its price must not be compared."""
     return wrong_version(name, title) or other_size(name, title)
+
+
+# --- UK stores (2026-12-26) ---------------------------------------------------------------------------------
+# UK feeds spell and size things differently ("Moisturising Cream (454g)" is our "Moisturizing Cream 16 oz").
+UK_SPELLING = [(re.compile(a, re.I), b) for a, b in (
+    (r"isturis", "isturiz"), (r"ageing", "aging"), (r"colour", "color"), (r"volumis", "volumiz"),
+    (r"energis", "energiz"), (r"stabilis", "stabiliz"), (r"moisturizer s\b", "moisturizers"), (r"\bcrème\b", "creme"))]
+# Words a store adds to a title without it being another product.
+FILLER = set("""skin hair types type all dry very normal oily sensitive combination women men unisex face facial body daily
+fragrance free paraben cruelty vegan fluid ounce each bottle jar tube spray unscented adults adult dermatologist recommended
+prone your our is it size full everyday color treated""".split())
+_KEY = str.maketrans("éèêëôöüûàâçñíì", "eeeeoouuaacnii")
+
+
+def brand_key(b):
+    return re.sub(r"[^a-z0-9]", "", (b or "").lower().translate(_KEY))
+
+
+def american(s):
+    s = (s or "").translate(_KEY)
+    for rx, to in UK_SPELLING:
+        s = rx.sub(to, s)
+    return s
+
+
+def volume(s):
+    """All sizes in the text as ml or g numbers (1 g counted as 1 ml), or an empty list."""
+    out = []
+    for n, u in SIZE.findall(s or ""):
+        v = float(n.replace(",", ".")); u = re.sub(r"[\s.]", "", u.lower())
+        if u in ("oz", "floz"):
+            out += [v * 28.35, v * 29.57]
+        elif u in ("ml", "g", "gr"):
+            out.append(v)
+        elif u == "l":
+            out.append(v * 1000)
+    return out
+
+
+def same_size(a, b, tol=0.03):
+    """True/False when both texts have a size, None when one of them has none."""
+    a, b = volume(a), volume(b)
+    if not a or not b:
+        return None
+    return any(abs(x - y) <= tol * max(x, y) for x in a for y in b)
+
+
+def surely_same(brand, name, title):
+    """Strict match for feeds that nobody checks by hand: every word of our name is in the title, the title adds
+    only filler words, and both show the same size."""
+    name, title = american(name), american(title)
+    if not same_size(name, title) or wrong_version(name, title) or odd_item(title, name):
+        return False
+    if score(brand, SIZE.sub(" ", name), SIZE.sub(" ", title)) < 1:
+        return False
+    ours = set(words(brand)) | set(words(SIZE.sub(" ", name)))
+    return all(w in ours or w in FILLER or w + "s" in ours or w.rstrip("s") in ours for w in words(SIZE.sub(" ", title)))

@@ -54,6 +54,19 @@ def not_at_target():
     except OSError:
         return set()
 
+UK_NOT_SOLD = "data/uk-not-sold.csv"
+
+def uk_not_sold():
+    """{store: brands} for UK stores that don't sell a brand; its products get no button of that store in the UK."""
+    out = {}
+    try:
+        with open(UK_NOT_SOLD, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                out.setdefault(r["store"].strip().lower(), set()).add(plain(r["brand"]))
+    except OSError:
+        pass
+    return out
+
 def is_brand(brand, names):
     """The brand itself or one of its lines ("Balea" also covers "Balea Med")."""
     b = plain(brand)
@@ -65,6 +78,7 @@ def main():
         sys.exit("Give CSV paths or set SHEET_CSV_URL")
     products = {}
     no_target, hidden = not_at_target(), 0
+    no_uk, hidden_uk = uk_not_sold(), 0
     for row in merged_rows(sources):
         pid = (row.get("id") or "").strip()
         country = (row.get("country") or "").strip().upper()
@@ -89,6 +103,8 @@ def main():
             p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)
         if row.get("source", "").strip().lower() == "target" and is_brand(p["brand"], no_target):
             hidden += 1; continue
+        if country == "UK" and plain(p["brand"]) in no_uk.get(row.get("source", "").strip().lower(), ()):
+            hidden_uk += 1; continue
         p["offers"][country].append({"source": row.get("source", "").strip(),
                                      "price": price if price is None or not price.is_integer() else int(price),
                                      "url": url or "#"})
@@ -97,7 +113,8 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/products.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f"Wrote {len(out['products'])} products, Target left out of {hidden} that it doesn't sell")
+    print(f"Wrote {len(out['products'])} products, Target left out of {hidden} that it doesn't sell, "
+          f"{hidden_uk} UK store buttons left out for brands the store doesn't sell")
 
 if __name__ == "__main__":
     main()
