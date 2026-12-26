@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=optional" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=optional"></noscript>
 <style>
-/* Layout: sticky header, hero with search, best-selling sections per category (5 per row, 3 rows + See more), ad rail on the right, footer with region picker. Guides and How it works are separate pages. */
+/* Layout: sticky header, hero with search, best-selling sections per category (4 per row, 4 rows + See more), ad rail on the right, footer with region picker. Guides and How it works are separate pages. */
 :root {
   --bg: #F4F5F9; --surface: #FFFFFF; --ink: #17162B; --muted: #5C5B73; --line: #E3E4EE; --accent: #C42563; --accent-ink: #FFFFFF; --tint: #FCE8EF; --best: #13795B; --ad: #EEF0F6; --ad-line: #C9CCDB;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --font-body: Inter, system-ui, sans-serif;
@@ -136,7 +136,7 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 @container res (min-width: 0px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container res (min-width: 540px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container res (min-width: 740px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container res (min-width: 880px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
 .pban { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .pban img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
 .pban small { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
@@ -154,8 +154,8 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sect { background: var(--surface); } :root:not([data-theme="light"]) .sect.alt { background: #2A2940; } :root:not([data-theme="light"]) .sect.alt .card { background: var(--surface); } }
 :root[data-theme="dark"] .sect { background: var(--surface); } :root[data-theme="dark"] .sect.alt { background: #2A2940; } :root[data-theme="dark"] .sect.alt .card { background: var(--surface); }
 /* Speed (2026-12-22): the browser skips drawing sections that are off screen. */
-.sect { content-visibility: auto; contain-intrinsic-size: auto 1900px; } /* about the height of 3 rows of 5; phones show 8 rows of 2 */
-@media (max-width: 960px) { .sect { contain-intrinsic-size: auto 3000px; } } @media (max-width: 640px) { .sect { contain-intrinsic-size: auto 4400px; } }
+.sect { content-visibility: auto; contain-intrinsic-size: auto 2700px; } /* about the height of 4 rows of 4; phones show 8 rows of 2 */
+@media (max-width: 960px) { .sect { contain-intrinsic-size: auto 3600px; } } @media (max-width: 640px) { .sect { contain-intrinsic-size: auto 4500px; } }
 #grid.busy { opacity: .5; transition: opacity .2s; }
 .sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sect-head h2 { margin: 0; font-size: 24px; }
@@ -168,7 +168,7 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 @media (max-width: 520px) { .sect { padding: 12px; } .grid { gap: 8px; } .card { padding: 8px; } .offers a { padding: 4px 7px; } }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1240px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pic { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 10px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; color: var(--accent); }
 .pic.has-img { background: #FFFFFF; }
@@ -210,6 +210,13 @@ span.best { margin-inline-start: 6px; }
 .offers li.pr1 > a small { color: var(--best); font-weight: 700; }
 .offers li.pr2 > a small { color: var(--p2, #217A43); }
 .info { display: contents; }
+/* Emad 2026-12-26: everything in a row of cards lines up (name, price, stores, basket), also when one card has a single store. */
+@supports (grid-template-rows: subgrid) {
+  .grid:not(.list) > .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; position: relative; }
+  .grid:not(.list) > .card > .pic { grid-row: 1; } .grid:not(.list) > .card > .xnotify { grid-row: 2; justify-self: end; } .grid:not(.list) > .card > .offers { grid-row: 4; margin: 8px 0; align-content: start; } .grid:not(.list) > .card > .xbasket { grid-row: 5; align-self: end; }
+  .grid:not(.list) > .card > .info { grid-row: 3; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .grid:not(.list) > .card .spon { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; }
+}
 .cat-tag { color: var(--muted); font-size: 12px; }
 .grid.list { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .grid.list .card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 12px; }
@@ -512,7 +519,7 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
     c.appendChild(ul);
     return c;
   }
-  var gridTurn = 0, PAGE = 15; // 3 rows of 5
+  var gridTurn = 0, PAGE = 16; // 4 rows of 4
   function busy(on) { $('grid').className = on ? 'busy' : ''; }
   function render() { chips(); grid(); }
   function sideOnly() { grid('side'); }
