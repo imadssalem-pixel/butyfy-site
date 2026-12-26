@@ -193,9 +193,13 @@ def apply(data, cache):
         c = cache.get(p["id"])
         if not c or "price" not in c or c.get("v") != 2:
             continue  # keep the plain Walmart search link (v1 = cheapest-by-brand, not trusted)
-        from match import odd_item
-        if odd_item(p["name"], c.get("title")):
-            continue  # travel size, 2-pack, set...: not the same product (Emad 2026-12-22)
+        from match import wrong_match, wrong_version
+        if wrong_match(p["name"], c.get("title")):
+            # travel size, 2-pack, set, other version...: not the same product (Emad 2026-12-22).
+            # Same product in another size: no price, but its photo stays until the right size is found.
+            if not wrong_version(p["name"], c.get("title")) and c.get("image") and not p.get("image"):
+                p["image"] = c["image"]
+            continue
         us = [o for o in p["offers"].setdefault("US", []) if o.get("source") != "Walmart"]
         o = {"source": "Walmart", "price": c["price"], "url": c["url"]}
         if c.get("was"):
@@ -250,10 +254,10 @@ def main():
     # Emad 2026-12-15: build real comparisons first: products that already have an eBay price go first.
     has_eb = lambda p: any(o.get("source") == "eBay" and o.get("price") is not None for o in p["offers"].get("US", []))
     ebay = json.load(open("data/ebay.json", encoding="utf-8")) if os.path.exists("data/ebay.json") else {}
-    from match import odd_item
+    from match import wrong_match
     for p in data["products"]:  # travel sizes / multi-packs matched before 2026-12-22: search them again first
         c = cache.get(p["id"]) or {}
-        if "price" in c and c.get("v") == 2 and odd_item(p["name"], c.get("title")):
+        if "price" in c and c.get("v") == 2 and wrong_match(p["name"], c.get("title")):
             c["v"] = 1
     todo = sorted(data["products"], key=lambda p: (cache.get(p["id"], {}).get("v") == 2, not (has_eb(p) or "price" in ebay.get(p["id"], {})), rank(p)))
     calls = fails = 0
@@ -281,8 +285,8 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today, "v": 2}  # no match: don't search it again before the others
             continue
-        from match import best as best_match, odd_item
-        good = [i for i in good if not odd_item(p["name"], i.get("name"))]
+        from match import best as best_match, wrong_match
+        good = [i for i in good if not wrong_match(p["name"], i.get("name"))]
         best = best_match(p["brand"], p["name"], good, lambda i: i.get("name"), lambda i: float(i["salePrice"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}

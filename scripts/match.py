@@ -64,3 +64,32 @@ def odd_item(name, title):
     """True when the listing title is a travel size, pack, set, tester or used item and our name is not."""
     mine = {m.group(0).lower() for m in ODD.finditer(name or "")}
     return any(m.group(0).lower() not in mine for m in ODD.finditer(title or ""))
+
+
+# 2026-12-26: versions that share most words with ours but are another product: "Cloud Intense" on the
+# Cloud page, a glitter topper on the mascara page, SPF 100 on the SPF 60 page.
+VARIANT = re.compile(r"\b(intense|topper|waterproof|dewy|duo|trio|cream-to-foam|sa)\b", re.I)
+SPF = re.compile(r"\bspf\s*(\d+)", re.I)
+
+
+def other_size(name, title):
+    a, b = sizes(name), sizes(title)
+    return bool(a and b and not (a & b))
+
+
+def wrong_version(name, title):
+    """True when a listing we matched is an odd item, another version or another SPF."""
+    if odd_item(name, title):
+        return True
+    mine = {m.lower() for m in VARIANT.findall(name or "")}
+    if any(m.lower() not in mine for m in VARIANT.findall(title or "")):
+        return True
+    a, b = set(SPF.findall(name or "")), set(SPF.findall(title or ""))
+    if a and b and not (a & b):
+        return True
+    return False
+
+
+def wrong_match(name, title):
+    """wrong_version, or the same product in another size: its price must not be compared."""
+    return wrong_version(name, title) or other_size(name, title)
