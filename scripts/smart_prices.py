@@ -64,8 +64,18 @@ def parse_size(text, cat=""):
     return {"v": round(v, 1), "u": u}
 
 # ---------- price history ----------
+LISTING = re.compile(r"(?:walmart|ebay)\.[a-z.]+/(?:ip|itm)/(?:[^/?#]*/)?(\d+)")
+
+def other_listing(e, src, item, price):
+    """True when Walmart or eBay now gives us another listing than the one in this history, so the old prices
+    may belong to another size or product ($3.97 for the CeraVe travel tube on the 16 oz page, 2026-12-15).
+    eBay sellers change all the time, so there a new listing only counts when the price jumps too."""
+    if not (item and e.get("i") and e["i"] != item and e["h"]):
+        return False
+    return src != "eBay" or not 0.7 <= price / e["h"][-1][1] <= 1 / 0.7
+
 def record(hist, p):
-    """hist[pid][key] = {"h": [[date, price], ...] change points, "s": last seen date}."""
+    """hist[pid][key] = {"h": [[date, price], ...] change points, "s": last seen date, "i": Walmart/eBay listing id}."""
     ds = TODAY.isoformat()
     for rg, offers in (p.get("offers") or {}).items():
         for o in offers:
@@ -73,6 +83,11 @@ def record(hist, p):
                 continue
             k = f'{rg}|{o["source"]}'
             e = hist.setdefault(p["id"], {}).setdefault(k, {"h": [], "s": ds})
+            m = LISTING.search(o.get("url") or "")
+            if m:
+                if other_listing(e, o["source"], m.group(1), o["price"]):
+                    e["h"] = []  # start again: the old prices are not this listing's
+                e["i"] = m.group(1)
             h = e["h"]
             if h and h[-1][0] == ds:
                 h[-1][1] = o["price"]
