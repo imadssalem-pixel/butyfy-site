@@ -617,17 +617,20 @@ def main():
                 t, fr, fa, rt = ship_info(o, rg)
                 return (f' data-p="{o["price"]}" data-t="{"" if t is None else t}"' + (' data-free="1"' if fr else "")
                         + (' data-fast="1"' if fa else "") + (' data-ret="1"' if rt else "")) if o.get("price") is not None else ""
-            rows = "".join(f'<li{f' class="pr{i + 1}"' if o.get("price") is not None else ""}{row_attrs(o)}><div><span>{e(o["source"])}</span>{"<span class=best>Lowest</span>" if i == 0 and len(priced) > 1 else ""}'
+            rows = "".join(f'<li{f' class="srow pr{i + 1}"' if o.get("price") is not None else ' class="srow"'}{row_attrs(o)}><div class="sinfo"><b>{e(o["source"])}</b>{"<span class=best>Lowest price</span>" if i == 0 and len(priced) > 1 else ""}'
                            + (f'<span class="sig">{unit_price(o["price"], p.get("size"), rg)}</span>' if o.get("price") is not None and p.get("size") else "")
                            + deal_flag(o, rg) + trust_note(o) + door_price(o, rg) + ship_sigs(o) + '</div>'
-                           f'<div style="display:flex;align-items:center;gap:10px">'
+                           f'<div class="sbuy">'
                            + (f'<span class="price">{money(o["price"], rg)}</span>' if o.get("price") is not None else "")
-                           + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Shop" if o.get("price") is not None else "See price"}</a>'
-                           f'<button type="button" class="xbasket xbs" data-id="{e(p["id"])}" data-store="{e(o["source"])}" aria-label="Add to basket at {e(o["source"])}">🛒 Add</button></div></li>' for i, o in enumerate(offs))
-            summary = (f'<p class="from"><strong>{money(priced[0]["price"], rg)}</strong><span>{"lowest of " + str(len(priced)) + " stores, at " if len(priced) > 1 else "at "}{e(priced[0]["source"])}</span></p>'
-                       if priced else f'<p class="from"><span>See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</span></p>')
-            sections.append(f'<section class="card" data-region="{rg}"><h2>Where to buy in {rname}</h2>{summary}{wait_html((p.get("wait") or {}).get(rg))}'
-                            f'{sort_bar(offs, rg)}<ul class="offers">{rows}</ul></section>')
+                           + f'<a href="{e(o["url"])}" rel="sponsored noopener" target="_blank">{"Go to store" if o.get("price") is not None else "See price"}</a>'
+                           f'<button type="button" class="xbasket xbs" data-id="{e(p["id"])}" data-store="{e(o["source"])}" aria-label="Add to basket at {e(o["source"])}">+ Basket</button></div></li>' for i, o in enumerate(offs))
+            hi = priced[-1]["price"] if priced else 0
+            pct = round((hi - priced[0]["price"]) / hi * 100) if hi else 0
+            summary = (f'<p class="xlbl">Lowest price today</p><p class="xbig"><strong>{money(priced[0]["price"], rg)}</strong> <span>at {e(priced[0]["source"])}</span></p>'
+                       + (f'<p class="xsave">You save {money(hi - priced[0]["price"], rg)} (&minus;{pct}%) <span>compared with the most expensive of {len(priced)} stores</span></p>' if len(priced) > 1 and pct >= 1 else "")
+                       if priced else f'<p class="xlbl">See today’s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</p>')
+            sections.append(f'<section class="card buybox" data-region="{rg}">{summary}<h2>Where to buy in {rname}</h2>'
+                            f'{sort_bar(offs, rg)}<ul class="offers">{rows}</ul>{wait_html((p.get("wait") or {}).get(rg))}</section>')
             if priced:
                 ao = {"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": priced[0]["price"],
                       "highPrice": priced[-1]["price"], "offerCount": len(priced)}
@@ -700,9 +703,9 @@ def main():
 {f'<p style="margin:0"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--accent)">{e(p["sponsored"])}</span></p>' if p.get("sponsored") else ""}
 <h1 class="display" style="font-size:clamp(28px,4vw,44px)">{e(p["brand"])} {e(sizes(p["name"]))}</h1>
 <p class="sub">{e(p["brand"])} · {e(cat)}. Stores set their own prices, which can change.</p>
-<div class="ptop"><div>{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}</div><div id="xtop"></div></div>
+<div class="ptop"><div>{f'<div style="max-width:360px;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0 4px;padding:12px;box-sizing:border-box"><img src="{e(p.get("image_large") or p["image"])}" alt="{e(p["brand"])} {e(p["name"])}" width="336" height="336" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply" fetchpriority="high"></div>' + (f'<p class="sub" style="font-size:12px;margin:0 0 16px">Photo: <a href="{e(p["image_credit"])}" rel="nofollow">Open Beauty Facts</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license nofollow">CC BY-SA 3.0</a></p>' if p.get("image_credit") else '<div style="height:12px"></div>') if p.get("image") else ""}</div><div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div></div>
+<div id="xtop"></div>
 {ad("product")}
-<div id="regions" style="display:grid;gap:16px">{"".join(sections)}</div>
 {f'<section class="card pnote" style="margin-top:16px">{note_html}</section>' if note_html else ""}
 {related(p)}
 {reviews_html(p, reviews.get(p["id"]) or [])}

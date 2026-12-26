@@ -237,20 +237,12 @@ def top_html(p):
         pts = series(p["id"], rg)
         body = ""
         if pr:
-            lo, hi = pr[0]["price"], max(o["price"] for o in pr)
-            body += (f'<p class="xlbl">Lowest price today</p><p class="xbig"><strong>{e(bs.money(lo, rg))}</strong> <span>at {e(pr[0]["source"])}</span></p>')
-            pct = round((hi - lo) / hi * 100) if hi else 0
-            if len(pr) > 1 and pct >= 1:
-                body += (f'<p class="xsave">You save {e(bs.money(hi - lo, rg))} (&minus;{pct}%) '
-                         f'<span>compared with the most expensive of {len(pr)} stores</span></p>')
             body += price_bar(pts)
-        else:
-            body += f'<p class="xlbl">Compare today&rsquo;s price at {len(offs)} {"store" if len(offs) == 1 else "stores"}</p>'
         body += alert_btn(p["id"], rg, pr[0]["price"] if pr else None, big=True)
         if ALERTS_ON:
             body += '<p class="xnote">Free. We email you when the price drops. Stop anytime.</p>'
         body += history_block(p["id"], rg, pts)
-        if pr or ALERTS_ON or len(pts) >= 2:
+        if body:  # the lowest price and saving are in the store box above (build_site.py)
             out.append(f'<section class="card xhero" data-hregion="{rg}">{body}</section>')
     return "".join(out)
 

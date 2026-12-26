@@ -72,7 +72,7 @@
 /* My basket (static/basket.js) */
 .xbasket { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
 .xbasket[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
-.xbasket.xbc { min-height: 34px; width: 100%; padding: 0 8px; font-size: 13px; }
+.xbasket.xbc { min-height: 38px; width: 100%; padding: 0 2px; font-size: 13px; font-weight: 600; background: none; border-color: var(--line); color: var(--accent); white-space: nowrap; }
 .grid.list .xbasket.xbc { width: auto; }
 #xbasketnav { position: relative; }
 .xbn { margin-left: 4px; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; }
@@ -112,14 +112,35 @@
 .bchip.pr1 { border: 1px solid #0B7A3E; } .bchip.pr2 { border: 1px solid #34B864; } .bchip.pr3 { border: 1px solid #F4A6C6; } .bchip.pr4 { border: 1px solid #E8669B; } .bchip.pr5 { border: 1px solid #A81F5A; }
 
 .xbasket.xbs { min-height: 40px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+/* Product page store list (2026-12-26): one full-width row per store, name left, price and button right */
+.buybox { padding: 18px; gap: 6px; }
+.card.buybox h2 { font-size: 18px; min-height: 0; margin: 12px 0 6px; }
+.buybox .offers { margin: 0; gap: 8px; }
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.srow[class*="pr"] { border: 2px solid var(--rk); }
+.srow.pr1 { background: color-mix(in srgb, var(--rk) 7%, var(--surface)); }
+.sinfo { flex: 1 1 auto; } .sinfo b { font-size: 17px; }
+.srow span.best { display: inline-block; margin-inline-start: 8px; padding: 2px 8px; border-radius: 6px; background: #0B7A3E; color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.srow .sig { font-size: 13px; }
+.sbuy { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+.srow .price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-end: 4px; }
+.srow.pr1 .price { color: var(--best); } .srow.pr2 .price { color: var(--p2, #217A43); }
+.srow .sbuy a { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.srow.pr1 .sbuy a { background: var(--accent); color: var(--accent-ink); }
+.srow .xbasket.xbs { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--muted); font-weight: 600; text-decoration: underline; }
+.srow .xbasket.xbs[aria-pressed="true"] { color: var(--best); }
+@media (max-width: 640px) { .buybox { padding: 14px 12px; } .srow { flex-wrap: wrap; } .sinfo, .sbuy { flex: 1 1 100%; } .srow .price { margin-inline-end: auto; } }
+@media (max-width: 719px) { .ptop > div:first-child > div:first-child { max-width: 200px !important; margin-inline: auto !important; } .ptop { gap: 4px; } }
+.xhist .xchart { max-width: 640px; }
+#xtop { margin-top: 16px; } .xhero { padding: 18px; }
 /* Product page price box, price bar, history tabs, store sort, Top 10 (2026-12-16) */
 .xhero { display: grid; gap: 10px; align-content: start; }
-.xhero .xlbl { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
-.xhero .xbig { margin: -4px 0 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.xhero .xbig strong { font-family: var(--font-display); font-size: 34px; color: var(--best); font-variant-numeric: tabular-nums; }
-.xhero .xbig span { color: var(--muted); font-weight: 600; }
+.xlbl { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.xbig { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.xbig strong { font-family: var(--font-display); font-size: 40px; line-height: 1.1; color: var(--best); font-variant-numeric: tabular-nums; }
+.xbig span { color: var(--muted); font-weight: 600; }
 .xsave { margin: 0; font-weight: 700; color: var(--best); }
-.xsave span { font-weight: 500; color: var(--muted); font-size: 13px; }
+.xsave span { font-weight: 500; color: var(--muted); font-size: 14px; }
 .xbar p { margin: 0 0 6px; font-size: 14px; }
 .xbar p span { color: var(--muted); font-size: 13px; }
 .xbar-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; height: 10px; border-radius: 999px; overflow: visible; }
