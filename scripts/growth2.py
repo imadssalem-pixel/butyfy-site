@@ -20,6 +20,7 @@ import growth_pages as gp
 
 RG = "US"
 DUPE_MAX = 15.0
+FAMOUS_MIN = 18.0  # a "famous" price under this is usually a mini or travel size, not a fair comparison
 
 # (famous product words, dupe product words, short note on why people compare them). Words must all appear in brand + name.
 DUPES = [
@@ -39,8 +40,6 @@ DUPES = [
     ("glow recipe watermelon dew drops", "e.l.f. power grip dewy", "Both give a dewy, glowy finish."),
     ("supergoop unseen sunscreen", "e.l.f. suntouchable", "Both are clear, primer-like sunscreens."),
     ("summer fridays lip butter balm", "burt's bees lip", "Both are soft, everyday lip balms."),
-    ("olaplex no. 3", "elizavecca", "Both are rinse-out treatments for damaged hair."),
-    ("kerastase", "garnier fructis hair filler", "Both are repair treatments for damaged hair."),
 ]
 
 
@@ -227,7 +226,7 @@ def build_dupes(x):
         if not fp or not dp or fp["id"] == dp["id"]:
             continue
         flo, dlo = min(fsp.values()), min(dsp.values())
-        if dlo > DUPE_MAX or dlo >= flo or flo < gp.MIN_PRICE or dlo < gp.MIN_PRICE:
+        if dlo > DUPE_MAX or flo < FAMOUS_MIN or dlo >= flo or flo < gp.MIN_PRICE or dlo < gp.MIN_PRICE:
             continue
         cards.append((flo - dlo, fp, dp, flo, dlo, note, min(fsp, key=fsp.get), min(dsp, key=dsp.get)))
     cards.sort(key=lambda c: -c[0])
