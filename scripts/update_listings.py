@@ -7,7 +7,7 @@ id, cat, brand, name, country (US, UK, EU or CA), source, price, url, image
 Set SHEET_CSV_URL to the sheet's "Publish to web" CSV link, or pass a local CSV path.
 Set SAMPLE=1 while the sheet still holds sample rows, so the site shows the sample banner.
 """
-import csv, io, json, os, sys, urllib.request
+import csv, io, json, os, sys, unicodedata, urllib.request
 from datetime import date
 
 def load_rows(src):
@@ -39,11 +39,32 @@ def merged_rows(sources):
 
 REGIONS = ("US", "UK", "DE", "FR", "ES", "IT", "NL", "IE", "EU", "CA", "EG", "SA", "AE", "IQ")
 
+NOT_AT_TARGET = "data/not-at-target.txt"
+
+def plain(s):
+    """Lower case, no accents, straight apostrophes: "Béis" and "beis" are the same brand."""
+    s = unicodedata.normalize("NFKD", s.replace("\u2019", "'").strip().lower())
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+def not_at_target():
+    """Brands Target doesn't sell; their products get no Target button or price."""
+    try:
+        with open(NOT_AT_TARGET, encoding="utf-8") as f:
+            return {plain(l) for l in f if l.strip() and not l.startswith("#")}
+    except OSError:
+        return set()
+
+def is_brand(brand, names):
+    """The brand itself or one of its lines ("Balea" also covers "Balea Med")."""
+    b = plain(brand)
+    return b in names or any(b.startswith(n + " ") for n in names)
+
 def main():
     sources = sys.argv[1:] or [os.environ.get("SHEET_CSV_URL")]
     if not all(sources):
         sys.exit("Give CSV paths or set SHEET_CSV_URL")
     products = {}
+    no_target, hidden = not_at_target(), 0
     for row in merged_rows(sources):
         pid = (row.get("id") or "").strip()
         country = (row.get("country") or "").strip().upper()
@@ -66,6 +87,8 @@ def main():
             p["image"] = row["image"].strip()
         if not p.get("rank") and (row.get("rank") or "").strip().isdigit():
             p["rank"] = int(row["rank"])  # popularity order within the category (1 = best seller)
+        if row.get("source", "").strip().lower() == "target" and is_brand(p["brand"], no_target):
+            hidden += 1; continue
         p["offers"][country].append({"source": row.get("source", "").strip(),
                                      "price": price if price is None or not price.is_integer() else int(price),
                                      "url": url or "#"})
@@ -74,7 +97,7 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/products.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f"Wrote {len(out['products'])} products")
+    print(f"Wrote {len(out['products'])} products, Target left out of {hidden} that it doesn't sell")
 
 if __name__ == "__main__":
     main()
