@@ -14,7 +14,7 @@ ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
 # Google Tag Manager container (GTM-XXXXXXX), for extra tags only. Google Analytics is loaded directly in head():
 # never add a Google tag for GA_ID in Tag Manager too, or every visit is counted twice.
-GTM_ID = os.environ.get("GTM_ID") or ""
+GTM_ID = os.environ.get("GTM_ID") or "GTM-T6RTRT89"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
 REGIONS = {"US": ("United States", "USD", "$"), "UK": ("United Kingdom", "GBP", "£"),
            "DE": ("Germany", "EUR", "€"), "FR": ("France", "EUR", "€"), "ES": ("Spain", "EUR", "€"), "IT": ("Italy", "EUR", "€"),
