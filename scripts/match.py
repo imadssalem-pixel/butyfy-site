@@ -68,10 +68,12 @@ def odd_item(name, title):
 
 # 2026-12-26: versions that share most words with ours but are another product: "Cloud Intense" on the
 # Cloud page, a glitter topper on the mascara page, SPF 100 on the SPF 60 page.
-VARIANT = re.compile(r"\b(intense|topper|waterproof|dewy|duo|trio|cream-to-foam|sa|jumbo|glaze|resurfacing|rich cream|(?<!\+ )set)\b", re.I)
+VARIANT = re.compile(r"\b(intense|topper|waterproof|dewy|duo|trio|cream-to-foam|sa|jumbo|glaze|resurfacing|rich cream|(?<!\+ )set|"
+                     r"reve|glamour|black orchid|pretty peony|absolu|coco mademoiselle|daisy dream|eilish no ?2|eczema relief moisturizing cream)\b", re.I)
 # Tools that are normally sold as a set, so "6 piece set" in the title is still our product.
 SET_ITEM = re.compile(r"\b(kit|pack|rollers?|brush(es)?|scrunchies?|razors?|duo|highlighter grip)\b", re.I)
 SPF = re.compile(r"\bspf\s*(\d+)", re.I)
+SCENT = re.compile(r"\bcheirosa\s*(\d+)", re.I)  # Sol de Janeiro mists are told apart by number only
 
 
 def other_size(name, title):
@@ -83,14 +85,16 @@ def wrong_version(name, title):
     """True when a listing we matched is an odd item, another version or another SPF."""
     if odd_item(name, title):
         return True
-    mine = {m.lower() for m in VARIANT.findall(name or "")}
-    if SET_ITEM.search(name or ""):
+    name, title = ((s or "").lower().replace("ê", "e").replace("no.", "no") for s in (name, title))
+    mine = set(VARIANT.findall(name))
+    if SET_ITEM.search(name):
         mine.add("set")
-    if any(m.lower() not in mine for m in VARIANT.findall(title or "")):
+    if any(m not in mine for m in VARIANT.findall(title)):
         return True
-    a, b = set(SPF.findall(name or "")), set(SPF.findall(title or ""))
-    if a and b and not (a & b):
-        return True
+    for number in (SPF, SCENT):
+        a, b = set(number.findall(name)), set(number.findall(title))
+        if a and b and not (a & b):
+            return True
     return False
 
 
