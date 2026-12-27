@@ -6,25 +6,25 @@
   var KEY = 'butyfy-basket', TAG = 'butyfy-20';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   var TX = {
-    en: { addshort: 'Add', inb: 'In basket', seep: 'See price', noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
+    en: { cartall: 'Add all {n} to one {s} cart', rest: 'The other products open one by one below.', onebyone: 'We can’t fill your {s} cart from here. Open each product below, tap “Add to cart” there, then check out once for everything.', ebaycart: 'Go to my eBay cart', addshort: 'Add', inb: 'In basket', seep: 'See price', noprice0: 'Amazon and some stores don’t share prices with us: you see the price on their site.', add: 'Add to basket', added: 'In basket ✓', nav: 'Basket', title: 'My basket', items: '{n} products', item1: '1 product',
       total: 'Total at the cheapest stores', save: 'You save {v} compared with the highest price we found for each product.',
       one: 'That is {v} less than buying everything at {s}.', noprice: '{n} more at Amazon or other stores that don’t share prices: you see the price there.',
       buy: 'Buy at {s}', see: 'See price at {s}', change: 'Store', remove: 'Remove', qty: 'Quantity', cheapest: 'Cheapest',
       amzcart: 'Add all {n} to one Amazon cart', amzone: 'Amazon opens one product at a time', empty: 'Your basket is empty. Tap “Add to basket” on any product, then come back here.',
       notsold: 'Not sold in your country yet', of: 'lowest of {n} stores', clear: 'Empty basket', tip: 'Tip: open each store, add the product to its cart and pay there. Prices can change; the store shows the final price.' },
-    fr: { addshort: 'Ajouter', inb: 'Au panier', seep: 'Voir le prix', noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
+    fr: { cartall: 'Ajouter les {n} au même panier {s}', rest: 'Les autres produits s’ouvrent un par un ci-dessous.', onebyone: 'Nous ne pouvons pas remplir votre panier {s} d’ici. Ouvrez chaque produit ci-dessous, touchez « Ajouter au panier », puis payez tout en une fois.', ebaycart: 'Voir mon panier eBay', addshort: 'Ajouter', inb: 'Au panier', seep: 'Voir le prix', noprice0: 'Amazon et certains magasins ne partagent pas leurs prix : vous les verrez sur leur site.', add: 'Ajouter au panier', added: 'Dans le panier ✓', nav: 'Panier', title: 'Mon panier', items: '{n} produits', item1: '1 produit',
       total: 'Total dans les magasins les moins chers', save: 'Vous économisez {v} par rapport au prix le plus élevé trouvé pour chaque produit.',
       one: 'C’est {v} de moins que de tout acheter chez {s}.', noprice: '{n} de plus chez Amazon ou d’autres magasins qui ne partagent pas leurs prix : vous verrez le prix sur leur site.',
       buy: 'Acheter chez {s}', see: 'Voir le prix chez {s}', change: 'Magasin', remove: 'Retirer', qty: 'Quantité', cheapest: 'Le moins cher',
       amzcart: 'Ajouter les {n} au même panier Amazon', amzone: 'Amazon s’ouvre produit par produit', empty: 'Votre panier est vide. Touchez « Ajouter au panier » sur un produit, puis revenez ici.',
       notsold: 'Pas encore vendu dans votre pays', of: 'le moins cher de {n} magasins', clear: 'Vider le panier', tip: 'Astuce : ouvrez chaque magasin, ajoutez le produit à son panier et payez sur place. Les prix peuvent changer ; le magasin affiche le prix final.' },
-    es: { addshort: 'Añadir', inb: 'En la cesta', seep: 'Ver precio', noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
+    es: { cartall: 'Añadir los {n} a un solo carrito de {s}', rest: 'Los demás productos se abren uno a uno abajo.', onebyone: 'No podemos llenar tu carrito de {s} desde aquí. Abre cada producto abajo, toca «Añadir al carrito» y paga todo de una vez.', ebaycart: 'Ir a mi carrito de eBay', addshort: 'Añadir', inb: 'En la cesta', seep: 'Ver precio', noprice0: 'Amazon y algunas tiendas no comparten sus precios: los verás en su web.', add: 'Añadir a la cesta', added: 'En la cesta ✓', nav: 'Cesta', title: 'Mi cesta', items: '{n} productos', item1: '1 producto',
       total: 'Total en las tiendas más baratas', save: 'Ahorras {v} frente al precio más alto que encontramos para cada producto.',
       one: 'Son {v} menos que comprarlo todo en {s}.', noprice: '{n} más en Amazon u otras tiendas que no comparten precios: verás el precio en su web.',
       buy: 'Comprar en {s}', see: 'Ver precio en {s}', change: 'Tienda', remove: 'Quitar', qty: 'Cantidad', cheapest: 'Más barato',
       amzcart: 'Añadir los {n} a un solo carrito de Amazon', amzone: 'Amazon se abre producto a producto', empty: 'Tu cesta está vacía. Toca «Añadir a la cesta» en cualquier producto y vuelve aquí.',
       notsold: 'Aún no se vende en tu país', of: 'el más barato de {n} tiendas', clear: 'Vaciar la cesta', tip: 'Consejo: abre cada tienda, añade el producto a su carrito y paga allí. Los precios pueden cambiar; la tienda muestra el precio final.' },
-    de: { addshort: 'Hinzufügen', inb: 'Im Warenkorb', seep: 'Preis ansehen', noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
+    de: { cartall: 'Alle {n} in einen {s}-Warenkorb', rest: 'Die übrigen Produkte öffnen sich unten einzeln.', onebyone: 'Wir können Ihren {s}-Warenkorb nicht von hier füllen. Öffnen Sie jedes Produkt unten, tippen Sie dort auf „In den Warenkorb“ und bezahlen Sie alles auf einmal.', ebaycart: 'Zu meinem eBay-Warenkorb', addshort: 'Hinzufügen', inb: 'Im Warenkorb', seep: 'Preis ansehen', noprice0: 'Amazon und einige Shops teilen ihre Preise nicht mit uns: Sie sehen den Preis dort.', add: 'In den Warenkorb', added: 'Im Warenkorb ✓', nav: 'Warenkorb', title: 'Mein Warenkorb', items: '{n} Produkte', item1: '1 Produkt',
       total: 'Summe bei den günstigsten Shops', save: 'Sie sparen {v} gegenüber dem höchsten Preis, den wir für jedes Produkt gefunden haben.',
       one: 'Das sind {v} weniger, als alles bei {s} zu kaufen.', noprice: '{n} weitere bei Amazon oder Shops, die keine Preise teilen: den Preis sehen Sie dort.',
       buy: 'Bei {s} kaufen', see: 'Preis bei {s} ansehen', change: 'Shop', remove: 'Entfernen', qty: 'Menge', cheapest: 'Günstigster',
@@ -119,6 +119,37 @@
         + ' <small>' + esc(o.price != null ? money(o.price) : T.seep) + '</small></a>';
     }).join('') + '</div>';
   }
+  // Emad 2026-12-27: one button per store that opens the store with every chosen product already in ONE cart,
+  // where the store allows it from an outside link:
+  //  - Amazon: Associates "add to cart" form (ASIN.n / Quantity.n / AssociateTag), needs ASINs in our links.
+  //  - Walmart: walmart.com/sc/cart/addToCart?items=ID|QTY,... (Walmart's documented add-to-cart link, walmart.io/docs/atc).
+  //  - eBay and the rest: no public link can fill their cart, so items open one by one (each with our tracking),
+  //    the shopper taps "Add to cart" on each and checks out once; eBay gets a "Go to my eBay cart" link.
+  function wmId(url) { var m = /walmart\.com\/ip\/(?:[^?#]*\/)?(\d{5,})/i.exec(url || ''); return m ? m[1] : null; }
+  function cartBox(key, rs) {
+    if (rs.length < 2 || !key) return '';
+    var withAsin = isAmazon(key) ? rs.filter(function (r) { return asin(r.pick.url); }) : [];
+    if (withAsin.length > 1) {
+      // amazon.com in every region: our tag (butyfy-20) is a US tag and earns abroad through Amazon Global Earning;
+      // on amazon.co.uk, .de etc. it would not be credited. Product links use amazon.com too.
+      var u = 'https://' + AMZ.US + '/gp/aws/cart/add.html?AssociateTag=' + TAG;
+      withAsin.forEach(function (r, i) { u += '&ASIN.' + (i + 1) + '=' + asin(r.pick.url) + '&Quantity.' + (i + 1) + '=' + r.q; });
+      return '<a class="xbtn bamz bcart" data-store="Amazon" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-amz="1">🛒 ' + esc(F(T.amzcart, { n: withAsin.length })) + '</a>'
+        + (withAsin.length < rs.length ? '<p class="bnote">' + esc(T.rest) + '</p>' : '');
+    }
+    var wm = key === 'Walmart' ? rs.filter(function (r) { return wmId(r.pick.url); }) : [];
+    if (wm.length > 1) {
+      var w = 'https://www.walmart.com/sc/cart/addToCart?items=' + wm.map(function (r) { return wmId(r.pick.url) + (r.q > 1 ? '|' + r.q : ''); }).join(',');
+      return '<a class="xbtn bcart bwm" data-store="Walmart" href="' + esc(w) + '" target="_blank" rel="sponsored noopener" data-cart="Walmart">🛒 ' + esc(F(T.cartall, { n: wm.length, s: 'Walmart' })) + '</a>'
+        + (wm.length < rs.length ? '<p class="bnote">' + esc(T.rest) + '</p>' : '');
+    }
+    var h = '<p class="bnote bsteps">' + esc(F(T.onebyone, { s: key })) + '</p>';
+    if (/^eBay/.test(key)) {
+      var host = ((/^https?:\/\/(?:www\.)?(ebay\.[a-z.]+)\//i.exec(rs[0].pick.url || '') || [])[1]) || 'ebay.com';
+      h += '<a class="bcartlink" href="https://cart.' + esc(host) + '/" target="_blank" rel="noopener">' + esc(T.ebaycart) + ' →</a>';
+    }
+    return h;
+  }
   function render() {
     var l = get(), d = DATA, by = {};
     d.products.forEach(function (p) { by[p.id] = p; });
@@ -166,6 +197,7 @@
       var rs = groups[key], gt = 0, gp = false;
       rs.forEach(function (r) { if (r.pick && r.pick.price != null) { gt += r.pick.price * r.q; gp = true; } });
       h += '<section class="bgroup"><h2><span>' + esc(key || T.notsold) + '</span>' + (gp ? '<strong>' + esc(money(gt)) + '</strong>' : '') + '</h2>';
+      h += cartBox(key, rs);
       rs.forEach(function (r) {
         var p = r.p, o = r.pick, idx = l.indexOf(r.it);
         var sel = r.os.length > 1 ? '<label class="bstore">' + esc(T.change) + ' <select data-i="' + idx + '">' + r.os.map(function (x) {
@@ -180,16 +212,6 @@
           + alts(r)
           + '</div></div>';
       });
-      if (isAmazon(key)) {
-        var withAsin = rs.filter(function (r) { return asin(r.pick.url); });
-        if (withAsin.length > 1) {
-          // amazon.com in every region: our tag (butyfy-20) is a US tag and earns abroad through Amazon Global Earning;
-          // on amazon.co.uk, .de etc. it would not be credited. Product links use amazon.com too.
-          var u = 'https://' + AMZ.US + '/gp/aws/cart/add.html?AssociateTag=' + TAG;
-          withAsin.forEach(function (r, i) { u += '&ASIN.' + (i + 1) + '=' + asin(r.pick.url) + '&Quantity.' + (i + 1) + '=' + r.q; });
-          h += '<a class="xbtn bamz" data-store="Amazon" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-amz="1">' + esc(F(T.amzcart, { n: withAsin.length })) + '</a>';
-        } else if (rs.length > 1) h += '<p class="bnote">' + esc(T.amzone) + '</p>';
-      }
       h += '</section>';
     });
     h += '<p class="bnote">' + esc(T.tip) + '</p><button type="button" class="call bclear">' + esc(T.clear) + '</button>';
@@ -197,7 +219,7 @@
   }
   box.addEventListener('click', function (ev) {
     var t = ev.target, l = get(), i = +t.getAttribute('data-i');
-    if (t.closest('.bamz')) { try { if (window.gtag) gtag('event', 'begin_checkout', { store: 'Amazon' }); } catch (e) {} return; }
+    if (t.closest('.bcart')) { try { if (window.gtag) gtag('event', 'begin_checkout', { store: t.closest('.bcart').getAttribute('data-store') }); } catch (e) {} return; }
     if (t.classList.contains('bclear')) { put([]); render(); return; }
     if (!l[i]) return;
     if (t.getAttribute('data-d')) { l[i].q = Math.max(1, Math.min(20, (l[i].q || 1) + +t.getAttribute('data-d'))); put(l); render(); }
