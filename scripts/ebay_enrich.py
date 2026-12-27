@@ -51,13 +51,13 @@ def item_no(url):
 
 FRAGRANCE = re.compile(r"parfum|toilette|perfume|cologne|\bed[pt]\b", re.I)
 
-def too_small(name, title):
-    """A 1 to 12 ml perfume vial, when our own name has no size (so the size check can't catch it)."""
+def not_new_full(name, title):
+    """Refurbished or expired items, and 1 to 12 ml perfume vials when our own name has no size to compare."""
     from match import volume
+    if re.search(r"refurbished|expired|read exp", title or "", re.I):
+        return True
     v = volume(title)
     return bool(v) and not volume(name) and bool(FRAGRANCE.search(f"{name} {title}")) and max(v) <= 12
-
-SEVERAL = re.compile(r"\b(?:[2-9]|[1-9]\d)\s*(?:bottles?|tubes?|packs?|pcs|pieces|jars?|boxes|sheets)\b", re.I)
 
 def photo_look(url):
     """(white share of the photo's edge 0..1, small grey copy). A shop photo's edge is near 1, a home photo's near 0."""
@@ -71,14 +71,16 @@ def photo_look(url):
     edge = [px[x, y] for x in range(40) for y in (0, 1, 38, 39)] + [px[x, y] for y in range(40) for x in (0, 1, 38, 39)]
     return sum(v > 243 for v in edge) / len(edge), list(im.resize((12, 12)).tobytes())
 
-def best_photo(brand, name, items, chosen):
+def best_photo(brand, name, items, chosen, before=None):
     """The cleanest photo among the listings of this same product, instead of a photo taken at home.
-    Several sellers using the same picture means it is the official one, so that one goes first."""
+    Several sellers using the same picture means it is the official one, so that one goes first.
+    before: the photo we already show; a clean one is kept, so photos don't change every day."""
     from match import score
+    if before and photo_look(before)[0] >= 0.9:
+        return before
     own = (chosen.get("image") or {}).get("imageUrl")
     same = [i["image"]["imageUrl"] for i in items if i is not chosen and (i.get("image") or {}).get("imageUrl")
-            and score(brand, name, i.get("title")) >= 0.8
-            and (SEVERAL.search(name) or not SEVERAL.search(i.get("title") or ""))][:12]
+            and score(brand, name, i.get("title")) >= 0.8][:8]
     urls = ([own] if own else []) + same
     if not urls:
         return None
@@ -176,7 +178,7 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
-        from match import best as best_match, score, wrong_match  # same product, not just the same brand (2026-12-15)
+        from match import best as best_match, multi_pack, score, wrong_match  # same product, not just the same brand (2026-12-15)
         us = p["offers"].get("US", [])
         others = [o["price"] for o in us if o.get("source") != "eBay" and o.get("price")]
         wm = [o["price"] for src in ("Walmart", "Amazon") for o in us if o.get("source") == src and o.get("price")]
@@ -186,7 +188,8 @@ def main():
         # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
         nm = (p["name"] + " " + (p.get("size") or "")).lower()
         good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
-                and not wrong_match(nm, i.get("title")) and not too_small(nm, i.get("title"))]
+                and not wrong_match(nm, i.get("title")) and not multi_pack(p["brand"], nm, i.get("title"))
+                and not not_new_full(nm, i.get("title"))]
         if not others:  # nothing to compare with: a listing at half the usual eBay price is a mini, a sample or a scam
             same = [float(i["price"]["value"]) for i in good if score(p["brand"], p["name"], i.get("title")) >= 0.6]
             if len(same) >= 4:
@@ -205,7 +208,9 @@ def main():
         if orig:
             c["was"] = round(float(orig), 2)
         # The seller's own photo is only shown when no other store has one: then take the cleanest.
-        img = (best.get("image") or {}).get("imageUrl") if p.get("image") else best_photo(p["brand"], p["name"], good, best)
+        old = cache.get(p["id"], {})
+        before = old.get("image") if old.get("title") and p["id"] not in wrong else None  # matched under today's rules
+        img = (best.get("image") or {}).get("imageUrl") if p.get("image") else best_photo(p["brand"], p["name"], good, best, before)
         if img:
             c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
             c["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
