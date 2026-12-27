@@ -8,7 +8,8 @@ For each product: search eBay for new, buy-it-now listings matching brand + name
 cheapest listing whose title contains the brand, and add it as an "eBay" offer with price and
 link. If the product has no photo yet, use that listing's photo.
 """
-import re, base64, csv, json, os, sys, time, urllib.parse, urllib.request
+import re, base64, csv, io, json, os, statistics, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 API = "https://api.ebay.com"
 
@@ -21,8 +22,8 @@ def token(cid, secret):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["access_token"]
 
-def search(tok, q, campaign, gtin=None, country="US"):
-    prm = {"limit": "20", "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},"
+def search(tok, q, campaign, gtin=None, country="US", limit=20):
+    prm = {"limit": str(limit), "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},"
            f"itemLocationCountry:{country},deliveryCountry:{country}"}
     if gtin:
         prm["gtin"] = gtin  # exact product match by barcode (UPC from Walmart)
@@ -47,6 +48,46 @@ def hidden_items():
 def item_no(url):
     m = re.search(r"/itm/(?:[^/?]+/)?(\d+)", url or "")
     return m.group(1) if m else ""
+
+FRAGRANCE = re.compile(r"parfum|toilette|perfume|cologne|\bed[pt]\b", re.I)
+
+def too_small(name, title):
+    """A 1 to 12 ml perfume vial, when our own name has no size (so the size check can't catch it)."""
+    from match import volume
+    v = volume(title)
+    return bool(v) and not volume(name) and bool(FRAGRANCE.search(f"{name} {title}")) and max(v) <= 12
+
+SEVERAL = re.compile(r"\b(?:[2-9]|[1-9]\d)\s*(?:bottles?|tubes?|packs?|pcs|pieces|jars?|boxes|sheets)\b", re.I)
+
+def photo_look(url):
+    """(white share of the photo's edge 0..1, small grey copy). A shop photo's edge is near 1, a home photo's near 0."""
+    try:
+        from PIL import Image
+        with urllib.request.urlopen(re.sub(r"s-l\d+\.", "s-l140.", url), timeout=10) as r:
+            im = Image.open(io.BytesIO(r.read())).convert("L").resize((40, 40))
+    except Exception:  # no Pillow or no photo: keep eBay's order
+        return 0.0, None
+    px = im.load()
+    edge = [px[x, y] for x in range(40) for y in (0, 1, 38, 39)] + [px[x, y] for y in range(40) for x in (0, 1, 38, 39)]
+    return sum(v > 243 for v in edge) / len(edge), list(im.resize((12, 12)).tobytes())
+
+def best_photo(brand, name, items, chosen):
+    """The cleanest photo among the listings of this same product, instead of a photo taken at home.
+    Several sellers using the same picture means it is the official one, so that one goes first."""
+    from match import score
+    own = (chosen.get("image") or {}).get("imageUrl")
+    same = [i["image"]["imageUrl"] for i in items if i is not chosen and (i.get("image") or {}).get("imageUrl")
+            and score(brand, name, i.get("title")) >= 0.8
+            and (SEVERAL.search(name) or not SEVERAL.search(i.get("title") or ""))][:12]
+    urls = ([own] if own else []) + same
+    if not urls:
+        return None
+    with ThreadPoolExecutor(8) as ex:
+        clean = [(u, t) for u, (share, t) in zip(urls, ex.map(photo_look, urls)) if t and share >= 0.9]
+    if not clean:
+        return own or urls[0]
+    alike = lambda a, b: sum(abs(x - y) for x, y in zip(a, b)) / len(a) < 8
+    return max(clean, key=lambda c: sum(alike(c[1], o[1]) for o in clean))[0]
 
 def apply(data, cache):
     hide = hidden_items()
@@ -120,9 +161,9 @@ def main():
             json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         calls += 1
         try:
-            items = search(tok, f'{p["brand"]} {p["name"]}', campaign, p.get("upc"))
+            items = search(tok, f'{p["brand"]} {p["name"]}', campaign, p.get("upc"), limit=60)
             if not items and p.get("upc"):
-                items = search(tok, f'{p["brand"]} {p["name"]}', campaign); calls += 1
+                items = search(tok, f'{p["brand"]} {p["name"]}', campaign, limit=60); calls += 1
         except Exception as ex:  # one failed search should not stop the weekly run
             print("search failed:", p["id"], ex); fails += 1
             if "429" in str(ex) or fails >= 50:
@@ -135,7 +176,7 @@ def main():
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
-        from match import best as best_match, wrong_match  # same product, not just the same brand (2026-12-15)
+        from match import best as best_match, score, wrong_match  # same product, not just the same brand (2026-12-15)
         us = p["offers"].get("US", [])
         others = [o["price"] for o in us if o.get("source") != "eBay" and o.get("price")]
         wm = [o["price"] for src in ("Walmart", "Amazon") for o in us if o.get("source") == src and o.get("price")]
@@ -145,19 +186,26 @@ def main():
         # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
         nm = (p["name"] + " " + (p.get("size") or "")).lower()
         good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
-                and not wrong_match(nm, i.get("title"))]
+                and not wrong_match(nm, i.get("title")) and not too_small(nm, i.get("title"))]
+        if not others:  # nothing to compare with: a listing at half the usual eBay price is a mini, a sample or a scam
+            same = [float(i["price"]["value"]) for i in good if score(p["brand"], p["name"], i.get("title")) >= 0.6]
+            if len(same) >= 4:
+                usual = statistics.median(same)
+                good = [i for i in good if float(i["price"]["value"]) >= 0.5 * usual]
         best = best_match(p["brand"], p["name"] + (" " + p["size"] if p.get("size") else ""), good, lambda i: i.get("title"), lambda i: float(i["price"]["value"]))
         if best is None:
             cache[p["id"]] = {"none": today, "v": 2}
             continue
-        c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl")}
+        c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl"),
+             "title": best.get("title")}  # the title makes it easy to check the match later
         sl = best.get("seller") or {}
         if sl.get("feedbackPercentage") is not None:
             c["seller"] = {"p": float(sl["feedbackPercentage"]), "n": int(sl.get("feedbackScore") or 0)}
         orig = ((best.get("marketingPrice") or {}).get("originalPrice") or {}).get("value")
         if orig:
             c["was"] = round(float(orig), 2)
-        img = (best.get("image") or {}).get("imageUrl")
+        # The seller's own photo is only shown when no other store has one: then take the cleanest.
+        img = (best.get("image") or {}).get("imageUrl") if p.get("image") else best_photo(p["brand"], p["name"], good, best)
         if img:
             c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
             c["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
