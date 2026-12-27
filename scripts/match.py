@@ -76,6 +76,40 @@ SPF = re.compile(r"\bspf\s*(\d+)", re.I)
 SCENT = re.compile(r"\bcheirosa\s*(\d+)", re.I)  # Sol de Janeiro mists are told apart by number only
 
 
+# 2026-12-27: eBay sellers write packs in many other ways: "LOT (10) Gillette...", "3 Carmex...", "(6) Dove...",
+# "THREE PACK", "Pack 4", "24 BULK", "4 Bottles", "3 of Jergens...". These passed odd_item, so $40 for ten cans
+# was compared with Walmart's $3 can. eBay only: Walmart titles name the pack the same way ours do.
+_NUM = {"two": 2, "twin": 2, "double": 2, "three": 3, "triple": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "ten": 10, "twelve": 12}
+_PACK = re.compile(r"\b(?P<w>" + "|".join(_NUM) + r")[\s-]?packs?\b|packs?\s*(?:of\s*)?\(?(?P<a>\d{1,3})\b(?!\s*(?:fl|oz|ml|g)\b)|"
+                   r"(?<![\d.])(?P<b>\d{1,3})[\s-]*(?:(?:bar|bottle|tube|can|stick)\s+)?(?:packs?|pks?|bottles|cans|sticks|tubes|jars|bars|pieces|pcs?|pairs|units)\b|"
+                   r"(?<![\d.])(?P<c>\d{1,2})\s?[x×](?=\s)", re.I)
+_LOT = re.compile(r"\blots?\b|\bbulk\b|\bmulti-?\s?pack\b", re.I)
+
+
+def pack_sizes(s):
+    out = set()
+    for m in _PACK.finditer(s or ""):
+        g = m.groupdict()
+        n = _NUM[g["w"].lower()] if g["w"] else int(g["a"] or g["b"] or g["c"])
+        if n > 1:
+            out.add(n)
+    return out
+
+
+def multi_pack(brand, name, title):
+    """True when an eBay title sells several of our product (or another pack size than ours)."""
+    title = (title or "").strip()
+    if _LOT.search(title) and not _LOT.search(name or ""):
+        return True
+    ours = pack_sizes(name) | {int(n) for n in re.findall(r"\b(\d{1,3})[\s-]*(?:count|ct|pack|piece)", name or "", re.I)}
+    theirs = pack_sizes(title)
+    first = (words(brand) or [""])[0]
+    m = re.match(r"\(?(\d{1,2})\s*([)x×-]|of\b)?\s*([\w'’]+)", title, re.I)  # "3 Carmex...", "(6) Dove...", "10)OLD SPICE"
+    if m and int(m.group(1)) > 1 and (m.group(2) == ")" or (words(m.group(3)) or [None])[0] == first):
+        theirs.add(int(m.group(1)))
+    return bool(theirs and not (theirs & ours))
+
+
 def other_size(name, title):
     a, b = sizes(name), sizes(title)
     return bool(a and b and not (a & b))
