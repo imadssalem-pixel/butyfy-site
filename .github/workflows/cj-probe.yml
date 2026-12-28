@@ -14,8 +14,6 @@ jobs:
           CJ_API_TOKEN: ${{ secrets.CJ_API_TOKEN }}
         run: |
           echo "token set: $([ -n "$CJ_API_TOKEN" ] && echo yes || echo no)"
-          curl -s https://ads.api.cj.com/query -H "Authorization: Bearer $CJ_API_TOKEN" -H "Content-Type: application/json" -d '{"query":"{ __schema { queryType { fields { name args { name type { name kind ofType { name kind ofType { name } } } } } } } }"}' | python -c "import json,sys; d=json.load(sys.stdin); [print('ARGS', f['name'], [(a['name'], a['type']['name'] or (a['type']['ofType'] or {}).get('name')) for a in f['args']]) for f in d['data']['__schema']['queryType']['fields']]" || true
-          exit 0
           cd scripts && cd .. && python scripts/cj_feeds.py
           python - <<'PY'
           import json; d=json.load(open("data/products.json"))
