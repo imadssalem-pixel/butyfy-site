@@ -81,7 +81,7 @@ SCENT = re.compile(r"\bcheirosa\s*(\d+)", re.I)  # Sol de Janeiro mists are told
 # was compared with Walmart's $3 can. eBay only: Walmart titles name the pack the same way ours do.
 _NUM = {"two": 2, "twin": 2, "double": 2, "three": 3, "triple": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "ten": 10, "twelve": 12}
 _PACK = re.compile(r"\b(?P<w>" + "|".join(_NUM) + r")[\s-]?packs?\b|packs?\s*(?:of\s*)?\(?(?P<a>\d{1,3})\b(?!\s*(?:fl|oz|ml|g)\b)|"
-                   r"(?<![\d.])(?P<b>\d{1,3})[\s-]*(?:(?:bar|bottle|tube|can|stick)\s+)?(?:packs?|pks?|bottles|cans|sticks|tubes|jars|bars|pieces|pcs?|pairs|units)\b|"
+                   r"(?<![\d.])(?P<b>\d{1,3})[\s-]*(?:(?:bar|bottle|tube|can|stick)\s+)?(?:packs?|pac|pks?|bottles|cans|sticks|tubes|jars|bars|pieces|pcs?|pairs|units)\b|"
                    r"(?<![\d.])(?P<c>\d{1,2})\s?[x×](?=\s)", re.I)
 _LOT = re.compile(r"\blots?\b|\bbulk\b|\bmulti-?\s?pack\b", re.I)
 
@@ -104,8 +104,11 @@ def multi_pack(brand, name, title):
     ours = pack_sizes(name) | {int(n) for n in re.findall(r"\b(\d{1,3})[\s-]*(?:count|ct|pack|piece)", name or "", re.I)}
     theirs = pack_sizes(title)
     first = (words(brand) or [""])[0]
-    m = re.match(r"\(?(\d{1,2})\s*([)x×-]|of\b)?\s*([\w'’]+)", title, re.I)  # "3 Carmex...", "(6) Dove...", "10)OLD SPICE"
-    if m and int(m.group(1)) > 1 and (m.group(2) == ")" or (words(m.group(3)) or [None])[0] == first):
+    m = re.match(r"\(?(\d{1,2})\s*([)~x×-]|of\b)?\s*(?!in\b)([^\d\W].*)", title, re.I)  # "3 Carmex...", "(6) Dove...", "3 New Megababe..."
+    if m and int(m.group(1)) > 1 and ((m.group(2) or "") in (")", "~") or first in words(" ".join(m.group(3).split()[:3]))[:2]):
+        theirs.add(int(m.group(1)))
+    m = re.search(r"\(([2-9])\)$", title)  # "Cetaphil Gentle Foaming Cleanser 8oz (2)"
+    if m:
         theirs.add(int(m.group(1)))
     return bool(theirs and not (theirs & ours))
 
