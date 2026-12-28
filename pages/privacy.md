@@ -1,7 +1,7 @@
 title: Privacy and cookies
 description: How Butyfy handles your data, cookies and advertising.
 ---
-<p><strong>Last updated: 6 December 2026</strong></p>
+<p><strong>Last updated: 28 December 2026</strong></p>
 <h2>What we collect</h2>
 <p>Butyfy does not ask you to create an account. We do not sell personal data.</p>
 <ul>
@@ -9,6 +9,14 @@ description: How Butyfy handles your data, cookies and advertising.
 <li><strong>Preferences:</strong> if you change the region, your choice is saved in your browser's local storage.</li>
 <li><strong>Email alerts:</strong> if you sign up for price-drop emails, we store your email address only to send those emails. You can unsubscribe at any time.</li>
 </ul>
+<h2 id="cookies">Your cookie choices</h2>
+<p>If you visit from the United Kingdom or Europe, we ask before using any cookies that are not strictly needed. Until you agree, Google Analytics, Google Tag Manager, Google AdSense, Skimlinks and partner banner images do not load. You can accept all, reject all, or choose:</p>
+<ul>
+<li><strong>Always on:</strong> your saved products, basket, region, sign-in for price alerts and your cookie choice. These are kept in your browser's local storage so the site works.</li>
+<li><strong>Visit statistics:</strong> Google Analytics (cookies whose names start with <code>_ga</code>, kept for up to two years).</li>
+<li><strong>Ads and store commissions:</strong> Google AdSense, Skimlinks and partner banners. Your choice also applies to Google Tag Manager, which loads only if you allow both groups.</li>
+</ul>
+<p>We remember your choice for six months, then ask again. You can change it at any time with the &ldquo;Cookie settings&rdquo; link at the bottom of every page.</p>
 <h2>Analytics</h2>
 <p>We use Google Analytics to count visits and see which pages are popular. It uses cookies and collects information such as the pages you view and your approximate location. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
 
@@ -22,4 +30,4 @@ description: How Butyfy handles your data, cookies and advertising.
 <p>We use Skimlinks to turn some links to stores into affiliate links. Skimlinks may set cookies to record that a purchase came from Butyfy. See the <a href="https://skimlinks.com/privacy-policy/">Skimlinks privacy policy</a>.</p>
 <p>When you click a link to a store, that store may set its own cookies to record that you came from Butyfy. Their privacy policies apply on their sites.</p>
 <h2>Your rights</h2>
-<p>You can ask us to see or delete any personal data we hold about you. Contact us by email (address coming soon).</p>
+<p>You can ask us to see or delete any personal data we hold about you. Contact us at <a href="mailto:butyfy.eg@gmail.com">butyfy.eg@gmail.com</a>.</p>

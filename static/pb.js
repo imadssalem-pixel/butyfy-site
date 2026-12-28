@@ -48,7 +48,9 @@
   function mobile() { return window.matchMedia && window.matchMedia('(max-width: 760px)').matches; }
   function pool(slot, r) {
     var out = [], want = slot === 'wide' && mobile() ? 'mob' : slot;
-    Object.keys(AW).forEach(function (k) {
+    // Awin serves its own banner images (and may set cookies), so in Europe they wait for consent.
+    var awinOk = !window.butyfyConsent || butyfyConsent.ok('ads');
+    if (awinOk) Object.keys(AW).forEach(function (k) {
       var a = AW[k]; if (a.regions.indexOf(r) < 0) return;
       var list = a[want] || (want === 'mob' ? a.box : null) || (slot === 'tall' ? a.box : null); if (!list) return;
       for (var i = 0; i < a.w; i++) out.push({ aw: a, list: list });
