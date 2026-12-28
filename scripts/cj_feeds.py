@@ -75,6 +75,12 @@ def all_rows():
     while True:
         for a in sorted({str(r.get("advertiserId")) for r in rows} - done - {"None"}):
             got, n = fetch(f', partnerIds: ["{a}"]')
+            if n > len(got):  # still too big: one currency (= one of our regions) at a time
+                got = []
+                for cur in ("USD", "GBP", "CAD", "EUR"):
+                    part, m = fetch(f', partnerIds: ["{a}"], currency: "{cur}"')
+                    got += part
+                    print(f"  CJ store {a} {cur}: {len(part)} of {m} products read")
             print(f"  CJ store {a}: {len(got)} of {n} products read")
             out += got; done.add(a)
         rest = ", ".join(f'"{a}"' for a in sorted(done))
