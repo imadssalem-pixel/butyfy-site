@@ -94,9 +94,10 @@ def main():
             if not price:
                 price, cur = was, money(r.get("price"))[1]
             rg = region_of(cur, r.get("targetCountry"))
-            cat_text = ((r.get("googleProductCategory") or {}).get("name") or "") + " " + (r.get("productType") or "")
+            ptype = r.get("productType") or ""
+            cat_text = ((r.get("googleProductCategory") or {}).get("name") or "") + " " + (" ".join(map(str, ptype)) if isinstance(ptype, list) else str(ptype))
             if (not (name and brand and price > 0 and url and rg) or CUR[rg] != (cur or "").upper()
-                    or (r.get("availability") or "").lower().startswith("out") or SKIP.search(name + " " + cat_text)):
+                    or str(r.get("availability") or "").lower().replace("_", " ").startswith("out") or SKIP.search(name + " " + cat_text)):
                 continue
             src = store_name(r.get("advertiserName") or "")
             offer = {"source": src, "price": price, "url": url}
