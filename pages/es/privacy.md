@@ -1,7 +1,7 @@
 title: Privacidad y cookies
 description: Cómo trata Butyfy tus datos, las cookies y la publicidad.
 ---
-<p><strong>Última actualización: 7 de diciembre de 2026</strong></p>
+<p><strong>Última actualización: 28 de diciembre de 2026</strong></p>
 <p>Esta página es una traducción. En caso de diferencia, prevalece la <a href="/privacy.html">versión en inglés</a>.</p>
 <h2>Qué recopilamos</h2>
 <p>Butyfy no te pide crear una cuenta. No vendemos datos personales.</p>
@@ -10,6 +10,14 @@ description: Cómo trata Butyfy tus datos, las cookies y la publicidad.
 <li><strong>Preferencias:</strong> si cambias la región, tu elección se guarda en el almacenamiento local de tu navegador.</li>
 <li><strong>Alertas por correo:</strong> si te suscribes a los avisos de bajadas de precio, guardamos tu correo solo para enviarte esos avisos. Puedes darte de baja cuando quieras.</li>
 </ul>
+<h2 id="cookies">Tus opciones de cookies</h2>
+<p>Si nos visitas desde el Reino Unido o Europa, te pedimos permiso antes de usar cookies que no sean estrictamente necesarias. Hasta que aceptes, Google Analytics, Google Tag Manager, Google AdSense, Skimlinks y los banners de socios no se cargan. Puedes aceptar todo, rechazar todo o elegir:</p>
+<ul>
+<li><strong>Siempre activas:</strong> tus productos guardados, tu cesta, tu región, tu sesión para las alertas de precio y tu elección de cookies, guardados en el almacenamiento local de tu navegador.</li>
+<li><strong>Estadísticas de visitas:</strong> Google Analytics (cookies cuyo nombre empieza por <code>_ga</code>, que duran hasta dos años).</li>
+<li><strong>Anuncios y comisiones de tiendas:</strong> Google AdSense, Skimlinks y los banners de socios. Google Tag Manager solo se carga si aceptas los dos grupos.</li>
+</ul>
+<p>Recordamos tu elección durante seis meses y después volvemos a preguntarte. Puedes cambiarla cuando quieras con el enlace «Configuración de cookies» al final de cada página.</p>
 <h2>Estadísticas</h2>
 <p>Usamos Google Analytics para contar visitas y ver qué páginas son populares. Utiliza cookies y recoge información como las páginas que ves y tu ubicación aproximada. Puedes desactivarlo con el <a href="https://tools.google.com/dlpage/gaoptout">complemento de inhabilitación de Google Analytics</a>.</p>
 <h2>Publicidad y cookies</h2>
@@ -22,4 +30,4 @@ description: Cómo trata Butyfy tus datos, las cookies y la publicidad.
 <p>Usamos Skimlinks para convertir algunos enlaces a tiendas en enlaces de afiliado. Skimlinks puede instalar cookies para registrar que una compra vino de Butyfy. Consulta la <a href="https://skimlinks.com/privacy-policy/">política de privacidad de Skimlinks</a>.</p>
 <p>Cuando haces clic en un enlace a una tienda, esa tienda puede instalar sus propias cookies para registrar que llegaste desde Butyfy. En su sitio se aplica su política de privacidad.</p>
 <h2>Tus derechos</h2>
-<p>Puedes pedirnos ver o borrar cualquier dato personal que tengamos sobre ti. Escríbenos por correo (dirección disponible pronto).</p>
+<p>Puedes pedirnos ver o borrar cualquier dato personal que tengamos sobre ti. Escríbenos por correo a <a href="mailto:butyfy.eg@gmail.com">butyfy.eg@gmail.com</a>.</p>

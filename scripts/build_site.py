@@ -4,7 +4,7 @@ Makes: index.html, one SEO page per product (p/<id>.html), sitemap.xml,
 robots.txt (open to Google and AI crawlers), llms.txt, CNAME, data/products.json.
 Run: python scripts/build_site.py   (reads src/index.html and data/products.json)
 """
-import html, json, os, re, shutil, subprocess, sys, urllib.parse
+import hashlib, html, json, os, re, shutil, subprocess, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from taxonomy import sub_for, sub_order
 from datetime import date
@@ -12,7 +12,7 @@ from datetime import date
 SITE = "https://butyfy.com"
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT") or "ca-pub-6187113374193637"
 GA_ID = os.environ.get("GA_ID") or "G-5PMDB1RTZR"
-# Google Tag Manager container (GTM-XXXXXXX), for extra tags only. Google Analytics is loaded directly in head():
+# Google Tag Manager container (GTM-XXXXXXX), for extra tags only. Google Analytics is loaded directly by static/tags.js:
 # never add a Google tag for GA_ID in Tag Manager too, or every visit is counted twice.
 GTM_ID = os.environ.get("GTM_ID") or "GTM-T6RTRT89"
 SKIMLINKS_JS = os.environ.get("SKIMLINKS_JS") or "https://s.skimresources.com/js/314335X1803134.skimlinks.js"  # Google Analytics 4 measurement ID  # e.g. ca-pub-1234567890123456, set after approval
@@ -57,16 +57,21 @@ def tip_imgs(slug):
     return "".join(f'<h2>Quick tip: {e(t["title"])}</h2><figure style="margin:16px 0 32px;text-align:center"><img src="/{t["slug"]}.jpg" alt="{e(t["title"])} - Butyfy tip" '
                    f'width="300" height="450" loading="lazy" style="border-radius:12px;max-width:100%;height:auto"></figure>' for t in TIPS.get(slug, []))
 
+def tags_js():
+    """static/tags.js with the IDs filled in: consent for UK/Europe plus every Google and Skimlinks tag.
+    One shared file, not inline, because the published site is close to the 1 GB GitHub Pages limit."""
+    js = open("static/tags.js", encoding="utf-8").read()
+    ver = hashlib.md5(open("static/choices.js", "rb").read()).hexdigest()[:8]
+    for k, v in {"CHOICES": f"/choices.js?v={ver}", "GTM": GTM_ID, "GA": GA_ID, "ADSENSE": ADSENSE_CLIENT, "SKIM": SKIMLINKS_JS}.items():
+        js = js.replace("{{" + k + "}}", v or "")
+    return js
+
+TAGS_VER = hashlib.md5(tags_js().encode()).hexdigest()[:8]
+SKIM_MARK = "<i data-skim hidden></i>\n</body>"  # static/tags.js loads Skimlinks on pages with this mark
+
 def head(title, desc, path, extra="", lang="en", alts=None):
-    ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
-           if ADSENSE_CLIENT else "")
-    if GA_ID:
-        # Analytics calls queue in dataLayer at once; the script itself loads after the page, so it never slows the first view.
-        ads = (f"<script>addEventListener('load',function(){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s);}});</script>\n"
-               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") + ads
-    if GTM_ID:
-        # Also after the page has loaded, for the same speed reason. Shares dataLayer with Analytics.
-        ads = (f"<script>addEventListener('load',function(){{(window.dataLayer=window.dataLayer||[]).push({{'gtm.start':Date.now(),event:'gtm.js'}});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id={GTM_ID}';document.head.appendChild(s);}});</script>\n") + ads
+    # The meta tag proves site ownership to AdSense without running anything.
+    ads = (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n' if ADSENSE_CLIENT else "") + f'<script src="/tags.js?v={TAGS_VER}" defer></script>\n'
     return f"""<!doctype html>
 <html lang="{lang}"{' dir="rtl"' if I18N.get(lang, {}).get("_meta", {}).get("dir") == "rtl" else ""}>
 <head>
@@ -438,6 +443,8 @@ def main():
     # Favicon and app icons (static/) go to the site root.
     for f in os.listdir("static"):
         shutil.copy(os.path.join("static", f), os.path.join("dist", f))
+    with open("dist/tags.js", "w", encoding="utf-8") as f:
+        f.write(tags_js())
 
     # Home page (product links for crawlers live on all-products.html).
     body_out = ads_in(body)
@@ -903,7 +910,7 @@ var box=document.getElementById("regions"),s=box.querySelector('[data-region="'+
 
     # Skimlinks: affiliate links for thousands of stores, loaded just before </body> on every page.
     if SKIMLINKS_JS:
-        tag = f'<script type="text/javascript" src="{SKIMLINKS_JS}"></script>\n</body>'
+        tag = SKIM_MARK
         for root, _, files in os.walk("dist"):
             for fn in files:
                 if fn.endswith(".html"):

@@ -1026,7 +1026,7 @@ def skimlinks(paths):
             fp += "index.html"
         if os.path.exists(fp):
             h = open(fp, encoding="utf-8").read()
-            open(fp, "w", encoding="utf-8").write(h.replace("</body>", f'<script type="text/javascript" src="{bs.SKIMLINKS_JS}"></script>\n</body>', 1))
+            open(fp, "w", encoding="utf-8").write(h.replace("</body>", bs.SKIM_MARK, 1))
 
 def sitemap():
     # sitemap.xml is an index; tool pages go in the "pages" child sitemap (no lastmod: it would change every build)

@@ -1,7 +1,7 @@
 title: Confidentialité et cookies
 description: Comment Butyfy traite vos données, les cookies et la publicité.
 ---
-<p><strong>Dernière mise à jour : 7 décembre 2026</strong></p>
+<p><strong>Dernière mise à jour : 28 décembre 2026</strong></p>
 <p>Cette page est une traduction. En cas de différence, la <a href="/privacy.html">version anglaise</a> fait foi.</p>
 <h2>Ce que nous collectons</h2>
 <p>Butyfy ne vous demande pas de créer de compte. Nous ne vendons aucune donnée personnelle.</p>
@@ -10,6 +10,14 @@ description: Comment Butyfy traite vos données, les cookies et la publicité.
 <li><strong>Préférences :</strong> si vous changez de région, votre choix est enregistré dans le stockage local de votre navigateur.</li>
 <li><strong>Alertes par e-mail :</strong> si vous vous inscrivez aux alertes de baisse de prix, nous conservons votre adresse e-mail uniquement pour vous envoyer ces e-mails. Vous pouvez vous désinscrire à tout moment.</li>
 </ul>
+<h2 id="cookies">Vos choix de cookies</h2>
+<p>Si vous nous visitez depuis le Royaume-Uni ou l’Europe, nous vous demandons votre accord avant d’utiliser des cookies qui ne sont pas strictement nécessaires. Sans votre accord, Google Analytics, Google Tag Manager, Google AdSense, Skimlinks et les bannières partenaires ne se chargent pas. Vous pouvez tout accepter, tout refuser ou choisir :</p>
+<ul>
+<li><strong>Toujours actifs :</strong> vos produits enregistrés, votre panier, votre région, votre connexion pour les alertes prix et votre choix de cookies, conservés dans le stockage local de votre navigateur.</li>
+<li><strong>Statistiques de visite :</strong> Google Analytics (cookies dont le nom commence par <code>_ga</code>, conservés jusqu’à deux ans).</li>
+<li><strong>Publicité et commissions des magasins :</strong> Google AdSense, Skimlinks et les bannières partenaires. Google Tag Manager ne se charge que si vous acceptez les deux groupes.</li>
+</ul>
+<p>Nous gardons votre choix pendant six mois, puis nous vous le redemandons. Vous pouvez le modifier à tout moment avec le lien « Paramètres des cookies » en bas de chaque page.</p>
 <h2>Statistiques</h2>
 <p>Nous utilisons Google Analytics pour compter les visites et voir quelles pages sont populaires. Ce service utilise des cookies et collecte des informations comme les pages consultées et votre localisation approximative. Vous pouvez le refuser avec le <a href="https://tools.google.com/dlpage/gaoptout">module de désactivation de Google Analytics</a>.</p>
 <h2>Publicité et cookies</h2>
@@ -22,4 +30,4 @@ description: Comment Butyfy traite vos données, les cookies et la publicité.
 <p>Nous utilisons Skimlinks pour transformer certains liens vers des magasins en liens d’affiliation. Skimlinks peut déposer des cookies pour enregistrer qu’un achat provient de Butyfy. Consultez la <a href="https://skimlinks.com/privacy-policy/">politique de confidentialité de Skimlinks</a>.</p>
 <p>Lorsque vous cliquez sur un lien vers un magasin, celui-ci peut déposer ses propres cookies pour enregistrer que vous venez de Butyfy. Sa politique de confidentialité s’applique sur son site.</p>
 <h2>Vos droits</h2>
-<p>Vous pouvez nous demander de consulter ou de supprimer toute donnée personnelle que nous détenons sur vous. Contactez-nous par e-mail (adresse bientôt disponible).</p>
+<p>Vous pouvez nous demander de consulter ou de supprimer toute donnée personnelle que nous détenons sur vous. Contactez-nous par e-mail à <a href="mailto:butyfy.eg@gmail.com">butyfy.eg@gmail.com</a>.</p>
