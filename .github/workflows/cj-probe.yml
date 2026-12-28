@@ -1,0 +1,23 @@
+name: CJ probe (temporary, branch only)
+on:
+  push:
+    branches: [claude/cj-probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Run CJ import on the repo's base products (nothing is saved)
+        env:
+          CJ_API_TOKEN: ${{ secrets.CJ_API_TOKEN }}
+        run: |
+          echo "token set: $([ -n "$CJ_API_TOKEN" ] && echo yes || echo no)"
+          cd scripts && cd .. && python scripts/cj_feeds.py
+          python - <<'PY'
+          import json; d=json.load(open("data/products.json"))
+          cj=[p for p in d["products"] if any(o.get("url","").find("anrdoezrs")>=0 or o.get("url","").find("dpbolvw")>=0 or o.get("url","").find("jdoqocy")>=0 or o.get("url","").find("tkqlhce")>=0 or o.get("url","").find("kqzyfj")>=0 for os_ in p["offers"].values() for o in os_)]
+          print("products with a CJ link:", len(cj))
+          for p in cj[:8]: print(" ", p["brand"], "|", p["name"][:60], "|", {k:[(o["source"],o["price"]) for o in v] for k,v in p["offers"].items()})
+          PY
