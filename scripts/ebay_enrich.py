@@ -59,6 +59,16 @@ def not_new_full(name, title):
     v = volume(title)
     return bool(v) and not volume(name) and bool(FRAGRANCE.search(f"{name} {title}")) and max(v) <= 12
 
+def drop_minis(brand, name, items):
+    """When our name has no size: leave out listings much smaller than the size most often sold as full size
+    (the largest one that at least two sellers offer). Minis are often the cheapest and the most common."""
+    from match import score, volume
+    if volume(name):
+        return items
+    size = {id(i): max(v) for i in items if score(brand, name, i.get("title")) >= 0.6 and (v := volume(i.get("title")))}
+    full = [a for a in size.values() if sum(abs(a - b) <= 0.05 * a for b in size.values()) >= 2]
+    return [i for i in items if not full or id(i) not in size or size[id(i)] >= 0.4 * max(full)]
+
 def photo_look(url):
     """(white share of the photo's edge 0..1, small grey copy). A shop photo's edge is near 1, a home photo's near 0."""
     try:
@@ -135,20 +145,27 @@ def main():
               "account-deletion exemption):", ex); return
     limit = int(os.environ.get("EBAY_MAX_CALLS", "4500"))
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
-    # Order: never-checked products first; within those, products with no photo from any other
-    # source (Open Beauty Facts / store feeds) first, then the most popular. Then refresh the rest.
+    # Order (2026-12-28), most popular first within each group:
+    #   0 listings hidden by hand, far too cheap, or matched before the name check (no "v": 2)
+    #   1 listings without a saved title (matched before the photo and sample checks); eBay-only photos first
+    #   2 all others, longest ago first; never-checked products lead
+    # Before this, thousands of products eBay doesn't have were searched again every day and prices weren't refreshed.
     obf = json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") else {}
     def rank(p):
         try: return int(p.get("rank") or 99999)
         except (TypeError, ValueError): return 99999
-    # Emad 2026-12-15: build real comparisons first, so products with a Walmart price come first.
-    has_wm = lambda p: any(o.get("source") == "Walmart" and o.get("price") is not None for o in p["offers"].get("US", []))
-    # Results from before the name check (no "v": 2) are re-checked first; they stay on the site meanwhile.
     # Emad 2026-12-16: eBay prices removed as far too cheap (scripts/price_sanity.py) are searched again first.
     sus = json.load(open("data/ebay-suspect.json", encoding="utf-8")) if os.path.exists("data/ebay-suspect.json") else {}
     hide = hidden_items()
     wrong = {i for i, c in cache.items() if item_no(c.get("url")) in hide}  # look for a better listing first
-    todo = sorted(data["products"], key=lambda p: (p["id"] not in sus and p["id"] not in wrong, cache.get(p["id"], {}).get("v") == 2, p["id"] in cache, not has_wm(p), bool(p.get("image")) or p["id"] in obf, rank(p)))
+    def order(p):
+        c = cache.get(p["id"], {})
+        if p["id"] in sus or p["id"] in wrong or ("price" in c and c.get("v") != 2):
+            return 0, False, "", rank(p)
+        if "price" in c and not c.get("title"):
+            return 1, bool(p.get("image")) or p["id"] in obf, "", rank(p)
+        return 2, False, c.get("d") or c.get("none") or "", rank(p)
+    todo = sorted(data["products"], key=order)
     today = time.strftime("%Y-%m-%d")
     added = photos = calls = fails = 0
     # Time limit: a long run holds up every other site update (they queue behind it), and saving
@@ -175,6 +192,7 @@ def main():
         good = [i for i in items if brand in i.get("title", "").lower().replace("'", "")
                 and i.get("price", {}).get("currency") == "USD"
                 and item_no(i.get("itemWebUrl")) not in hide]
+        brand_items = good  # photos may come from any listing of this product, whatever its price
         if not good:
             cache[p["id"]] = {"none": today}  # no match: don't search it again before the others
             continue
@@ -187,9 +205,11 @@ def main():
             good = [i for i in good if float(i["price"]["value"]) >= 0.7 * ref]
         # Brand-new, full-size, single items only: no used/open-box, testers, samples, minis or lots.
         nm = (p["name"] + " " + (p.get("size") or "")).lower()
+        pool = [i for i in brand_items if not wrong_match(nm, i.get("title")) and not multi_pack(p["brand"], nm, i.get("title"))]
         good = [i for i in good if (i.get("condition") or "New").lower().startswith("new")
                 and not wrong_match(nm, i.get("title")) and not multi_pack(p["brand"], nm, i.get("title"))
                 and not not_new_full(nm, i.get("title"))]
+        good = drop_minis(p["brand"], p["name"], good)
         if not others:  # nothing to compare with: a listing at half the usual eBay price is a mini, a sample or a scam
             same = [float(i["price"]["value"]) for i in good if score(p["brand"], p["name"], i.get("title")) >= 0.6]
             if len(same) >= 4:
@@ -200,7 +220,7 @@ def main():
             cache[p["id"]] = {"none": today, "v": 2}
             continue
         c = {"price": round(float(best["price"]["value"]), 2), "url": best.get("itemAffiliateWebUrl") or best.get("itemWebUrl"),
-             "title": best.get("title")}  # the title makes it easy to check the match later
+             "d": today, "title": best.get("title")}  # the title makes it easy to check the match later
         sl = best.get("seller") or {}
         if sl.get("feedbackPercentage") is not None:
             c["seller"] = {"p": float(sl["feedbackPercentage"]), "n": int(sl.get("feedbackScore") or 0)}
@@ -210,7 +230,7 @@ def main():
         # The seller's own photo is only shown when no other store has one: then take the cleanest.
         old = cache.get(p["id"], {})
         before = old.get("image") if old.get("title") and p["id"] not in wrong else None  # matched under today's rules
-        img = (best.get("image") or {}).get("imageUrl") if p.get("image") else best_photo(p["brand"], p["name"], good, best, before)
+        img = (best.get("image") or {}).get("imageUrl") if p.get("image") else best_photo(p["brand"], p["name"], pool, best, before)
         if img:
             c["image"] = re.sub(r"s-l\d+\.", "s-l500.", img)  # 500px instead of eBay's small thumbnail
             c["image_large"] = re.sub(r"s-l\d+\.", "s-l1600.", img)
