@@ -1044,7 +1044,11 @@ def sitemap():
                 f"- [Valentine's Day beauty gifts]({SITE}/valentines-day-beauty-gifts.html)\n- [Beauty gifts under 25]({SITE}/gifts-under-25.html)\n"
                 f"- [January sales beauty deals]({SITE}/january-sales-beauty-deals.html)\n"
                 f"- [Beauty Price Index]({SITE}/beauty-price-index.html): how much the same beauty product's price differs between US stores, free CSV\n"
-                f"- [Viral beauty products]({SITE}/viral-beauty-products.html): TikTok-famous products with today's cheapest store\n")
+                f"- [Viral beauty products]({SITE}/viral-beauty-products.html): TikTok-famous products with today's cheapest store\n"
+                f"- [Beauty dupes under $15]({SITE}/beauty-dupes-under-15.html): famous products next to cheaper ones, with today's US prices\n"
+                f"- [Is this beauty sale real?]({SITE}/is-this-sale-real.html): today's price against the price history we've recorded\n"
+                f"- [US beauty sale calendar]({SITE}/beauty-sale-calendar.html): when Ulta, Sephora and Amazon usually hold sales\n"
+                f"- [Free price box for bloggers]({SITE}/price-box.html): embed today's US prices for any product\n")
 
 def main():
     nd = build_price_drops()

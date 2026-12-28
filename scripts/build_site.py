@@ -672,7 +672,23 @@ def main():
                 {"@type": "ListItem", "position": 3, "name": f'{p["brand"]} {p["name"]}'}]}]}
         us = sorted([o for o in p["offers"].get("US", []) if o.get("price") is not None], key=lambda o: o["price"])
         stores = sorted({o["source"] for v in p["offers"].values() for o in v})
-        d = f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.' + (f' Lowest today {money(us[0]["price"], "US")}.' if us else "")
+        # Snippet for Google and AI answers (2026-12-26): say where it is cheapest and the next prices, in the
+        # shopper's words, instead of listing store names alphabetically (that showed UK stores on US products).
+        best_by = {}
+        for o in us:
+            best_by.setdefault(o["source"], o["price"])
+        if len(best_by) >= 2:
+            (s1, v1), *rest = list(best_by.items())
+            also = ", ".join(f"{s} {money(v, 'US')}" for s, v in rest[:2])
+            d = (f'{p["brand"]} {p["name"]}: lowest US price today {money(v1, "US")} at {s1}; also {also}. '
+                 f'Compare {len(best_by)} stores free on Butyfy.')
+        elif best_by:
+            s1, v1 = next(iter(best_by.items()))
+            d = f'{p["brand"]} {p["name"]}: {money(v1, "US")} at {s1} today. Compare prices from different stores free on Butyfy.'
+        else:
+            other = sorted(((o["price"], o["source"], rg) for rg, v in p["offers"].items() for o in v if o.get("price") is not None and rg in REGIONS))
+            d = (f'{p["brand"]} {p["name"]}: from {money(other[0][0], other[0][2])} at {other[0][1]} today. Compare prices from different stores free on Butyfy.'
+                 if other else f'{p["name"]} by {p["brand"]}: compare prices at {", ".join(stores[:4]) or "top stores"}.')
         if ld.get("@graph") and ld["@graph"][0].get("@type") == "Product":
             ld["@graph"][0]["description"] = d
         note = NOTES.get(p["id"]) or {}
