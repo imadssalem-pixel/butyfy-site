@@ -28,10 +28,10 @@ QUERY = """query($cid: ID!, $pid: ID!, $limit: Int, $offset: Int) {
   products(companyId: $cid, partnerStatus: JOINED, limit: $limit, offset: $offset) {
     totalCount count
     resultList {
-      advertiserName title brand link imageLink availability targetCountry productType
+      advertiserName title brand link imageLink targetCountry
       price { amount currency } salePrice { amount currency }
-      googleProductCategory { name }
       linkCode(pid: $pid) { clickUrl }
+      ... on Shopping { availability productType googleProductCategory { name } }
     }
   }
 }"""
@@ -45,7 +45,7 @@ def ask(offset):
         with urllib.request.urlopen(req, timeout=120) as r:
             out = json.load(r)
     except urllib.error.HTTPError as ex:  # CJ explains a bad query in the body
-        raise RuntimeError(f"HTTP {ex.code}: {ex.read()[:800].decode('utf-8', 'replace')}")
+        raise RuntimeError(f"HTTP {ex.code}: {ex.read()[:1500].decode('utf-8', 'replace')}")
     if out.get("errors"):
         raise RuntimeError("; ".join(e.get("message", "?") for e in out["errors"])[:500])
     return out["data"]["products"]
