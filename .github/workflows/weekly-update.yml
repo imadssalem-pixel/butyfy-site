@@ -75,6 +75,11 @@ jobs:
         env:
           AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
         run: python scripts/awin_feeds.py
+      - name: Add CJ store prices, photos and products (approved stores only)
+        continue-on-error: true
+        env:
+          CJ_API_TOKEN: ${{ secrets.CJ_API_TOKEN }}   # CJ personal access token (developers.cj.com); skips when not set
+        run: python scripts/cj_feeds.py
       - name: Add eBay UK prices (after the UK stores, so there is a price to compare with)
         continue-on-error: true
         env:

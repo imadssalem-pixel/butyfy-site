@@ -23,6 +23,12 @@ KEY = _m.group(0) if _m else KEY
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "3178907")
 MAX_NEW = int(os.environ.get("AWIN_MAX_NEW", "50000"))
 MAX_PER_FEED = int(os.environ.get("AWIN_MAX_PER_FEED", "20000"))
+# New products from one store that sells (almost) only its own label, e.g. a wig maker with 12,000 colour/length
+# variants (2026-12-28): those filled 40,000 of the 50,000 places, so retailers that sell many brands
+# (Stylevana, iHerb, Perfumeria Comas) were cut off. Own-label stores now get at most this many new products
+# and come after the many-brand retailers; their offers on products we already list are not capped.
+OWN_LABEL_NEW = int(os.environ.get("AWIN_OWN_LABEL_NEW", "2500"))
+MANY_BRANDS = 15  # a feed with at least this many brands counts as a retailer
 COLS = "aw_deep_link,product_name,brand_name,search_price,currency,merchant_name,merchant_image_url,aw_image_url,ean,category_name,merchant_category,in_stock,rrp_price"
 # Awin primary region -> Butyfy region, and the currency the region shows
 REGION = {"GB": "UK", "UK": "UK", "US": "US", "CA": "CA", "DE": "DE", "FR": "FR", "ES": "ES", "IT": "IT", "NL": "NL", "IE": "IE",
@@ -140,9 +146,18 @@ def main():
             print("feed failed:", f.get("Advertiser Name"), ex)
     # Smallest feeds first (2026-12-23): two big stores used to fill the whole AWIN_MAX_NEW allowance,
     # so newly joined stores added no products at all. Small stores now always fit; big ones fill the rest.
-    texts.sort(key=lambda ft: ft[1].count("\n"))
+    # Since 2026-12-28 many-brand retailers go before own-label stores (see OWN_LABEL_NEW).
+    def brands_in(txt):
+        first = txt.split("\n", 1)[0]
+        rows = csv.DictReader(io.StringIO(txt), delimiter="\t" if first.count("\t") > first.count(",") else ",")
+        return len({norm(r.get("brand_name") or r.get("brand")) for r in rows} - {""})
+    nbrands = {id(t): brands_in(t) for _, t in texts}
+    texts.sort(key=lambda ft: (nbrands[id(ft[1])] < MANY_BRANDS, ft[1].count("\n")))
     for f, txt in texts:
-        print(f"  Awin feed: {f.get('Advertiser Name')}: {max(txt.count(chr(10)) - 1, 0)} rows")
+        own_label = nbrands[id(txt)] < MANY_BRANDS
+        store_new = 0
+        print(f"  Awin feed: {f.get('Advertiser Name')}: {max(txt.count(chr(10)) - 1, 0)} rows, "
+              f"{nbrands[id(txt)]} brands{' (own label: new products capped)' if own_label else ''}")
         rg = REGION[(f["Primary Region"] or "").upper()]
         first = txt.split("\n", 1)[0]
         rows = csv.DictReader(io.StringIO(txt), delimiter="\t" if first.count("\t") > first.count(",") else ",")
@@ -188,14 +203,14 @@ def main():
                     if q is not p and add_offer(q, rg, dict(offer)):
                         uk_added.add((q["id"], src))
             if p is None:
-                if added_new >= MAX_NEW:
+                if added_new >= MAX_NEW or (own_label and store_new >= OWN_LABEL_NEW):
                     continue
                 c = cat_of(r.get("category_name") or "", r.get("merchant_category") or "", name)
                 if not c:
                     continue
                 pid = re.sub(r"[^a-z0-9]+", "-", f"{brand} {nm}".lower()).strip("-")[:90]
                 p = {"id": pid, "cat": c, "brand": brand, "name": nm, "image": None, "offers": {}, "rank": 9999}
-                by_key[k] = p; new[pid] = p; added_new += 1
+                by_key[k] = p; new[pid] = p; added_new += 1; store_new += 1
             else:
                 matched += 1
             sk = f"{f.get('Advertiser Name')} ({rg})"
