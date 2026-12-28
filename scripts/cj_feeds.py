@@ -11,7 +11,7 @@ Works like awin_feeds.py:
 Prices are shown only in the store's own currency region (USD > US, GBP > UK, CAD > CA, EUR > its country).
 Product text is used as-is; descriptions are not copied.
 """
-import json, os, re, urllib.request
+import json, os, re, urllib.error, urllib.request
 
 from awin_feeds import CUR, SKIP, add_offer, cat_of, norm, store_name
 
@@ -41,8 +41,11 @@ def ask(offset):
     body = json.dumps({"query": QUERY, "variables": {"cid": CID, "pid": PID, "limit": PAGE, "offset": offset}}).encode()
     req = urllib.request.Request("https://ads.api.cj.com/query", data=body, method="POST", headers={
         "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json", "User-Agent": "butyfy-feeds/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        out = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as ex:  # CJ explains a bad query in the body
+        raise RuntimeError(f"HTTP {ex.code}: {ex.read()[:800].decode('utf-8', 'replace')}")
     if out.get("errors"):
         raise RuntimeError("; ".join(e.get("message", "?") for e in out["errors"])[:500])
     return out["data"]["products"]
