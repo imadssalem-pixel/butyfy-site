@@ -1,0 +1,34 @@
+name: ph-probe
+on:
+  push:
+    branches: [claude/project-thread-4h0suo]
+    paths: [.github/workflows/ph-probe.yml]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          EPN_CAMPAIGN_ID: "5339273047"
+          EBAY_MODE: live
+          EBAY_MAX_CALLS: "600"
+          EBAY_MAX_MINUTES: "15"
+        run: |
+          pip install -q pillow
+          cp data/ebay.json /tmp/old.json
+          python scripts/make_amazon_links.py data/top-us-products.csv data/listings.csv
+          python scripts/update_listings.py data/listings.csv data/link-overrides.csv data/uk-prices.csv $(ls data/usa-sheet-rows.csv data/usa-sheet-manual.csv 2>/dev/null|head -1)
+          WALMART_MODE=cache python scripts/walmart_enrich.py
+          python scripts/ebay_enrich.py
+          python - <<'P'
+          import json
+          a=json.load(open('/tmp/old.json')); b=json.load(open('data/ebay.json'))
+          for k,v in b.items():
+              if a.get(k)!=v: print('NW '+json.dumps([k,v]))
+          P
