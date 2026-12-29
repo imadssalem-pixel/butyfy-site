@@ -150,7 +150,6 @@ def main():
     #   1 listings without a saved title (matched before the photo and sample checks); eBay-only photos first
     #   2 all others, longest ago first; never-checked products lead
     # Before this, thousands of products eBay doesn't have were searched again every day and prices weren't refreshed.
-    obf = json.load(open("data/photos.json", encoding="utf-8")) if os.path.exists("data/photos.json") else {}
     def rank(p):
         try: return int(p.get("rank") or 99999)
         except (TypeError, ValueError): return 99999
@@ -163,7 +162,7 @@ def main():
         if p["id"] in sus or p["id"] in wrong or ("price" in c and c.get("v") != 2):
             return 0, False, "", rank(p)
         if "price" in c and not c.get("title"):
-            return 1, bool(p.get("image")) or p["id"] in obf, "", rank(p)
+            return 1, bool(p.get("image")), "", rank(p)
         return 2, False, c.get("d") or c.get("none") or "", rank(p)
     todo = sorted(data["products"], key=order)
     today = time.strftime("%Y-%m-%d")
