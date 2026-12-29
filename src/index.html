@@ -154,8 +154,8 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sect { background: var(--surface); } :root:not([data-theme="light"]) .sect.alt { background: #2A2940; } :root:not([data-theme="light"]) .sect.alt .card { background: var(--surface); } }
 :root[data-theme="dark"] .sect { background: var(--surface); } :root[data-theme="dark"] .sect.alt { background: #2A2940; } :root[data-theme="dark"] .sect.alt .card { background: var(--surface); }
 /* Speed (2026-12-22): the browser skips drawing sections that are off screen. */
-.sect { content-visibility: auto; contain-intrinsic-size: auto 2700px; } /* about the height of 4 rows of 4; phones show 8 rows of 2 */
-@media (max-width: 960px) { .sect { contain-intrinsic-size: auto 3600px; } } @media (max-width: 640px) { .sect { contain-intrinsic-size: auto 4500px; } }
+.sect { content-visibility: auto; contain-intrinsic-size: auto 3300px; } /* a little MORE than the tallest section (4 rows of 4; phones 8 rows of 2). If it is less, PageSpeed counts the last cards' buttons as overlapping the next section. */
+@media (max-width: 960px) { .sect { contain-intrinsic-size: auto 4800px; } } @media (max-width: 640px) { .sect { contain-intrinsic-size: auto 7000px; } } @media (max-width: 520px) { .sect { contain-intrinsic-size: auto 6200px; } }
 #grid.busy { opacity: .5; transition: opacity .2s; }
 .sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .sect-head h2 { margin: 0; font-size: 24px; }
@@ -706,7 +706,8 @@ function money(n) { var c = CUR[state.region]; try { return new Intl.NumberForma
       var after = feedAd(); if (after) { sec.appendChild(after); setTimeout(pushAd, 0); } // banner after See more
       return sec;
     }
-    function pushAd() { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
+    function pushAd() { var A = window.BUTYFY_ADS || {}; if (!(A.client && A.feed)) return; // no AdSense box on the page: asking for an ad is an error
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (x) {} }
     function feedAd() {
       var A = window.BUTYFY_ADS || {};
       if (!(A.client && A.feed)) { var pb = el('div', 'pb'); pb.setAttribute('data-slot', 'wide'); setTimeout(function () { if (window.ButyfyPB) ButyfyPB.fill(pb.parentNode || document); }, 0); return pb; }
