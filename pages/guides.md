@@ -3,6 +3,7 @@ description: Butyfy buying guides: how to choose sunscreen, moisturizer, retinol
 ---
 <p class="sub" style="margin-bottom:20px">Short, honest guides to help you pick the right product, then compare its price across stores.</p>
 <div class="glist">
+<a class="guide" href="guide-eyebrow-products.html"><small>Makeup</small><strong>Best eyebrow products</strong><span>Cheap vs high-end</span></a>
 <a class="guide" href="guide-blushes.html"><small>Makeup</small><strong>Best blushes</strong><span>Cheap vs high-end</span></a>
 <a class="guide" href="guide-lip-oils-glosses.html"><small>Makeup</small><strong>Best lip oils and glosses</strong><span>Cheap vs high-end</span></a>
 <a class="guide" href="guide-makeup-primers.html"><small>Makeup</small><strong>Best makeup primers</strong><span>Cheap vs high-end</span></a>

@@ -3,6 +3,7 @@ description: Les guides d’achat Butyfy : comment choisir sa crème solaire, so
 ---
 <p class="sub" style="margin-bottom:20px">Des guides courts et honnêtes pour choisir le bon produit, puis comparer son prix entre les magasins.</p>
 <div class="glist">
+<a class="guide" href="guide-eyebrow-products.html"><small>Maquillage</small><strong>Produits sourcils</strong><span>Petits prix ou haut de gamme</span></a>
 <a class="guide" href="guide-blushes.html"><small>Maquillage</small><strong>Meilleurs blushs</strong><span>Petits prix ou haut de gamme</span></a>
 <a class="guide" href="guide-lip-oils-glosses.html"><small>Maquillage</small><strong>Huiles à lèvres et gloss</strong><span>Petits prix ou haut de gamme</span></a>
 <a class="guide" href="guide-makeup-primers.html"><small>Maquillage</small><strong>Meilleures bases de teint</strong><span>Petits prix ou haut de gamme</span></a>
